@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#f5f5f5" />
+    <title>خانه | پنل معلم</title>
+
+    <link
+      rel="stylesheet"
+      href="../../../FontAwesome.Pro.7.3.1/Web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/index.css" />
+  </head>
+
+  <body data-page="خانه">
+    <div class="teacher-app">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-main">
+          <div class="user-avatar">
+            <span>م‌ا</span>
+            <span class="avatar-status"></span>
+          </div>
+
+          <div class="header-user-info">
+            <span class="header-title">پنل آموزشی</span>
+            <span class="header-subtitle">معلم عزیز، خوش آمدید</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-button" id="themeToggle" aria-label="تغییر تم">
+            <i class="fa-regular fa-moon"></i>
+          </button>
+
+          <button
+            class="icon-button notification-button"
+            id="notificationButton"
+            aria-label="اعلان‌ها"
+          >
+            <i class="fa-regular fa-bell"></i>
+            <span class="notification-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="app-content index-content">
+        <!-- Summary -->
+        <section class="summary-section">
+          <div class="section-heading">
+            <div>
+              <h2>خلاصه امروز</h2>
+              <p>وضعیت فعالیت‌های آموزشی شما</p>
+            </div>
+
+            <span class="section-more" id="currentDate">امروز</span>
+          </div>
+
+          <div class="summary-grid">
+            <article class="summary-card">
+              <div class="summary-card-top">
+                <span class="summary-icon">
+                  <i class="fa-solid fa-chalkboard-user"></i>
+                </span>
+                <span class="summary-trend">
+                  <i class="fa-solid fa-arrow-up"></i>
+                </span>
+              </div>
+
+              <strong class="summary-number">۴</strong>
+              <span class="summary-label">کلاس امروز</span>
+              <small>۲ کلاس باقی‌مانده</small>
+            </article>
+
+            <article class="summary-card">
+              <div class="summary-card-top">
+                <span class="summary-icon">
+                  <i class="fa-solid fa-clipboard-check"></i>
+                </span>
+                <span class="summary-trend">
+                  <i class="fa-solid fa-clock"></i>
+                </span>
+              </div>
+
+              <strong class="summary-number">۱۲</strong>
+              <span class="summary-label">تکلیف بررسی‌نشده</span>
+              <small>نیازمند بررسی</small>
+            </article>
+          </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-section">
+          <div class="section-heading">
+            <div>
+              <h2>دسترسی سریع</h2>
+              <p>ابزارهای پرکاربرد شما</p>
+            </div>
+          </div>
+
+          <div class="quick-grid">
+            <button class="quick-item" data-message="بخش حضور و غیاب">
+              <span class="quick-icon">
+                <i class="fa-solid fa-user-check"></i>
+              </span>
+              <span>حضور و غیاب</span>
+            </button>
+
+            <button class="quick-item" data-message="بخش تکالیف">
+              <span class="quick-icon">
+                <i class="fa-solid fa-book-open"></i>
+              </span>
+              <span>تکالیف</span>
+            </button>
+
+            <button class="quick-item" data-message="بخش ثبت نمرات">
+              <span class="quick-icon">
+                <i class="fa-solid fa-square-poll-vertical"></i>
+              </span>
+              <span>ثبت نمرات</span>
+            </button>
+
+            <button class="quick-item" data-message="بخش پیام‌ها">
+              <span class="quick-icon">
+                <i class="fa-regular fa-comments"></i>
+              </span>
+              <span>پیام‌ها</span>
+            </button>
+
+            <button class="quick-item" data-message="برنامه هفتگی">
+              <span class="quick-icon">
+                <i class="fa-solid fa-calendar-days"></i>
+              </span>
+              <span>برنامه هفتگی</span>
+            </button>
+
+            <button class="quick-item" data-message="محتوای آموزشی">
+              <span class="quick-icon">
+                <i class="fa-solid fa-folder-open"></i>
+              </span>
+              <span>محتوای آموزشی</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Today's Classes -->
+        <section class="classes-section">
+          <div class="section-heading">
+            <div>
+              <h2>کلاس‌های امروز</h2>
+              <p>برنامه تدریس شما در امروز</p>
+            </div>
+
+            <button class="text-button" data-message="مشاهده برنامه کامل">
+              مشاهده همه
+            </button>
+          </div>
+
+          <div class="class-list">
+            <article class="class-card class-current">
+              <div class="class-time">
+                <strong>۰۸:۰۰</strong>
+                <span>۰۹:۳۰</span>
+              </div>
+
+              <div class="class-line">
+                <span></span>
+              </div>
+
+              <div class="class-details">
+                <div class="class-details-top">
+                  <span class="class-status">در حال برگزاری</span>
+                  <span class="class-room">کلاس ۱۰۱</span>
+                </div>
+
+                <h3>ریاضی</h3>
+                <p>پایه دهم · رشته تجربی</p>
+
+                <div class="class-meta">
+                  <span>
+                    <i class="fa-solid fa-users"></i>
+                    ۲۸ دانش‌آموز
+                  </span>
+                  <span>
+                    <i class="fa-solid fa-location-dot"></i>
+                    ساختمان A
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <article class="class-card">
+              <div class="class-time">
+                <strong>۱۰:۰۰</strong>
+                <span>۱۱:۳۰</span>
+              </div>
+
+              <div class="class-line">
+                <span></span>
+              </div>
+
+              <div class="class-details">
+                <div class="class-details-top">
+                  <span class="class-status upcoming">کلاس بعدی</span>
+                  <span class="class-room">کلاس ۲۰۲</span>
+                </div>
+
+                <h3>ریاضی</h3>
+                <p>پایه یازدهم · رشته ریاضی</p>
+
+                <div class="class-meta">
+                  <span>
+                    <i class="fa-solid fa-users"></i>
+                    ۲۴ دانش‌آموز
+                  </span>
+                  <span>
+                    <i class="fa-solid fa-location-dot"></i>
+                    ساختمان B
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <article class="class-card">
+              <div class="class-time">
+                <strong>۱۲:۰۰</strong>
+                <span>۱۳:۳۰</span>
+              </div>
+
+              <div class="class-line">
+                <span></span>
+              </div>
+
+              <div class="class-details">
+                <div class="class-details-top">
+                  <span class="class-status upcoming">برنامه‌ریزی‌شده</span>
+                  <span class="class-room">کلاس ۱۰۳</span>
+                </div>
+
+                <h3>ریاضی</h3>
+                <p>پایه دهم · رشته انسانی</p>
+
+                <div class="class-meta">
+                  <span>
+                    <i class="fa-solid fa-users"></i>
+                    ۲۶ دانش‌آموز
+                  </span>
+                  <span>
+                    <i class="fa-solid fa-location-dot"></i>
+                    ساختمان A
+                  </span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="activity-section">
+          <div class="section-heading">
+            <div>
+              <h2>فعالیت‌های اخیر</h2>
+              <p>آخرین تغییرات پنل شما</p>
+            </div>
+          </div>
+
+          <div class="activity-list">
+            <div class="activity-item">
+              <span class="activity-icon">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </span>
+
+              <div class="activity-content">
+                <strong>نمرات کلاس یازدهم ویرایش شد</strong>
+                <span>ریاضی یازدهم · دیروز</span>
+              </div>
+
+              <i class="fa-solid fa-angle-left activity-arrow"></i>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <a href="#" class="nav-item" data-page="خانه">
+          <span class="nav-icon">
+            <i class="fa-regular fa-house"></i>
+          </span>
+          <span class="nav-label">خانه</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="کلاس‌ها">
+          <span class="nav-icon">
+            <i class="fa-regular fa-chalkboard-user"></i>
+          </span>
+          <span class="nav-label">کلاس‌ها</span>
+        </a>
+
+        <a href="attendance/classes.html" class="nav-item" data-page="حضور/غیاب">
+          <span class="nav-icon">
+            <i class="fa-regular fa-user-check"></i>
+          </span>
+          <span class="nav-label">حضور/غیاب</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="پیام‌ها">
+          <span class="nav-icon">
+            <i class="fa-regular fa-message"></i>
+          </span>
+          <span class="nav-label">پیام‌ها</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="پروفایل">
+          <span class="nav-icon">
+            <i class="fa-regular fa-user"></i>
+          </span>
+          <span class="nav-label">پروفایل</span>
+        </a>
+      </nav>
+
+      <!-- Toast -->
+      <div class="toast-message" id="toastMessage">
+        <span class="toast-icon">
+          <i class="fa-regular fa-circle-info"></i>
+        </span>
+        <span class="toast-text"></span>
+      </div>
+    </div>
+
+    <script src="../js/layout.js"></script>
+    <script src="../js/index.js"></script>
+  </body>
+</html>

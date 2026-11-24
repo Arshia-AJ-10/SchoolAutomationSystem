@@ -1,0 +1,437 @@
+/* ================================
+   Attendance Date
+================================ */
+
+.attendance-date {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 17px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+}
+
+.attendance-date-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.attendance-date span,
+.attendance-date strong {
+  display: block;
+}
+
+.attendance-date span {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.attendance-date strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.attendance-date-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.attendance-date-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 175px;
+  height: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--card-bg);
+  color: var(--text-color);
+  transition: 0.2s;
+}
+
+.attendance-date-picker:focus-within {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(109, 51, 88, 0.1);
+}
+
+.attendance-date-picker > i:first-child {
+  color: var(--primary-color);
+}
+
+.attendance-date-picker input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.date-picker-arrow {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ================================
+   Attendance Datepicker Variables
+================================ */
+
+:root {
+  --calendar-bg: #ffffff;
+  --calendar-text: #24212b;
+  --calendar-muted: #9993a1;
+  --calendar-border: #eeeaf0;
+  --calendar-hover: #f7f1f5;
+  --calendar-accent: #6d3358;
+  --calendar-accent-light: #f5eaf1;
+  --calendar-today: #f8f1f5;
+  --calendar-shadow: 0 18px 55px rgba(35, 20, 40, 0.15);
+}
+
+[data-theme="dark"] {
+  --calendar-bg: #211e27;
+  --calendar-text: #f1edf3;
+  --calendar-muted: #a49baa;
+  --calendar-border: #393340;
+  --calendar-hover: #332d3a;
+  --calendar-accent: #c58aaf;
+  --calendar-accent-light: #44303f;
+  --calendar-today: #382b37;
+  --calendar-shadow: 0 18px 55px rgba(0, 0, 0, 0.4);
+}
+
+/* ================================
+   Main Calendar
+================================ */
+
+.attendance-datepicker.datepicker-plot-area {
+  direction: rtl !important;
+  font-family: Vazirmatn, sans-serif !important;
+  width: 310px !important;
+  padding: 14px !important;
+  border: 1px solid var(--calendar-border) !important;
+  border-radius: 18px !important;
+  background: var(--calendar-bg) !important;
+  color: var(--calendar-text) !important;
+  box-shadow: var(--calendar-shadow) !important;
+  overflow: hidden !important;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.attendance-datepicker.datepicker-plot-area,
+.attendance-datepicker.datepicker-plot-area * {
+  box-sizing: border-box;
+}
+
+/* ================================
+   Header
+================================ */
+
+.attendance-datepicker.datepicker-plot-area .datepicker-navigator {
+  display: flex !important;
+  position: relative !important;
+  direction: rtl !important;
+  height: 43px !important;
+  margin-bottom: 12px !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--calendar-border) !important;
+}
+
+.attendance-datepicker.datepicker-plot-area .datepicker-navigator .pwt-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  color: var(--calendar-text) !important;
+  font-size: 15px !important;
+  transition: 0.2s !important;
+}
+
+.attendance-datepicker.datepicker-plot-area
+  .datepicker-navigator
+  .pwt-btn:hover {
+  background: var(--calendar-hover) !important;
+  color: var(--calendar-accent) !important;
+}
+
+.attendance-datepicker.datepicker-plot-area .datepicker-navigator .pwt-btn-next,
+.attendance-datepicker.datepicker-plot-area
+  .datepicker-navigator
+  .pwt-btn-prev {
+  position: absolute !important;
+  top: 4px !important;
+  border: none !important;
+}
+
+.attendance-datepicker.datepicker-plot-area
+  .datepicker-navigator
+  .pwt-btn-next {
+  right: 0 !important;
+}
+
+.attendance-datepicker.datepicker-plot-area
+  .datepicker-navigator
+  .pwt-btn-prev {
+  left: 0 !important;
+}
+
+.attendance-datepicker.datepicker-plot-area
+  .datepicker-navigator
+  .pwt-btn-switch {
+  display: inline-block !important;
+  position: relative !important;
+  width: auto !important;
+  height: 34px !important;
+  line-height: 34px !important;
+  margin: 4px auto !important;
+  padding: 0 8px !important;
+  white-space: nowrap !important;
+  font-family: Vazirmatn, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: var(--calendar-text) !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+/* ================================
+   Weekdays
+================================ */
+
+.attendance-datepicker.datepicker-plot-area .datepicker-day-view .table-days {
+  width: 100% !important;
+  table-layout: fixed !important;
+  border-collapse: separate !important;
+  border-spacing: 0 5px !important;
+}
+
+.attendance-datepicker.datepicker-plot-area
+  .datepicker-day-view
+  .table-days
+  th {
+  width: 14.285% !important;
+  height: 32px !important;
+  padding: 0 !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+  color: var(--calendar-muted) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+/* ================================
+   Days
+================================ */
+
+.attendance-datepicker.datepicker-plot-area
+  .datepicker-day-view
+  .table-days
+  td {
+  width: 14.285% !important;
+  height: 36px !important;
+  padding: 0 !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+.attendance-datepicker.datepicker-plot-area
+  .datepicker-day-view
+  .table-days
+  td
+  span {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  margin: 0 auto !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: var(--calendar-text) !important;
+  font-family: Vazirmatn, sans-serif !important;
+  font-size: 12px !important;
+  transition: all 0.18s ease !important;
+}
+
+.attendance-datepicker.datepicker-plot-area
+  .datepicker-day-view
+  .table-days
+  td
+  span:hover {
+  background: var(--calendar-hover) !important;
+  color: var(--calendar-accent) !important;
+}
+
+/* ================================
+   Selected Day
+================================ */
+
+.attendance-datepicker.datepicker-plot-area
+  .datepicker-day-view
+  .table-days
+  td
+  span.selected,
+.attendance-datepicker.datepicker-plot-area
+  .datepicker-day-view
+  .table-days
+  td
+  span.selected:hover {
+  background: var(--calendar-accent) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 10px rgba(109, 51, 88, 0.2) !important;
+}
+
+/* ================================
+   Today
+================================ */
+
+.attendance-datepicker.datepicker-plot-area
+  .datepicker-day-view
+  .table-days
+  td
+  span.today:not(.selected) {
+  background: var(--calendar-today) !important;
+  color: var(--calendar-accent) !important;
+  font-weight: 700 !important;
+  border: 1px solid var(--calendar-accent) !important;
+}
+
+/* ================================
+   Disabled Days
+================================ */
+
+.attendance-datepicker.datepicker-plot-area
+  .datepicker-day-view
+  .table-days
+  td.disabled
+  span,
+.attendance-datepicker.datepicker-plot-area
+  .datepicker-day-view
+  .table-days
+  td
+  span.disabled {
+  color: var(--calendar-muted) !important;
+  opacity: 0.35 !important;
+}
+
+/* ================================
+   Other Months
+================================ */
+
+.attendance-datepicker.datepicker-plot-area
+  .datepicker-day-view
+  .table-days
+  td
+  span.other-month {
+  color: var(--calendar-muted) !important;
+  opacity: 0.45 !important;
+}
+
+/* ================================
+   Month and Year View
+================================ */
+
+.attendance-datepicker.datepicker-plot-area .datepicker-month-view,
+.attendance-datepicker.datepicker-plot-area .datepicker-year-view {
+  padding: 8px 0 !important;
+}
+
+.attendance-datepicker.datepicker-plot-area .datepicker-month-view .month-item,
+.attendance-datepicker.datepicker-plot-area .datepicker-year-view .year-item {
+  border-radius: 10px !important;
+  color: var(--calendar-text) !important;
+  font-family: Vazirmatn, sans-serif !important;
+  font-size: 12px !important;
+  transition: 0.2s !important;
+}
+
+.attendance-datepicker.datepicker-plot-area
+  .datepicker-month-view
+  .month-item:hover,
+.attendance-datepicker.datepicker-plot-area
+  .datepicker-year-view
+  .year-item:hover {
+  background: var(--calendar-hover) !important;
+  color: var(--calendar-accent) !important;
+}
+
+.attendance-datepicker.datepicker-plot-area
+  .datepicker-month-view
+  .month-item.selected,
+.attendance-datepicker.datepicker-plot-area
+  .datepicker-year-view
+  .year-item.selected {
+  background: var(--calendar-accent) !important;
+  color: #fff !important;
+}
+
+/* ================================
+   Footer
+================================ */
+
+.attendance-datepicker.datepicker-plot-area .datepicker-time-view,
+.attendance-datepicker.datepicker-plot-area .datepicker-footer {
+  border-top: 1px solid var(--calendar-border) !important;
+  background: transparent !important;
+}
+
+/* ================================
+   Dark Mode
+================================ */
+
+[data-theme="dark"] .attendance-datepicker.datepicker-plot-area,
+[data-theme="dark"] .attendance-datepicker.datepicker-plot-area * {
+  color-scheme: dark;
+}
+
+/* ================================
+   Responsive
+================================ */
+
+@media (max-width: 576px) {
+  .attendance-date-wrapper {
+    width: 100%;
+  }
+
+  .attendance-date-picker {
+    flex: 1;
+  }
+}
+
+@media (max-width: 400px) {
+  .attendance-datepicker.datepicker-plot-area {
+    width: 290px !important;
+    padding: 10px !important;
+  }
+
+  .attendance-datepicker.datepicker-plot-area
+    .datepicker-day-view
+    .table-days
+    td
+    span {
+    width: 32px !important;
+    height: 32px !important;
+  }
+}

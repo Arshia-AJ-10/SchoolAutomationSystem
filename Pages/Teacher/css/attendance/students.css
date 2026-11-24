@@ -1,0 +1,468 @@
+.students-content section {
+  margin-bottom: 17px;
+}
+
+/* Back Link */
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 17px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.back-link i {
+  font-size: 11px;
+}
+
+/* Page Heading */
+
+.student-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.heading-label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.student-page-heading h1 {
+  margin: 0 0 5px;
+  color: var(--ink);
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.student-page-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.heading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  font-size: 20px;
+}
+
+/* Attendance Summary */
+
+.attendance-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 13px 5px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+
+.attendance-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border-left: 1px solid var(--line);
+}
+
+.attendance-stat:last-child {
+  border-left: 0;
+}
+
+.attendance-stat strong {
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.attendance-stat span {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+/* Search */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 45px;
+  padding: 0 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.search-box > i {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.search-box input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.search-box input::placeholder {
+  color: var(--muted);
+}
+
+.search-box button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 0;
+  border-radius: 7px;
+}
+
+/* Filters */
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  margin-top: 11px;
+  padding-bottom: 3px;
+  scrollbar-width: none;
+}
+
+.filter-row::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-title {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.filter-button {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 9px;
+  transition: 0.2s ease;
+}
+
+.filter-button.active {
+  color: var(--surface);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* Bulk Action */
+
+.bulk-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+
+.bulk-action > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.bulk-action strong {
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.bulk-action span {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.bulk-action button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 6px;
+  padding: 9px 11px;
+  color: var(--surface);
+  background: var(--ink);
+  border: 0;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+/* Student List */
+
+.students-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.students-section-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.students-section-heading > span {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.student-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.student-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 11px 9px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+
+.student-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 27px;
+  height: 27px;
+  color: var(--muted);
+  background: var(--surface-2);
+  border-radius: 8px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.student-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.student-info strong {
+  display: block;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.student-info span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 8px;
+}
+
+.student-status {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.status-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 11px;
+  transition: 0.2s ease;
+}
+
+.status-button.active {
+  color: var(--surface);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.status-button:active {
+  transform: scale(0.9);
+}
+
+/* Empty State */
+
+.empty-state {
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 30px 15px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.empty-state:not([hidden]) {
+  display: flex;
+}
+
+.empty-state > i {
+  font-size: 25px;
+}
+
+.empty-state strong {
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.empty-state span {
+  font-size: 9px;
+}
+
+/* Save Section */
+
+.save-section {
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+
+.save-info {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 11px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.save-info i {
+  flex-shrink: 0;
+}
+
+.save-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 45px;
+  color: var(--surface);
+  background: var(--ink);
+  border: 0;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  transition: 0.2s ease;
+}
+
+.save-button:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 380px) {
+  .students-content {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .student-card {
+    gap: 6px;
+    padding: 10px 7px;
+  }
+
+  .status-button {
+    width: 27px;
+    height: 27px;
+  }
+}
+
+.students-content section {
+  margin-bottom: 12px;
+}
+
+/* Back Link */
+.back-link {
+  margin-bottom: 10px;
+}
+
+/* Page Heading */
+.student-page-heading h1 {
+  font-size: 19px;
+  margin-bottom: 3px;
+}
+
+.heading-label {
+  margin-bottom: 3px;
+}
+
+.heading-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  font-size: 18px;
+}
+
+/* Attendance Summary */
+.attendance-summary {
+  padding: 9px 5px;
+  border-radius: 13px;
+}
+
+.attendance-stat {
+  gap: 3px;
+}
+
+.attendance-stat strong {
+  font-size: 17px;
+}

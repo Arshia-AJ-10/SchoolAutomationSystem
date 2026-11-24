@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f5" />
+    <title>پنل معلم | مدرسه‌یار</title>
+
+    <link
+      rel="stylesheet"
+      href="../../../FontAwesome.Pro.7.3.1/Web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/layout.css" />
+  </head>
+
+  <body data-page="خانه">
+    <div class="teacher-app">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-main">
+          <div class="user-avatar">
+            <span>م‌ا</span>
+            <span class="avatar-status"></span>
+          </div>
+
+          <div class="header-user-info">
+            <span class="header-title">پنل آموزشی</span>
+            <span class="header-subtitle">معلم عزیز، خوش آمدید</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-button" id="themeToggle" aria-label="تغییر تم">
+            <i class="fa-regular fa-moon"></i>
+          </button>
+
+          <button
+            class="icon-button notification-button"
+            id="notificationButton"
+            aria-label="اعلان‌ها"
+          >
+            <i class="fa-regular fa-bell"></i>
+            <span class="notification-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="app-content">
+        <!-- محتوای اختصاصی هر صفحه را اینجا قرار بده -->
+      </main>
+
+      <!-- Modern Bottom Navigation -->
+      <nav class="bottom-nav">
+        <a href="#" class="nav-item" data-page="خانه">
+          <span class="nav-icon">
+            <i class="fa-regular fa-house"></i>
+          </span>
+          <span class="nav-label">خانه</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="کلاس‌ها">
+          <span class="nav-icon">
+            <i class="fa-regular fa-chalkboard-user"></i>
+          </span>
+          <span class="nav-label">کلاس‌ها</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="حضور/غیاب">
+          <span class="nav-icon">
+            <i class="fa-regular fa-user-check"></i>
+          </span>
+          <span class="nav-label">حضور/غیاب</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="پیام‌ها">
+          <span class="nav-icon">
+            <i class="fa-regular fa-message"></i>
+          </span>
+          <span class="nav-label">پیام‌ها</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="پروفایل">
+          <span class="nav-icon">
+            <i class="fa-regular fa-user"></i>
+          </span>
+          <span class="nav-label">پروفایل</span>
+        </a>
+      </nav>
+
+      <!-- Toast -->
+      <div class="toast-message" id="toastMessage">
+        <span class="toast-icon">
+          <i class="fa-regular fa-circle-info"></i>
+        </span>
+        <span class="toast-text"></span>
+      </div>
+    </div>
+
+    <script src="../js/layout.js"></script>
+  </body>
+</html>

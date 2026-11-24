@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#f5f5f5" />
+    <title>دانش‌آموزان | حضور و غیاب</title>
+
+    <link
+      rel="stylesheet"
+      href="../../../../FontAwesome.Pro.7.3.1/Web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../css/layout.css" />
+    <link rel="stylesheet" href="../../css/attendance/students.css" />
+  </head>
+  <body data-page="حضور و غیاب">
+    <div class="teacher-app">
+      <header class="app-header">
+        <div class="header-main">
+          <div class="user-avatar">
+            <span>م‌ا</span>
+            <span class="avatar-status"></span>
+          </div>
+
+          <div class="header-user-info">
+            <span class="header-title">پنل آموزشی</span>
+            <span class="header-subtitle">ثبت حضور و غیاب</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-button" id="themeToggle" aria-label="تغییر تم">
+            <i class="fa-regular fa-moon"></i>
+          </button>
+
+          <button
+            class="icon-button notification-button"
+            id="notificationButton"
+            aria-label="اعلان‌ها"
+          >
+            <i class="fa-regular fa-bell"></i>
+            <span class="notification-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-content students-content">
+        <a href="classes.html" class="back-link">
+          <i class="fa-solid fa-arrow-right"></i>
+          بازگشت به کلاس‌ها
+        </a>
+
+        <section class="student-page-heading">
+          <div>
+            <span class="heading-label" id="classSubject">ریاضی</span>
+            <h1 id="classTitle">دهم تجربی</h1>
+            <p id="classInfo">۲۸ دانش‌آموز · کلاس ۱۰۱</p>
+          </div>
+
+          <span class="heading-icon">
+            <i class="fa-regular fa-users"></i>
+          </span>
+        </section>
+
+        <!-- Attendance Summary -->
+        <section class="attendance-summary">
+          <div class="attendance-stat">
+            <strong id="presentCount">۰</strong>
+            <span>حاضر</span>
+          </div>
+
+          <div class="attendance-stat">
+            <strong id="absentCount">۰</strong>
+            <span>غایب</span>
+          </div>
+
+          <div class="attendance-stat">
+            <strong id="lateCount">۰</strong>
+            <span>تأخیر</span>
+          </div>
+
+          <div class="attendance-stat">
+            <strong id="unmarkedCount">۰</strong>
+            <span>ثبت‌نشده</span>
+          </div>
+        </section>
+
+        <!-- Search -->
+        <section class="student-tools">
+          <div class="search-box">
+            <i class="fa-regular fa-magnifying-glass"></i>
+            <input
+              type="text"
+              id="studentSearch"
+              placeholder="جست‌وجوی نام دانش‌آموز..."
+            />
+            <button
+              type="button"
+              id="clearSearch"
+              aria-label="پاک کردن جست‌وجو"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <div class="filter-row">
+            <span class="filter-title">نمایش:</span>
+
+            <button class="filter-button active" data-filter="all">همه</button>
+            <button class="filter-button" data-filter="present">حاضر</button>
+            <button class="filter-button" data-filter="absent">غایب</button>
+            <button class="filter-button" data-filter="late">تأخیر</button>
+            <button class="filter-button" data-filter="unset">ثبت‌نشده</button>
+          </div>
+        </section>
+
+        <!-- Bulk Action -->
+        <section class="bulk-action">
+          <div>
+            <strong>ثبت سریع حضور</strong>
+            <span>تمام دانش‌آموزان را حاضر در نظر بگیر</span>
+          </div>
+
+          <button type="button" id="markAllPresent">
+            <i class="fa-solid fa-check"></i>
+            همه حاضر
+          </button>
+        </section>
+
+        <!-- Student List -->
+        <section class="students-section">
+          <div class="students-section-heading">
+            <h2>فهرست دانش‌آموزان</h2>
+            <span id="visibleCount">۰ نفر</span>
+          </div>
+
+          <div class="student-list" id="studentList"></div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <i class="fa-regular fa-user-slash"></i>
+            <strong>دانش‌آموزی پیدا نشد</strong>
+            <span>جست‌وجو یا فیلتر را تغییر دهید.</span>
+          </div>
+        </section>
+
+        <!-- Save -->
+        <section class="save-section">
+          <div class="save-info">
+            <i class="fa-regular fa-circle-info"></i>
+            <span id="saveDescription">وضعیت دانش‌آموزان را مشخص کنید.</span>
+          </div>
+
+          <button type="button" class="save-button" id="saveAttendance">
+            <i class="fa-regular fa-floppy-disk"></i>
+            ثبت نهایی حضور و غیاب
+          </button>
+        </section>
+      </main>
+
+      <nav class="bottom-nav">
+        <a href="#" class="nav-item" data-page="خانه">
+          <span class="nav-icon"><i class="fa-regular fa-house"></i></span>
+          <span class="nav-label">خانه</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="کلاس‌ها">
+          <span class="nav-icon"
+            ><i class="fa-regular fa-chalkboard-user"></i
+          ></span>
+          <span class="nav-label">کلاس‌ها</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="حضور و غیاب">
+          <span class="nav-icon"><i class="fa-regular fa-user-check"></i></span>
+          <span class="nav-label">حضور و غیاب</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="پیام‌ها">
+          <span class="nav-icon"><i class="fa-regular fa-message"></i></span>
+          <span class="nav-label">پیام‌ها</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="پروفایل">
+          <span class="nav-icon"><i class="fa-regular fa-user"></i></span>
+          <span class="nav-label">پروفایل</span>
+        </a>
+      </nav>
+
+      <div class="toast-message" id="toastMessage">
+        <span class="toast-icon"
+          ><i class="fa-regular fa-circle-info"></i
+        ></span>
+        <span class="toast-text"></span>
+      </div>
+    </div>
+
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/attendance/students.js"></script>
+  </body>
+</html>

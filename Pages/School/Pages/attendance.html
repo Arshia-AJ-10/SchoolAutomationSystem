@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>حضور و غیاب | مدرسه‌یار</title>
+
+    <link href="../../../bootstrap/bootstrap.min.css" rel="stylesheet" />
+    <link href="../css/layout.css" rel="stylesheet" />
+    <link href="../css/datepiker.css" rel="stylesheet" />
+    <link href="../css/attendance.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="../../../FontAwesome.Pro.7.3.1/Web/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/css/persian-datepicker.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="app" id="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="brand">
+            <div class="brand-icon">م</div>
+            <div class="brand-text">
+              <div class="brand-name">مدرسه‌یار</div>
+              <div class="brand-caption">مدیریت هوشمند مدارس</div>
+            </div>
+          </div>
+
+          <button
+            class="sidebar-collapse"
+            id="collapseButton"
+            type="button"
+            title="جمع کردن منو"
+          >
+            <i class="fa-solid fa-angles-right"></i>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-title">مدیریت مدرسه</div>
+
+          <a href="dashboard.html" class="nav-item" title="داشبورد">
+            <i class="fa-solid fa-house"></i>
+            <span>داشبورد</span>
+          </a>
+
+          <a href="students.html" class="nav-item" title="دانش‌آموزان">
+            <i class="fa-solid fa-user-graduate"></i>
+            <span>دانش‌آموزان</span>
+          </a>
+
+          <a href="teachers.html" class="nav-item" title="معلمان">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <span>معلمان</span>
+          </a>
+
+          <a href="classes.html" class="nav-item" title="کلاس‌ها">
+            <i class="fa-solid fa-door-open"></i>
+            <span>کلاس‌ها</span>
+          </a>
+
+          <a href="grades.html" class="nav-item" title="پایه‌ها و رشته‌ها">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>پایه‌ها و رشته‌ها</span>
+          </a>
+
+          <a href="schedule.html" class="nav-item" title="برنامه هفتگی">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>برنامه هفتگی</span>
+          </a>
+
+          <div class="nav-title mt-4">آموزشی و اجرایی</div>
+
+          <a href="attendance.html" class="nav-item active" title="حضور و غیاب">
+            <i class="fa-solid fa-clipboard-user"></i>
+            <span>حضور و غیاب</span>
+          </a>
+
+          <a href="grades-report.html" class="nav-item" title="نمرات و کارنامه">
+            <i class="fa-solid fa-file-lines"></i>
+            <span>نمرات و کارنامه</span>
+          </a>
+
+          <a href="exams.html" class="nav-item" title="امتحانات">
+            <i class="fa-solid fa-file-circle-check"></i>
+            <span>امتحانات</span>
+          </a>
+
+          <a href="announcements.html" class="nav-item" title="اطلاعیه‌ها">
+            <i class="fa-solid fa-bullhorn"></i>
+            <span>اطلاعیه‌ها</span>
+            <span class="nav-badge">3</span>
+          </a>
+
+          <div class="nav-title mt-4">ارتباطات</div>
+
+          <a href="messages.html" class="nav-item" title="پیام‌ها">
+            <i class="fa-solid fa-comments"></i>
+            <span>پیام‌ها</span>
+            <span class="nav-badge">5</span>
+          </a>
+
+          <a href="requests.html" class="nav-item" title="درخواست‌ها">
+            <i class="fa-solid fa-inbox"></i>
+            <span>درخواست‌ها</span>
+          </a>
+
+          <div class="nav-title mt-4">تنظیمات</div>
+
+          <a href="school-settings.html" class="nav-item" title="تنظیمات مدرسه">
+            <i class="fa-solid fa-school"></i>
+            <span>تنظیمات مدرسه</span>
+          </a>
+
+          <a href="account-settings.html" class="nav-item" title="تنظیمات حساب">
+            <i class="fa-solid fa-user-gear"></i>
+            <span>تنظیمات حساب</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-user">
+          <div class="user-info">
+            <div class="user-avatar">
+              <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="user-details">
+              <div class="user-name" id="userName">مدیر مدرسه</div>
+              <div class="user-role">مدیر مدرسه</div>
+              <div class="user-school" id="schoolName">
+                دبیرستان نمونه دولتی
+              </div>
+            </div>
+          </div>
+
+          <button class="logout" id="logoutButton" type="button">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>خروج از حساب کاربری</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <div class="main-area">
+        <header class="navheader">
+          <div class="header-right">
+            <button class="mobile-menu" id="mobileMenu" type="button">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div>
+              <div class="page-heading" id="pageHeading">حضور و غیاب</div>
+              <div class="page-subheading">
+                مدیریت و بررسی وضعیت حضور دانش‌آموزان
+              </div>
+            </div>
+          </div>
+
+          <div class="header-left">
+            <div class="date-box">
+              <i class="fa-regular fa-calendar date-icon"></i>
+              <div>
+                <div class="date-day" id="dayName"></div>
+                <div class="date-full" id="fullDate"></div>
+              </div>
+            </div>
+
+            <div class="notification-wrapper">
+              <button
+                class="header-button"
+                id="notificationButton"
+                type="button"
+                title="اعلان‌ها"
+              >
+                <i class="fa-regular fa-bell"></i>
+                <span class="notification-dot"></span>
+              </button>
+
+              <div class="notification-menu" id="notificationMenu">
+                <div class="notification-header">
+                  اعلان‌ها
+                  <span>۳ اعلان جدید</span>
+                </div>
+
+                <a href="#" class="notification-item">
+                  <div class="notification-icon">
+                    <i class="fa-solid fa-user-plus"></i>
+                  </div>
+                  <div class="notification-text">
+                    یک دانش‌آموز جدید به مدرسه اضافه شده است.
+                    <div class="notification-time">۱۰ دقیقه پیش</div>
+                  </div>
+                </a>
+
+                <a href="#" class="notification-item">
+                  <div class="notification-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                  </div>
+                  <div class="notification-text">
+                    یک پیام جدید از طرف یکی از والدین دریافت شد.
+                    <div class="notification-time">۳۰ دقیقه پیش</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <button
+              class="header-button"
+              id="themeToggle"
+              type="button"
+              title="تغییر تم"
+            >
+              <i class="fa-solid fa-moon"></i>
+            </button>
+          </div>
+        </header>
+
+        <main class="content" id="mainContent">
+          <div class="attendance-page">
+            <section class="attendance-welcome">
+              <div>
+                <div class="attendance-breadcrumb">
+                  <span>داشبورد</span>
+                  <i class="fa-solid fa-chevron-left"></i>
+                  <span>حضور و غیاب</span>
+                </div>
+
+                <h1>غیبت‌های امروز</h1>
+                <p>گزارش غیبت دانش‌آموزان در کلاس‌ها و زنگ‌های مختلف</p>
+              </div>
+
+              <div class="attendance-date-wrapper">
+                <div class="attendance-date">
+                  <i class="fa-regular fa-calendar-days"></i>
+                  <span id="attendanceTodayDate">امروز</span>
+                </div>
+
+                <div class="attendance-date-picker">
+                  <i class="fa-regular fa-calendar"></i>
+                  <input
+                    type="text"
+                    id="attendanceDatePicker"
+                    placeholder="انتخاب تاریخ"
+                    readonly
+                  />
+                  <i class="fa-solid fa-chevron-down date-picker-arrow"></i>
+                </div>
+              </div>
+            </section>
+
+            <section class="attendance-summary">
+              <article class="summary-card">
+                <div class="summary-icon">
+                  <i class="fa-solid fa-user-xmark"></i>
+                </div>
+                <div class="summary-content">
+                  <span>کل غیبت‌های امروز</span>
+                  <strong id="totalAbsences">۰</strong>
+                  <small>در تمام کلاس‌ها</small>
+                </div>
+              </article>
+
+              <article class="summary-card">
+                <div class="summary-icon">
+                  <i class="fa-solid fa-door-open"></i>
+                </div>
+                <div class="summary-content">
+                  <span>کلاس‌های دارای غیبت</span>
+                  <strong id="classesWithAbsence">۰</strong>
+                  <small>از مجموع کلاس‌ها</small>
+                </div>
+              </article>
+
+              <article class="summary-card">
+                <div class="summary-icon">
+                  <i class="fa-solid fa-clock"></i>
+                </div>
+                <div class="summary-content">
+                  <span>زنگ‌های دارای غیبت</span>
+                  <strong id="periodsWithAbsence">۰</strong>
+                  <small>زنگ ثبت‌شده دارای غیبت</small>
+                </div>
+              </article>
+
+              <article class="summary-card summary-card-highlight">
+                <div class="summary-icon">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div class="summary-content">
+                  <span>قابل پیگیری با تماس</span>
+                  <strong id="followUpCount">۰</strong>
+                  <small>دارای شماره تماس پدر</small>
+                </div>
+              </article>
+            </section>
+
+            <section class="all-absences-section">
+              <div class="section-heading">
+                <div>
+                  <div class="section-title-with-icon">
+                    <div class="section-title-icon">
+                      <i class="fa-solid fa-phone-volume"></i>
+                    </div>
+                    <h2>خلاصه غایبین امروز</h2>
+                  </div>
+                  <p>
+                    فهرست تمام دانش‌آموزان غایب در همه کلاس‌ها به همراه شماره
+                    تماس پدر
+                  </p>
+                </div>
+
+                <span class="total-absence-badge" id="quickAbsenceCount"
+                  >۰ غایب</span
+                >
+              </div>
+
+              <div class="quick-absence-list" id="quickAbsenceList"></div>
+            </section>
+
+            <section class="class-section">
+              <div class="section-heading">
+                <div>
+                  <h2>انتخاب کلاس</h2>
+                  <p>
+                    برای مشاهده وضعیت زنگ‌های هر کلاس، کلاس موردنظر را انتخاب
+                    کنید.
+                  </p>
+                </div>
+
+                <span class="class-counter" id="classCount">
+                  <i class="fa-solid fa-door-open"></i>
+                  ۰ کلاس
+                </span>
+              </div>
+
+              <div class="class-list" id="classList"></div>
+            </section>
+
+            <div class="attendance-workspace">
+              <section class="period-panel">
+                <div class="panel-heading">
+                  <div>
+                    <h2>زنگ‌های کلاس</h2>
+                    <p id="selectedClassName">یک کلاس را انتخاب کنید</p>
+                  </div>
+
+                  <div class="panel-heading-icon">
+                    <i class="fa-solid fa-clock"></i>
+                  </div>
+                </div>
+
+                <div class="period-list" id="periodList"></div>
+
+                <div class="period-panel-footer">
+                  <i class="fa-solid fa-circle-info"></i>
+                  برای مشاهده فهرست دانش‌آموزان غایب، روی زنگ موردنظر کلیک کنید.
+                </div>
+              </section>
+
+              <section class="absence-details-panel" id="absenceDetailsPanel">
+                <div class="details-empty" id="detailsEmpty">
+                  <div class="details-empty-icon">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                  </div>
+                  <h3>هنوز زنگی انتخاب نشده است</h3>
+                  <p>
+                    ابتدا کلاس موردنظر و سپس یکی از زنگ‌های آن را انتخاب کنید تا
+                    فهرست غایبین نمایش داده شود.
+                  </p>
+                </div>
+
+                <div class="details-content" id="detailsContent">
+                  <div class="details-header">
+                    <div>
+                      <div class="details-eyebrow">جزئیات حضور و غیاب</div>
+                      <h2 id="detailsTitle">زنگ اول</h2>
+                      <p id="detailsTeacher"></p>
+                    </div>
+
+                    <div class="details-count">
+                      <strong id="detailsAbsenceCount">۰</strong>
+                      <span>غایب</span>
+                    </div>
+                  </div>
+
+                  <div class="details-divider"></div>
+
+                  <div class="students-heading">
+                    <div>
+                      <h3>دانش‌آموزان غایب</h3>
+                      <p>اطلاعات تماس والدین دانش‌آموزان</p>
+                    </div>
+
+                    <span class="students-count" id="studentsCount"
+                      >۰ دانش‌آموز</span
+                    >
+                  </div>
+
+                  <div class="absent-students" id="absentStudents"></div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/persian-date@1.1.0/dist/persian-date.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/js/persian-datepicker.min.js"></script>
+
+    <script src="../js/layout.js"></script>
+    <script src="../js/datepiker.js"></script>
+    <script src="../js/attendance.js"></script>
+  </body>
+</html>

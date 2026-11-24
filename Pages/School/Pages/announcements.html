@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>اطلاعیه‌ها | مدرسه‌یار</title>
+
+    <link href="../../../bootstrap/bootstrap.min.css" rel="stylesheet" />
+    <link href="../css/layout.css" rel="stylesheet" />
+    <link href="../css/announcements.css" rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="../../../FontAwesome.Pro.7.3.1/Web/css/all.min.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/css/persian-datepicker.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="app" id="app">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="brand">
+            <div class="brand-icon">م</div>
+            <div class="brand-text">
+              <div class="brand-name">مدرسه‌یار</div>
+              <div class="brand-caption">مدیریت هوشمند مدارس</div>
+            </div>
+          </div>
+
+          <button
+            class="sidebar-collapse"
+            id="collapseButton"
+            type="button"
+            title="جمع کردن منو"
+          >
+            <i class="fa-solid fa-angles-right"></i>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-title">مدیریت مدرسه</div>
+
+          <a href="dashboard.html" class="nav-item" title="داشبورد">
+            <i class="fa-solid fa-house"></i>
+            <span>داشبورد</span>
+          </a>
+
+          <a href="students.html" class="nav-item" title="دانش‌آموزان">
+            <i class="fa-solid fa-user-graduate"></i>
+            <span>دانش‌آموزان</span>
+          </a>
+
+          <a href="teachers.html" class="nav-item" title="معلمان">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <span>معلمان</span>
+          </a>
+
+          <a href="classes.html" class="nav-item" title="کلاس‌ها">
+            <i class="fa-solid fa-door-open"></i>
+            <span>کلاس‌ها</span>
+          </a>
+
+          <a href="grades.html" class="nav-item" title="پایه‌ها و رشته‌ها">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>پایه‌ها و رشته‌ها</span>
+          </a>
+
+          <a href="schedule.html" class="nav-item" title="برنامه هفتگی">
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>برنامه هفتگی</span>
+          </a>
+
+          <div class="nav-title mt-4">آموزشی و اجرایی</div>
+
+          <a href="attendance.html" class="nav-item" title="حضور و غیاب">
+            <i class="fa-solid fa-clipboard-user"></i>
+            <span>حضور و غیاب</span>
+          </a>
+
+          <a href="grades-report.html" class="nav-item" title="نمرات و کارنامه">
+            <i class="fa-solid fa-file-lines"></i>
+            <span>نمرات و کارنامه</span>
+          </a>
+
+          <a href="exams.html" class="nav-item" title="امتحانات">
+            <i class="fa-solid fa-file-circle-check"></i>
+            <span>امتحانات</span>
+          </a>
+
+          <a
+            href="announcements.html"
+            class="nav-item active"
+            title="اطلاعیه‌ها"
+          >
+            <i class="fa-solid fa-bullhorn"></i>
+            <span>اطلاعیه‌ها</span>
+            <span class="nav-badge">3</span>
+          </a>
+
+          <div class="nav-title mt-4">ارتباطات</div>
+
+          <a href="messages.html" class="nav-item" title="پیام‌ها">
+            <i class="fa-solid fa-comments"></i>
+            <span>پیام‌ها</span>
+            <span class="nav-badge">5</span>
+          </a>
+
+          <a href="requests.html" class="nav-item" title="درخواست‌ها">
+            <i class="fa-solid fa-inbox"></i>
+            <span>درخواست‌ها</span>
+          </a>
+
+          <div class="nav-title mt-4">تنظیمات</div>
+
+          <a href="school-settings.html" class="nav-item" title="تنظیمات مدرسه">
+            <i class="fa-solid fa-school"></i>
+            <span>تنظیمات مدرسه</span>
+          </a>
+
+          <a href="account-settings.html" class="nav-item" title="تنظیمات حساب">
+            <i class="fa-solid fa-user-gear"></i>
+            <span>تنظیمات حساب</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-user">
+          <div class="user-info">
+            <div class="user-avatar">
+              <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="user-details">
+              <div class="user-name" id="userName">مدیر مدرسه</div>
+              <div class="user-role">مدیر مدرسه</div>
+              <div class="user-school" id="schoolName">
+                دبیرستان نمونه دولتی
+              </div>
+            </div>
+          </div>
+
+          <button class="logout" id="logoutButton" type="button">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>خروج از حساب کاربری</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+      <div class="main-area">
+        <!-- Header -->
+        <header class="navheader">
+          <div class="header-right">
+            <button class="mobile-menu" id="mobileMenu" type="button">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div>
+              <div class="page-heading" id="pageHeading">اطلاعیه‌ها</div>
+              <div class="page-subheading">
+                مدیریت و مشاهده اطلاعیه‌های مدرسه
+              </div>
+            </div>
+          </div>
+
+          <div class="header-left">
+            <div class="date-box">
+              <i class="fa-regular fa-calendar date-icon"></i>
+              <div>
+                <div class="date-day" id="dayName"></div>
+                <div class="date-full" id="fullDate"></div>
+              </div>
+            </div>
+
+            <div class="notification-wrapper">
+              <button
+                class="header-button"
+                id="notificationButton"
+                type="button"
+                title="اعلان‌ها"
+              >
+                <i class="fa-regular fa-bell"></i>
+                <span class="notification-dot"></span>
+              </button>
+
+              <div class="notification-menu" id="notificationMenu">
+                <div class="notification-header">
+                  اعلان‌ها
+                  <span>۳ اعلان جدید</span>
+                </div>
+
+                <a href="#" class="notification-item">
+                  <div class="notification-icon">
+                    <i class="fa-solid fa-user-plus"></i>
+                  </div>
+                  <div class="notification-text">
+                    یک دانش‌آموز جدید به مدرسه اضافه شده است.
+                    <div class="notification-time">۱۰ دقیقه پیش</div>
+                  </div>
+                </a>
+
+                <a href="#" class="notification-item">
+                  <div class="notification-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                  </div>
+                  <div class="notification-text">
+                    یک پیام جدید از طرف یکی از والدین دریافت شد.
+                    <div class="notification-time">۳۰ دقیقه پیش</div>
+                  </div>
+                </a>
+
+                <a href="#" class="notification-item">
+                  <div class="notification-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                  </div>
+                  <div class="notification-text">
+                    برنامه امتحانات جدید ثبت شده است.
+                    <div class="notification-time">۱ ساعت پیش</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <button
+              class="header-button"
+              id="themeToggle"
+              type="button"
+              title="تغییر تم"
+            >
+              <i class="fa-solid fa-moon"></i>
+            </button>
+          </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="content" id="mainContent">
+          <div class="announcements-page">
+            <!-- Welcome -->
+            <section class="announcement-welcome">
+              <div>
+                <h1>اطلاعیه‌های مدرسه</h1>
+                <p>
+                  تمام اطلاعیه‌های ثبت‌شده را مدیریت کنید و از آخرین اخبار مدرسه
+                  مطلع باشید.
+                </p>
+              </div>
+
+              <a
+                href="announcement-create.html"
+                class="create-announcement-btn"
+              >
+                <i class="fa-solid fa-plus"></i>
+                ثبت اطلاعیه جدید
+              </a>
+            </section>
+
+            <!-- Statistics -->
+            <section class="announcement-stats">
+              <div class="announcement-stat-card">
+                <div class="stat-icon purple">
+                  <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <div class="stat-info">
+                  <span>کل اطلاعیه‌ها</span>
+                  <strong id="totalAnnouncements">۰</strong>
+                  <small>تمام اطلاعیه‌های ثبت‌شده</small>
+                </div>
+              </div>
+
+              <div class="announcement-stat-card">
+                <div class="stat-icon green">
+                  <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div class="stat-info">
+                  <span>منتشرشده</span>
+                  <strong id="publishedAnnouncements">۰</strong>
+                  <small>قابل مشاهده برای کاربران</small>
+                </div>
+              </div>
+
+              <div class="announcement-stat-card">
+                <div class="stat-icon orange">
+                  <i class="fa-solid fa-file-pen"></i>
+                </div>
+                <div class="stat-info">
+                  <span>پیش‌نویس</span>
+                  <strong id="draftAnnouncements">۰</strong>
+                  <small>منتظر انتشار</small>
+                </div>
+              </div>
+
+              <div class="announcement-stat-card">
+                <div class="stat-icon red">
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <div class="stat-info">
+                  <span>اطلاعیه‌های مهم</span>
+                  <strong id="importantAnnouncements">۰</strong>
+                  <small>دارای اولویت بالا</small>
+                </div>
+              </div>
+            </section>
+
+            <!-- Important Announcement -->
+            <section class="featured-announcement" id="featuredAnnouncement">
+              <div class="featured-icon">
+                <i class="fa-solid fa-bell"></i>
+              </div>
+
+              <div class="featured-content">
+                <span class="featured-label">اطلاعیه مهم مدرسه</span>
+                <h3 id="featuredTitle">عنوان اطلاعیه مهم</h3>
+                <p id="featuredDescription">
+                  متن اطلاعیه مهم در این قسمت نمایش داده می‌شود.
+                </p>
+              </div>
+
+              <button type="button" class="featured-link" id="featuredLink">
+                مشاهده اطلاعیه
+                <i class="fa-solid fa-arrow-left"></i>
+              </button>
+            </section>
+
+            <!-- Filters -->
+            <section class="announcement-filter-section">
+              <div class="filter-header">
+                <div>
+                  <h3>لیست اطلاعیه‌ها</h3>
+                  <p>اطلاعیه موردنظر خود را جست‌وجو یا فیلتر کنید.</p>
+                </div>
+
+                <div class="result-count">
+                  <span id="resultCount">۰</span>
+                  اطلاعیه
+                </div>
+              </div>
+
+              <div class="announcement-filters">
+                <div class="filter-search">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input
+                    type="text"
+                    id="announcementSearch"
+                    placeholder="جست‌وجو در عنوان و متن اطلاعیه..."
+                  />
+                </div>
+
+                <div class="filter-select">
+                  <i class="fa-solid fa-folder"></i>
+                  <select id="categoryFilter">
+                    <option value="all">همه دسته‌بندی‌ها</option>
+                    <option value="عمومی">عمومی</option>
+                    <option value="آموزشی">آموزشی</option>
+                    <option value="امتحانات">امتحانات</option>
+                    <option value="جلسات">جلسات</option>
+                    <option value="اردو و مراسم">اردو و مراسم</option>
+                  </select>
+                </div>
+
+                <div class="filter-select">
+                  <i class="fa-solid fa-sliders"></i>
+                  <select id="statusFilter">
+                    <option value="all">همه وضعیت‌ها</option>
+                    <option value="published">منتشرشده</option>
+                    <option value="draft">پیش‌نویس</option>
+                  </select>
+                </div>
+
+                <div class="filter-date">
+                  <i class="fa-regular fa-calendar-days"></i>
+                  <input
+                    type="text"
+                    id="announcementDatePicker"
+                    placeholder="انتخاب تاریخ"
+                    readonly
+                  />
+                  <button
+                    type="button"
+                    id="clearDateFilter"
+                    title="حذف فیلتر تاریخ"
+                  >
+                    <i class="fa-solid fa-xmark"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="active-filters" id="activeFilters">
+                <span class="filter-hint">
+                  <i class="fa-solid fa-circle-info"></i>
+                  برای مشاهده اطلاعیه‌های یک روز مشخص، تاریخ موردنظر را انتخاب
+                  کنید.
+                </span>
+              </div>
+            </section>
+
+            <!-- Announcement List -->
+            <section class="announcement-list-section">
+              <div class="announcement-list-header">
+                <div>
+                  <h3>آخرین اطلاعیه‌ها</h3>
+                  <span>اطلاعیه‌های ثبت‌شده توسط مدیریت مدرسه</span>
+                </div>
+
+                <div class="sort-wrapper">
+                  <i class="fa-solid fa-arrow-down-wide-short"></i>
+                  <select id="sortFilter">
+                    <option value="newest">جدیدترین</option>
+                    <option value="oldest">قدیمی‌ترین</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="announcement-grid" id="announcementGrid"></div>
+
+              <div
+                class="announcement-empty"
+                id="announcementEmpty"
+                style="display: none"
+              >
+                <div class="empty-icon">
+                  <i class="fa-regular fa-folder-open"></i>
+                </div>
+                <h3>اطلاعیه‌ای پیدا نشد</h3>
+                <p>
+                  با تغییر فیلترها یا جست‌وجوی عبارت دیگری دوباره امتحان کنید.
+                </p>
+                <button type="button" id="resetFilters">حذف فیلترها</button>
+              </div>
+
+              <div
+                class="announcement-pagination"
+                id="announcementPagination"
+              ></div>
+            </section>
+
+            <!-- Bottom Info -->
+            <section class="announcement-bottom-info">
+              <div class="bottom-info-icon">
+                <i class="fa-solid fa-lightbulb"></i>
+              </div>
+              <div>
+                <strong>نکته مدیریتی</strong>
+                <p>
+                  برای اطلاع‌رسانی سریع‌تر، اطلاعیه‌های مهم را با اولویت بالا
+                  ثبت کنید تا در ابتدای فهرست نمایش داده شوند.
+                </p>
+              </div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="../../bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/persian-date@1.1.0/dist/persian-date.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/js/persian-datepicker.min.js"></script>
+
+    <script src="../js/layout.js"></script>
+    <script src="../js/announcements.js"></script>
+  </body>
+</html>

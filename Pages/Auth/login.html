@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود | مدرسه‌یار</title>
+
+    <link href="../../bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../FontAwesome.Pro.7.3.1/Web/css/all.min.css">
+
+    <style>
+        @font-face {
+            font-family: Vazirmatn;
+            src: url("fonts/Vazirmatn.woff2") format("woff2");
+        }
+
+        :root {
+            --bg:#f5f5f5;
+            --surface:#fff;
+            --surface-2:#eee;
+            --surface-3:#e5e5e5;
+            --ink:#171717;
+            --muted:#737373;
+            --line:#e2e2e2;
+            --primary:#525252;
+            --primary-hover:#262626;
+            --primary-soft:#eee;
+            --shadow:0 25px 70px rgba(0,0,0,.07);
+        }
+
+        html[data-theme=dark] {
+            --bg:#090909;
+            --surface:#111214;
+            --surface-2:#1a1c1f;
+            --surface-3:#24272b;
+            --ink:#f1f2f3;
+            --muted:#a0a3a8;
+            --line:#2b2e33;
+            --primary:#e5e7eb;
+            --primary-hover:#fff;
+            --primary-soft:#26282b;
+            --shadow:0 25px 70px rgba(0,0,0,.45);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Vazirmatn, Tahoma, sans-serif;
+            transition: .2s;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        .theme {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--ink);
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .theme:hover {
+            background: var(--surface-2);
+        }
+
+        .card {
+            width: 100%;
+            max-width: 390px;
+            padding: 32px;
+            background: var(--surface);
+            color: unset;
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            box-shadow: var(--shadow);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: var(--ink);
+            color: var(--surface);
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .brand-name {
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .brand-caption {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 2px;
+        }
+
+        h1 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 2;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .input-wrap {
+            display: flex;
+            align-items: center;
+            height: 49px;
+            padding: 0 13px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--surface);
+            transition: .2s;
+        }
+
+        .input-wrap:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+
+        .input-wrap i {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .input-wrap input {
+            width: 100%;
+            height: 100%;
+            padding: 0 10px;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: var(--ink);
+            direction: ltr;
+            text-align: right;
+            font-size: 14px;
+        }
+
+        input::placeholder {
+            color: var(--muted);
+        }
+
+        .error {
+            display: none;
+            color: #dc4545;
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        .submit {
+            width: 100%;
+            height: 48px;
+            margin-top: 19px;
+            border: 0;
+            border-radius: 10px;
+            background: var(--primary);
+            color: var(--surface);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .submit:hover {
+            background: var(--primary-hover);
+            color: var(--bg);
+        }
+
+        .submit:active {
+            transform: scale(.98);
+        }
+
+        .footer {
+            margin-top: 23px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        @media(max-width: 450px) {
+            .card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<button class="theme" id="themeToggle" type="button">
+    <i class="fa-solid fa-moon"></i>
+</button>
+
+<main class="card">
+
+    <div class="brand">
+        <div class="brand-icon">م</div>
+        <div>
+            <div class="brand-name">مدرسه‌یار</div>
+            <div class="brand-caption">سامانه هوشمند مدیریت مدارس</div>
+        </div>
+    </div>
+
+    <h1>ورود به حساب کاربری</h1>
+
+    <p class="description">
+        شماره موبایل خود را وارد کنید تا کد تأیید برای شما ارسال شود.
+    </p>
+
+    <form id="loginForm">
+
+        <label for="phone">شماره موبایل</label>
+
+        <div class="input-wrap">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+
+            <input
+                type="tel"
+                id="phone"
+                placeholder="09123456789"
+                maxlength="11"
+                inputmode="numeric"
+                autocomplete="tel"
+                required
+            >
+        </div>
+
+        <div class="error" id="phoneError">
+            شماره موبایل واردشده معتبر نیست.
+        </div>
+
+        <button class="submit" type="submit">
+            دریافت کد تأیید
+            <i class="fa-solid fa-arrow-left me-1"></i>
+        </button>
+
+    </form>
+
+    <div class="footer">
+        © مدرسه‌یار | تمامی حقوق محفوظ است.
+    </div>
+
+</main>
+
+<script>
+    const phoneInput = document.getElementById("phone");
+    const loginForm = document.getElementById("loginForm");
+    const phoneError = document.getElementById("phoneError");
+    const themeToggle = document.getElementById("themeToggle");
+
+    // Theme
+    const savedTheme = localStorage.getItem("school-theme") || "light";
+
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    updateThemeIcon(savedTheme);
+
+    function updateThemeIcon(theme) {
+        themeToggle.innerHTML = theme === "dark"
+            ? '<i class="fa-solid fa-sun"></i>'
+            : '<i class="fa-solid fa-moon"></i>';
+    }
+
+    themeToggle.addEventListener("click", () => {
+        const theme = document.documentElement.getAttribute("data-theme") === "dark"
+            ? "light"
+            : "dark";
+
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("school-theme", theme);
+
+        updateThemeIcon(theme);
+    });
+
+    // Phone input
+    phoneInput.addEventListener("input", () => {
+        phoneInput.value = phoneInput.value.replace(/\D/g, "").slice(0, 11);
+        phoneError.style.display = "none";
+    });
+
+    // Login
+    loginForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const phone = phoneInput.value.trim();
+
+        if (!/^09\d{9}$/.test(phone)) {
+            phoneError.style.display = "block";
+            phoneInput.focus();
+            return;
+        }
+
+        // Generate random 6-digit code for testing
+        const code = String(Math.floor(100000 + Math.random() * 900000));
+
+        sessionStorage.setItem("school-phone", phone);
+        sessionStorage.setItem("school-code", code);
+
+        window.location.href = "verify.html";
+    });
+</script>
+
+</body>
+</html>
