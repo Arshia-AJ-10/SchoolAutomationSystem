@@ -1,2860 +1,3653 @@
 <!doctype html>
 <html lang="fa" dir="rtl" data-theme="light">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="مدرسه‌یار؛ سامانه یکپارچه مدیریت و اتوماسیون مدارس">
-<meta name="theme-color" content="#f5f5f5">
-<title>مدرسه‌یار | مدرسه، یک قدم جلوتر</title>
-
-<link href="bootstrap/bootstrap.min.css" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="FontAwesome.Pro.7.3.1/Web/css/all.min.css">
-
-<style>
-:root{
-    --bg:#f5f5f5;
-    --surface:#fff;
-    --surface-2:#eee;
-    --surface-3:#e5e5e5;
-    --ink:#171717;
-    --muted:#737373;
-    --line:#e2e2e2;
-    --primary:#525252;
-    --primary-hover:#262626;
-    --primary-soft:#eee;
-    --shadow:0 25px 70px rgba(0,0,0,.07);
-    --nav-bg:rgba(245,245,245,.9);
-    --scroll-track:#ededed;
-    --scroll-thumb:#999;
-}
-
-html[data-theme=dark]{
-    --bg:#090909;
-    --surface:#111214;
-    --surface-2:#1a1c1f;
-    --surface-3:#24272b;
-    --ink:#f1f2f3;
-    --muted:#a0a3a8;
-    --line:#2b2e33;
-    --primary:#e5e7eb;
-    --primary-hover:#fff;
-    --primary-soft:#26282b;
-    --shadow:0 25px 70px rgba(0,0,0,.45);
-    --nav-bg:rgba(9,9,9,.9);
-    --scroll-track:#151515;
-    --scroll-thumb:#555;
-}
-
-/* تنظیمات عمومی */
-*{box-sizing:border-box}
-
-html{
-    scroll-behavior:smooth;
-    scroll-padding-top:90px;
-    scrollbar-width:thin;
-    scrollbar-color:var(--scroll-thumb) var(--scroll-track);
-}
-
-body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:"Vazirmatn",sans-serif;
-    overflow-x:hidden;
-    transition:background .3s,color .3s;
-}
-
-body::-webkit-scrollbar{width:10px}
-body::-webkit-scrollbar-track{background:var(--scroll-track)}
-body::-webkit-scrollbar-thumb{
-    background:var(--scroll-thumb);
-    border:3px solid var(--scroll-track);
-    border-radius:20px;
-}
-body::-webkit-scrollbar-thumb:hover{background:var(--primary)}
-
-a{text-decoration:none}
-button,input,textarea{font-family:inherit}
-
-/* نشانگر مدادی */
-*{
-    cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate(45 16 16)'%3E%3Cpath d='M12 4h8v19l-4 6-4-6z' fill='%23e5e7eb' stroke='%23262626' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M12 8h8M12 21h8' stroke='%23737373' stroke-width='1.2'/%3E%3Cpath d='M12 23l4 6 4-6z' fill='%23262626'/%3E%3C/g%3E%3C/svg%3E") 5 27,pointer;
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-textarea:focus-visible{
-    outline:2px solid var(--primary);
-    outline-offset:4px;
-}
-
-.container{position:relative;z-index:1}
-
-.section-pad{padding:100px 0}
-
-.section-label{
-    display:inline-flex;
-    align-items:center;
-    gap:9px;
-    color:var(--primary);
-    background:var(--primary-soft);
-    border:1px solid var(--line);
-    border-radius:100px;
-    padding:9px 16px;
-    font-size:12px;
-    font-weight:800;
-    margin-bottom:20px;
-}
-
-.section-title{
-    font-size:clamp(28px,4vw,44px);
-    line-height:1.5;
-    font-weight:900;
-    letter-spacing:-1.4px;
-}
-
-.section-desc{
-    color:var(--muted);
-    line-height:2.2;
-    max-width:650px;
-    font-size:13px;
-}
-
-.btn-main,.btn-soft{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:10px;
-    border-radius:14px;
-    padding:14px 22px;
-    font-weight:800;
-    font-size:13px;
-    transition:background .25s,color .25s,border-color .25s,transform .25s,box-shadow .25s;
-}
-
-.btn-main{
-    color:#fff;
-    background:#404040;
-    border:1px solid #404040;
-}
-
-.btn-main:hover{
-    color:#fff;
-    background:#262626;
-    border-color:#262626;
-    transform:translateY(-3px);
-    box-shadow:0 10px 25px rgba(0,0,0,.12);
-}
-
-.btn-soft{
-    color:var(--ink);
-    background:var(--surface);
-    border:1px solid var(--line);
-}
-
-.btn-soft:hover{
-    color:var(--primary);
-    border-color:var(--primary);
-    transform:translateY(-3px);
-    box-shadow:0 10px 25px rgba(0,0,0,.06);
-}
-
-html[data-theme=dark] .btn-main{
-    color:#111;
-    background:#e5e7eb;
-    border-color:#e5e7eb;
-}
-
-html[data-theme=dark] .btn-main:hover{
-    color:#111;
-    background:#fff;
-    border-color:#fff;
-}
-
-/* لودر دایره‌ای */
-#pageLoader{
-    position:fixed;
-    inset:0;
-    z-index:99999;
-    display:grid;
-    place-items:center;
-    background:#090a0c;
-    color:#fff;
-    transition:opacity .5s,visibility .5s;
-}
-
-#pageLoader.hide{
-    opacity:0;
-    visibility:hidden;
-    pointer-events:none;
-}
-
-.loader-content{text-align:center}
-
-.circle-loader{
-    width:100px;
-    height:100px;
-    position:relative;
-    margin:0 auto 24px;
-    display:grid;
-    place-items:center;
-}
-
-.circle-loader svg{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    transform:rotate(-90deg);
-}
-
-.loader-track{
-    fill:none;
-    stroke:rgba(255,255,255,.1);
-    stroke-width:4;
-}
-
-.loader-progress{
-    fill:none;
-    stroke:#e5e7eb;
-    stroke-width:4;
-    stroke-linecap:round;
-    stroke-dasharray:264;
-    stroke-dashoffset:80;
-    animation:loaderRotate 1.6s ease-in-out infinite;
-}
-
-.loader-center{
-    width:55px;
-    height:55px;
-    display:grid;
-    place-items:center;
-    border-radius:18px;
-    color:#111;
-    background:#e5e7eb;
-    font-size:24px;
-    box-shadow:0 0 35px rgba(255,255,255,.12);
-}
-
-.loader-dot{
-    position:absolute;
-    width:10px;
-    height:10px;
-    border-radius:50%;
-    background:#fff;
-    top:0;
-    left:50%;
-    transform:translateX(-50%);
-    box-shadow:0 0 15px rgba(255,255,255,.7);
-}
-
-.loader-content strong{
-    display:block;
-    font-size:21px;
-    font-weight:900;
-}
-
-.loader-content small{
-    display:block;
-    color:#858585;
-    margin-top:7px;
-    font-size:11px;
-}
-
-@keyframes loaderRotate{
-    0%{stroke-dashoffset:264;transform:rotate(0deg)}
-    50%{stroke-dashoffset:75}
-    100%{stroke-dashoffset:264;transform:rotate(360deg)}
-}
-
-/* منو */
-.navbar{
-    padding:15px 0;
-    background:var(--nav-bg);
-    backdrop-filter:blur(20px);
-    border-bottom:1px solid var(--line);
-}
-
-.brand-mark{
-    width:44px;
-    height:44px;
-    display:grid;
-    place-items:center;
-    color:#101010;
-    background:#e5e7eb;
-    border-radius:15px;
-    font-size:21px;
-}
-
-.brand-name{
-    display:block;
-    color:var(--ink);
-    font-size:19px;
-    font-weight:900;
-}
-
-.brand-caption{
-    display:block;
-    color:var(--muted);
-    font-size:9px;
-}
-
-.navbar .nav-link{
-    color:var(--muted);
-    font-size:12px;
-    font-weight:700;
-    margin:0 6px;
-    transition:color .2s,transform .2s;
-}
-
-.navbar .nav-link:hover{
-    color:var(--primary);
-    transform:translateY(-2px);
-}
-
-.theme-toggle{
-    width:42px;
-    height:42px;
-    display:inline-grid;
-    place-items:center;
-    border-radius:13px;
-    border:1px solid var(--line);
-    color:var(--ink);
-    background:var(--surface);
-    font-size:16px;
-    transition:transform .3s,background .3s;
-}
-
-.theme-toggle:hover{transform:rotate(15deg) scale(1.05)}
-.navbar-toggler{color:var(--ink)}
-
-/* هیرو */
-.hero{
-    position:relative;
-    overflow:hidden;
-    padding:100px 0 95px;
-    background:var(--bg);
-    isolation:isolate;
-}
-
-.hero:before{
-    content:"";
-    position:absolute;
-    z-index:-1;
-    width:650px;
-    height:650px;
-    border-radius:50%;
-    top:-330px;
-    left:-180px;
-    background:radial-gradient(circle,color-mix(in srgb,var(--primary) 15%,transparent),transparent 68%);
-}
-
-.hero:after{
-    content:"SCHOOL";
-    position:absolute;
-    z-index:-1;
-    left:-18px;
-    bottom:-74px;
-    font-size:clamp(100px,18vw,250px);
-    line-height:1;
-    font-weight:900;
-    letter-spacing:-12px;
-    color:color-mix(in srgb,var(--ink) 4%,transparent);
-    direction:ltr;
-}
-
-.hero-kicker{
-    display:inline-flex;
-    align-items:center;
-    gap:9px;
-    color:var(--primary);
-    font-size:12px;
-    font-weight:900;
-    margin-bottom:23px;
-}
-
-.hero-kicker:before{
-    content:"";
-    width:27px;
-    height:2px;
-    background:#999;
-}
-
-.hero h1{
-    font-size:clamp(40px,5.6vw,68px);
-    line-height:1.42;
-    font-weight:900;
-    letter-spacing:-2.5px;
-    margin-bottom:22px;
-}
-
-.hero h1 .highlight{
-    display:inline-block;
-    color:#101010;
-    background:#e5e7eb;
-    padding:0 13px 5px;
-    border-radius:10px 22px;
-    transform:rotate(-1.5deg);
-}
-
-.hero-text{
-    color:var(--muted);
-    font-size:14px;
-    line-height:2.3;
-    max-width:540px;
-}
-
-.hero-actions{
-    display:flex;
-    flex-wrap:wrap;
-    gap:12px;
-    margin-top:30px;
-}
-
-.hero-note{
-    display:flex;
-    align-items:center;
-    gap:9px;
-    color:var(--muted);
-    font-size:11px;
-    margin-top:24px;
-}
-
-.hero-note i{color:var(--primary);font-size:16px}
-
-.hero-visual{
-    position:relative;
-    min-height:480px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-}
-
-.orbit{
-    position:absolute;
-    width:420px;
-    height:420px;
-    border-radius:50%;
-    border:1px dashed color-mix(in srgb,var(--primary) 35%,transparent);
-    animation:orbit 38s linear infinite;
-}
-
-.orbit:before,.orbit:after{
-    content:"";
-    position:absolute;
-    width:13px;
-    height:13px;
-    border-radius:50%;
-    background:#aaa;
-}
-
-.orbit:before{top:50px;right:42px}
-.orbit:after{bottom:55px;left:30px;background:#777}
-
-@keyframes orbit{to{transform:rotate(360deg)}}
-
-.dashboard{
-    position:relative;
-    z-index:2;
-    width:min(100%,470px);
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:27px;
-    padding:19px;
-    box-shadow:var(--shadow);
-    transform:rotate(1.4deg);
-    transition:transform .4s,box-shadow .4s;
-}
-
-.dashboard:hover{
-    transform:rotate(0) translateY(-5px);
-    box-shadow:0 30px 80px rgba(0,0,0,.13);
-}
-
-.dash-top{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:2px 3px 16px;
-    border-bottom:1px solid var(--line);
-}
-
-.dash-title{font-size:12px;font-weight:900}
-
-.dash-avatar{
-    width:34px;
-    height:34px;
-    display:grid;
-    place-items:center;
-    border-radius:12px;
-    background:var(--surface-2);
-    color:var(--primary);
-}
-
-.dash-welcome{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    background:var(--surface-2);
-    border-radius:17px;
-    padding:15px;
-    margin:16px 0;
-}
-
-.dash-welcome small{color:var(--muted);font-size:9px}
-.dash-welcome strong{display:block;font-size:15px;margin:5px 0}
-
-.welcome-icon{
-    width:43px;
-    height:43px;
-    display:grid;
-    place-items:center;
-    border-radius:14px;
-    color:#101010;
-    background:#e5e7eb;
-    font-size:21px;
-}
-
-.mini-stats{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:9px;
-}
-
-.mini-stat{
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:12px 10px;
-}
-
-.mini-stat small{
-    display:block;
-    color:var(--muted);
-    font-size:9px;
-}
-
-.mini-stat strong{
-    display:block;
-    font-size:21px;
-    margin-top:5px;
-}
-
-.mini-stat i{color:var(--primary);margin-left:3px}
-
-.dash-bottom{
-    display:grid;
-    grid-template-columns:1.2fr .8fr;
-    gap:10px;
-    margin-top:11px;
-}
-
-.dash-box{
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:13px;
-    min-height:112px;
-}
-
-.dash-box-title{
-    font-size:10px;
-    font-weight:900;
-    margin-bottom:12px;
-}
-
-.bar-row{
-    display:flex;
-    align-items:center;
-    gap:7px;
-    margin:9px 0;
-    font-size:8px;
-    color:var(--muted);
-}
-
-.bar{
-    height:6px;
-    background:var(--surface-2);
-    border-radius:20px;
-    flex:1;
-    overflow:hidden;
-}
-
-.bar span{
-    display:block;
-    height:100%;
-    background:var(--primary);
-    border-radius:inherit;
-}
-
-.calendar-days{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:5px;
-}
-
-.calendar-days span{
-    padding:6px 0;
-    text-align:center;
-    font-size:8px;
-    border-radius:7px;
-    background:var(--surface-2);
-    color:var(--muted);
-}
-
-.calendar-days .active{
-    color:#101010;
-    background:#e5e7eb;
-    font-weight:900;
-}
-
-.float-card{
-    position:absolute;
-    z-index:3;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    background:var(--surface);
-    padding:12px 15px;
-    border:1px solid var(--line);
-    border-radius:16px;
-    box-shadow:var(--shadow);
-    font-size:11px;
-    font-weight:800;
-    animation:floatAnimation 5s ease-in-out infinite;
-}
-
-.float-card i{
-    width:34px;
-    height:34px;
-    display:grid;
-    place-items:center;
-    border-radius:11px;
-    background:var(--surface-2);
-    color:var(--primary);
-    font-size:17px;
-}
-
-.float-card small{
-    display:block;
-    color:var(--muted);
-    font-size:9px;
-    font-weight:500;
-    margin-top:3px;
-}
-
-.float-one{top:27px;right:-4px}
-.float-two{bottom:25px;left:-5px;animation-delay:1.5s}
-
-@keyframes floatAnimation{
-    0%,100%{transform:translateY(0)}
-    50%{transform:translateY(-9px)}
-}
-
-.hero-sticker{
-    position:absolute;
-    z-index:4;
-    top:45px;
-    left:15px;
-    width:75px;
-    height:75px;
-    display:grid;
-    place-items:center;
-    text-align:center;
-    border-radius:50%;
-    background:#dedede;
-    color:#292929;
-    font-size:10px;
-    font-weight:900;
-    line-height:1.5;
-    transform:rotate(12deg);
-}
-
-/* نوار اعتماد و آمار */
-.trust-strip{
-    background:var(--surface);
-    border-block:1px solid var(--line);
-    padding:24px 0;
-}
-
-.trust-item{
-    color:var(--muted);
-    font-size:11px;
-    font-weight:800;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:9px;
-}
-
-.trust-item i{color:var(--primary);font-size:17px}
-
-.stats-section{padding:45px 0}
-
-.stat-card{
-    text-align:center;
-    padding:15px;
-    border-left:1px solid var(--line);
-}
-
-.stat-card:last-child{border-left:0}
-
-.stat-card strong{
-    display:block;
-    color:var(--primary);
-    font-size:35px;
-    font-weight:900;
-}
-
-.stat-card span{color:var(--muted);font-size:11px}
-
-/* نمودارها */
-.analytics-section{background:var(--bg)}
-
-.chart-card{
-    height:100%;
-    padding:28px;
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:24px;
-    box-shadow:0 10px 35px rgba(0,0,0,.025);
-    transition:transform .35s,border-color .35s,box-shadow .35s;
-}
-
-.chart-card:hover{
-    transform:translateY(-6px);
-    border-color:var(--primary);
-    box-shadow:var(--shadow);
-}
-
-.chart-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:15px;
-}
-
-.chart-header h3{
-    font-size:15px;
-    font-weight:900;
-    margin:0 0 7px;
-}
-
-.chart-header small{
-    color:var(--muted);
-    font-size:10px;
-}
-
-.chart-badge{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    background:var(--surface-2);
-    color:var(--primary);
-    padding:8px 12px;
-    border-radius:30px;
-    font-size:10px;
-    font-weight:900;
-}
-
-.chart-summary{
-    display:flex;
-    align-items:baseline;
-    gap:10px;
-    margin:25px 0 10px;
-}
-
-.chart-summary strong{
-    font-size:32px;
-    font-weight:900;
-    direction:ltr;
-}
-
-.chart-summary span{
-    color:var(--muted);
-    font-size:10px;
-}
-
-.line-chart{
-    width:100%;
-    overflow:hidden;
-    margin-top:10px;
-}
-
-.line-chart svg{
-    display:block;
-    width:100%;
-    height:auto;
-    overflow:visible;
-}
-
-.chart-grid-line{
-    stroke:var(--line);
-    stroke-width:1;
-    stroke-dasharray:4 5;
-}
-
-.chart-line{
-    fill:none;
-    stroke:var(--primary);
-    stroke-width:3;
-    stroke-linecap:round;
-    stroke-linejoin:round;
-    stroke-dasharray:1000;
-    stroke-dashoffset:1000;
-    animation:drawChart 2s ease forwards;
-}
-
-.chart-area{
-    opacity:0;
-    animation:showChartArea 1s ease 1s forwards;
-}
-
-.chart-point{
-    fill:var(--surface);
-    stroke:var(--primary);
-    stroke-width:3;
-    transform-box:fill-box;
-    transform-origin:center;
-    animation:pointAppear .4s ease backwards;
-}
-
-.chart-point:nth-of-type(1){animation-delay:.3s}
-.chart-point:nth-of-type(2){animation-delay:.5s}
-.chart-point:nth-of-type(3){animation-delay:.7s}
-.chart-point:nth-of-type(4){animation-delay:.9s}
-.chart-point:nth-of-type(5){animation-delay:1.1s}
-.chart-point:nth-of-type(6){animation-delay:1.3s}
-.chart-point:nth-of-type(7){animation-delay:1.5s}
-
-@keyframes drawChart{to{stroke-dashoffset:0}}
-@keyframes showChartArea{to{opacity:.12}}
-@keyframes pointAppear{
-    from{opacity:0;transform:scale(0)}
-    to{opacity:1;transform:scale(1)}
-}
-
-.chart-labels{
-    display:flex;
-    justify-content:space-between;
-    color:var(--muted);
-    font-size:9px;
-    margin-top:5px;
-}
-
-.donut-wrapper{
-    min-height:255px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:25px;
-}
-
-.donut-chart{
-    width:175px;
-    height:175px;
-    position:relative;
-    flex-shrink:0;
-}
-
-.donut-chart svg{
-    width:100%;
-    height:100%;
-    transform:rotate(-90deg);
-}
-
-.donut-track{
-    fill:none;
-    stroke:var(--surface-2);
-    stroke-width:13;
-}
-
-.donut-segment{
-    fill:none;
-    stroke-width:13;
-    stroke-linecap:round;
-    stroke-dasharray:251;
-    stroke-dashoffset:251;
-    animation:donutAppear 1.5s ease forwards;
-}
-
-.donut-segment.present{stroke:#737373;animation-delay:.2s}
-.donut-segment.absent{stroke:#b8b8b8;animation-delay:.4s}
-.donut-segment.late{stroke:#d9d9d9;animation-delay:.6s}
-
-@keyframes donutAppear{to{stroke-dashoffset:0}}
-
-.donut-center{
-    position:absolute;
-    inset:0;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    pointer-events:none;
-}
-
-.donut-center strong{
-    font-size:25px;
-    font-weight:900;
-}
-
-.donut-center small{
-    color:var(--muted);
-    font-size:9px;
-}
-
-.donut-legend{
-    display:flex;
-    flex-direction:column;
-    gap:16px;
-}
-
-.legend-item{
-    display:flex;
-    align-items:center;
-    gap:9px;
-    color:var(--muted);
-    font-size:10px;
-}
-
-.legend-dot{
-    width:9px;
-    height:9px;
-    border-radius:50%;
-    flex-shrink:0;
-}
-
-.legend-item strong{
-    color:var(--ink);
-    margin-right:auto;
-    font-size:11px;
-}
-
-.chart-footer{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    border-top:1px solid var(--line);
-    padding-top:17px;
-    margin-top:15px;
-    color:var(--muted);
-    font-size:9px;
-}
-
-/* امکانات */
-.features-section,.steps-section,.themes-section,.faq-section{
-    background:var(--surface);
-}
-
-.feature-card{
-    position:relative;
-    height:100%;
-    padding:27px;
-    background:var(--bg);
-    border:1px solid var(--line);
-    border-radius:23px;
-    transition:transform .35s,border-color .35s,box-shadow .35s;
-    overflow:hidden;
-}
-
-.feature-card:after{
-    content:"";
-    position:absolute;
-    width:95px;
-    height:95px;
-    border-radius:50%;
-    left:-45px;
-    bottom:-50px;
-    background:var(--primary-soft);
-    transition:transform .4s;
-}
-
-.feature-card:hover{
-    transform:translateY(-7px);
-    box-shadow:var(--shadow);
-    border-color:var(--primary);
-}
-
-.feature-card:hover:after{transform:scale(1.7)}
-
-.feature-icon{
-    width:53px;
-    height:53px;
-    display:grid;
-    place-items:center;
-    border-radius:17px;
-    background:var(--surface-2);
-    color:var(--primary);
-    font-size:22px;
-    margin-bottom:21px;
-    transition:transform .35s,background .35s;
-}
-
-.feature-card:hover .feature-icon{
-    transform:rotate(-8deg) scale(1.08);
-    background:var(--surface-3);
-}
-
-.feature-card h3{
-    font-size:16px;
-    font-weight:900;
-    margin-bottom:11px;
-}
-
-.feature-card p{
-    color:var(--muted);
-    font-size:11px;
-    line-height:2.2;
-    margin:0;
-}
-
-/* بخش معرفی */
-.manifesto{
-    padding:78px 0;
-    background:#e5e5e5;
-    color:#171717;
-    overflow:hidden;
-    position:relative;
-}
-
-.manifesto:after{
-    content:"01";
-    position:absolute;
-    left:4%;
-    top:-70px;
-    font-size:260px;
-    font-weight:900;
-    opacity:.07;
-}
-
-.manifesto h2{
-    font-size:clamp(28px,4vw,47px);
-    line-height:1.5;
-    font-weight:900;
-}
-
-.manifesto p{
-    max-width:590px;
-    font-size:13px;
-    line-height:2.2;
-    color:#555;
-}
-
-.manifesto-mark{
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    border:1px solid rgba(0,0,0,.2);
-    border-radius:50px;
-    padding:9px 15px;
-    font-size:11px;
-    font-weight:900;
-    margin-bottom:20px;
-}
-
-/* پنل‌ها */
-.platform-section{background:var(--bg)}
-
-.platform-panel{
-    background:#17191c;
-    color:#fff;
-    border-radius:30px;
-    padding:55px;
-    position:relative;
-    overflow:hidden;
-}
-
-.platform-panel:after{
-    content:"";
-    position:absolute;
-    width:360px;
-    height:360px;
-    border:1px solid rgba(255,255,255,.1);
-    border-radius:50%;
-    left:-120px;
-    bottom:-240px;
-    box-shadow:0 0 0 35px rgba(255,255,255,.025);
-}
-
-.platform-panel .section-label{
-    background:rgba(255,255,255,.08);
-    color:#e5e7eb;
-    border-color:rgba(255,255,255,.15);
-}
-
-.platform-panel .section-desc{color:#999}
-
-.platform-list{
-    list-style:none;
-    padding:0;
-    margin:25px 0 0;
-}
-
-.platform-list li{
-    display:flex;
-    gap:11px;
-    align-items:center;
-    color:#ddd;
-    font-size:12px;
-    margin:15px 0;
-}
-
-.platform-list i,.module-item i{color:#e5e7eb}
-
-.module-stack{
-    position:relative;
-    z-index:1;
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:12px;
-}
-
-.module-item{
-    padding:19px;
-    border:1px solid rgba(255,255,255,.12);
-    background:rgba(255,255,255,.05);
-    border-radius:17px;
-    transition:background .3s,transform .3s,border-color .3s;
-}
-
-.module-item:hover{
-    background:rgba(255,255,255,.12);
-    transform:translateY(-5px) scale(1.02);
-    border-color:rgba(255,255,255,.3);
-}
-
-.module-item i{font-size:21px}
-
-.module-item strong{
-    display:block;
-    font-size:12px;
-    margin-top:12px;
-}
-
-.module-item small{color:#999;font-size:9px}
-
-/* امکانات تکمیلی */
-.capabilities-section{background:var(--bg)}
-
-.capability-card{
-    height:100%;
-    padding:25px;
-    border:1px solid var(--line);
-    border-radius:20px;
-    background:var(--surface);
-    transition:transform .35s,border-color .35s,box-shadow .35s;
-}
-
-.capability-card:hover{
-    transform:translateY(-6px);
-    border-color:var(--primary);
-    box-shadow:var(--shadow);
-}
-
-.capability-top{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    margin-bottom:20px;
-}
-
-.capability-icon{
-    width:48px;
-    height:48px;
-    display:grid;
-    place-items:center;
-    border-radius:15px;
-    background:var(--surface-2);
-    color:var(--primary);
-    font-size:20px;
-    transition:transform .3s;
-}
-
-.capability-card:hover .capability-icon{transform:rotate(-8deg)}
-
-.capability-number{
-    color:var(--muted);
-    font-size:11px;
-    font-weight:800;
-}
-
-.capability-card h3{
-    font-size:15px;
-    font-weight:900;
-    margin-bottom:13px;
-}
-
-.capability-list{
-    list-style:none;
-    padding:0;
-    margin:0;
-}
-
-.capability-list li{
-    display:flex;
-    align-items:flex-start;
-    gap:9px;
-    color:var(--muted);
-    font-size:10px;
-    line-height:2;
-    margin:9px 0;
-}
-
-.capability-list i{
-    color:var(--primary);
-    margin-top:5px;
-    font-size:10px;
-}
-
-.capability-footer{
-    margin-top:18px;
-    padding-top:14px;
-    border-top:1px solid var(--line);
-    color:var(--muted);
-    font-size:9px;
-}
-
-.workflow-box{
-    background:var(--surface-2);
-    border:1px solid var(--line);
-    border-radius:25px;
-    padding:30px;
-}
-
-.workflow-item{
-    display:flex;
-    align-items:center;
-    gap:13px;
-    height:100%;
-}
-
-.workflow-icon{
-    width:43px;
-    height:43px;
-    flex-shrink:0;
-    display:grid;
-    place-items:center;
-    background:var(--surface);
-    color:var(--primary);
-    border:1px solid var(--line);
-    border-radius:13px;
-    transition:transform .3s;
-}
-
-.workflow-item:hover .workflow-icon{transform:scale(1.1) rotate(-7deg)}
-
-.workflow-item strong{
-    display:block;
-    font-size:11px;
-    font-weight:900;
-}
-
-.workflow-item small{
-    display:block;
-    color:var(--muted);
-    font-size:9px;
-    margin-top:5px;
-}
-
-/* مراحل و نقش‌ها */
-.step-card{
-    padding:25px 22px;
-    border:1px solid var(--line);
-    border-radius:20px;
-    height:100%;
-    background:var(--bg);
-    transition:transform .3s,border-color .3s,box-shadow .3s;
-}
-
-.step-card:hover{
-    transform:translateY(-5px);
-    border-color:var(--primary);
-    box-shadow:var(--shadow);
-}
-
-.step-number{
-    width:40px;
-    height:40px;
-    display:grid;
-    place-items:center;
-    border-radius:13px;
-    background:#e5e7eb;
-    color:#111;
-    font-weight:900;
-    margin-bottom:20px;
-}
-
-.step-card h3{font-size:15px;font-weight:900}
-
-.step-card p{
-    font-size:11px;
-    line-height:2.2;
-    color:var(--muted);
-    margin:10px 0 0;
-}
-
-.role-card{
-    padding:27px;
-    border-radius:22px;
-    background:var(--surface);
-    border:1px solid var(--line);
-    height:100%;
-    transition:transform .3s,box-shadow .3s;
-}
-
-.role-card:hover{
-    transform:translateY(-5px);
-    box-shadow:var(--shadow);
-}
-
-.role-icon{
-    width:49px;
-    height:49px;
-    display:grid;
-    place-items:center;
-    border-radius:15px;
-    color:var(--primary);
-    background:var(--surface-2);
-    font-size:22px;
-    transition:transform .3s;
-}
-
-.role-card:hover .role-icon{transform:rotate(-8deg) scale(1.08)}
-
-.role-card h3{
-    font-size:16px;
-    font-weight:900;
-    margin:18px 0 10px;
-}
-
-.role-card p{
-    color:var(--muted);
-    font-size:11px;
-    line-height:2.2;
-    margin:0;
-}
-
-/* تم کلاس‌ها */
-.theme-card{
-    height:100%;
-    padding:23px;
-    border-radius:23px;
-    background:var(--bg);
-    border:1px solid var(--line);
-    transition:transform .35s,border-color .35s,box-shadow .35s;
-}
-
-.theme-card:hover{
-    transform:translateY(-6px);
-    box-shadow:var(--shadow);
-    border-color:var(--primary);
-}
-
-.theme-preview{
-    height:135px;
-    border-radius:17px;
-    padding:15px;
-    margin-bottom:18px;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-    overflow:hidden;
-}
-
-.theme-preview-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-.theme-preview-title{font-size:11px;font-weight:900}
-
-.theme-preview-dot{
-    width:9px;
-    height:9px;
-    border-radius:50%;
-}
-
-.theme-preview-lines{
-    display:flex;
-    flex-direction:column;
-    gap:7px;
-}
-
-.theme-preview-lines span{
-    height:7px;
-    border-radius:10px;
-    display:block;
-    background:rgba(0,0,0,.12);
-}
-
-.theme-preview-lines span:nth-child(1){width:65%}
-.theme-preview-lines span:nth-child(2){width:85%}
-.theme-preview-lines span:nth-child(3){width:45%}
-
-.theme-preview-buttons{
-    display:flex;
-    gap:7px;
-}
-
-.theme-preview-buttons span{
-    width:45px;
-    height:13px;
-    border-radius:5px;
-}
-
-.theme-card h3{
-    font-size:14px;
-    font-weight:900;
-    margin-bottom:7px;
-}
-
-.theme-card p{
-    color:var(--muted);
-    font-size:10px;
-    line-height:2;
-    margin:0;
-}
-
-.theme-tag{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    padding:6px 10px;
-    border-radius:30px;
-    font-size:9px;
-    font-weight:800;
-    background:var(--surface-2);
-    color:var(--muted);
-    margin-top:14px;
-}
-
-.theme-info{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-top:12px;
-}
-
-.theme-colors{display:flex;gap:5px}
-
-.theme-colors span{
-    width:16px;
-    height:16px;
-    border-radius:50%;
-    border:2px solid var(--surface);
-}
-
-/* دریافت اشتراک */
-.pricing-section{background:var(--bg)}
-
-.subscription-card{
-    height:100%;
-    padding:35px 30px;
-    border:1px solid var(--line);
-    border-radius:24px;
-    background:var(--surface);
-    transition:transform .35s,border-color .35s,box-shadow .35s;
-    position:relative;
-    overflow:hidden;
-}
-
-.subscription-card:hover{
-    transform:translateY(-7px);
-    box-shadow:var(--shadow);
-    border-color:var(--primary);
-}
-
-.subscription-icon{
-    width:58px;
-    height:58px;
-    display:grid;
-    place-items:center;
-    border-radius:18px;
-    background:var(--surface-2);
-    color:var(--primary);
-    font-size:24px;
-    margin-bottom:22px;
-    transition:transform .3s;
-}
-
-.subscription-card:hover .subscription-icon{transform:scale(1.08) rotate(-7deg)}
-
-.subscription-card h3{
-    font-size:19px;
-    font-weight:900;
-    margin-bottom:12px;
-}
-
-.subscription-card p{
-    color:var(--muted);
-    font-size:11px;
-    line-height:2.2;
-    margin-bottom:25px;
-}
-
-.subscription-card .btn-main,
-.subscription-card .btn-soft{width:100%}
-
-.subscription-card.featured{
-    background:var(--surface-2);
-    border-color:var(--primary);
-}
-
-.subscription-card.featured .subscription-icon{background:var(--surface)}
-
-/* سؤالات متداول */
-.accordion-item{
-    border:1px solid var(--line)!important;
-    border-radius:14px!important;
-    overflow:hidden;
-    margin-bottom:12px;
-    background:var(--bg);
-    transition:border-color .3s;
-}
-
-.accordion-item:hover{border-color:var(--primary)!important}
-
-.accordion-button{
-    font-family:inherit;
-    font-size:12px;
-    font-weight:800;
-    padding:19px;
-    background:var(--bg);
-    color:var(--ink);
-    box-shadow:none!important;
-}
-
-.accordion-button:not(.collapsed){
-    color:var(--primary);
-    background:var(--surface-2);
-}
-
-.accordion-button:after{filter:grayscale(1)}
-
-.accordion-body{
-    color:var(--muted);
-    font-size:11px;
-    line-height:2.2;
-    padding:0 19px 19px;
-    background:var(--surface-2);
-}
-
-/* تماس و فرم */
-.cta-section{padding:90px 0}
-
-.cta-box{
-    padding:55px 35px;
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:30px;
-    position:relative;
-    overflow:hidden;
-    box-shadow:var(--shadow);
-}
-
-.cta-box:before,.cta-box:after{
-    content:"";
-    position:absolute;
-    width:180px;
-    height:180px;
-    border:1px solid color-mix(in srgb,var(--primary) 20%,transparent);
-    border-radius:50%;
-    pointer-events:none;
-}
-
-.cta-box:before{right:-90px;top:-110px}
-.cta-box:after{left:-90px;bottom:-110px}
-
-.cta-heading{
-    text-align:center;
-    position:relative;
-    z-index:1;
-    margin-bottom:40px;
-}
-
-.cta-heading h2{
-    font-size:clamp(25px,4vw,40px);
-    font-weight:900;
-}
-
-.cta-heading p{
-    color:var(--muted);
-    font-size:12px;
-    line-height:2.2;
-    margin:15px auto 0;
-    max-width:550px;
-}
-
-.contact-card{
-    height:100%;
-    position:relative;
-    z-index:1;
-    padding:30px;
-    border:1px solid var(--line);
-    border-radius:22px;
-    background:var(--bg);
-}
-
-.contact-card-icon{
-    width:52px;
-    height:52px;
-    display:grid;
-    place-items:center;
-    border-radius:16px;
-    background:var(--surface-2);
-    color:var(--primary);
-    font-size:22px;
-    margin-bottom:20px;
-}
-
-.contact-card h3{
-    font-size:18px;
-    font-weight:900;
-    margin-bottom:10px;
-}
-
-.contact-card p{
-    color:var(--muted);
-    font-size:11px;
-    line-height:2.2;
-    margin-bottom:22px;
-}
-
-.contact-phone{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:14px;
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:13px;
-    color:var(--ink);
-    font-size:16px;
-    font-weight:900;
-    direction:ltr;
-    justify-content:center;
-    margin-bottom:18px;
-    transition:border-color .3s,color .3s;
-}
-
-.contact-phone:hover{
-    border-color:var(--primary);
-    color:var(--primary);
-}
-
-.contact-form .form-label{
-    font-size:11px;
-    font-weight:800;
-    margin-bottom:8px;
-}
-
-.contact-form .form-control{
-    background:var(--surface);
-    color:var(--ink);
-    border:1px solid var(--line);
-    border-radius:12px;
-    padding:13px 14px;
-    font-size:12px;
-    box-shadow:none;
-    transition:border-color .25s,box-shadow .25s;
-}
-
-.contact-form .form-control::placeholder{
-    color:var(--muted);
-    opacity:.8;
-}
-
-.contact-form .form-control:focus{
-    border-color:var(--primary);
-    box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 12%,transparent);
-}
-
-.contact-form textarea{min-height:115px;resize:vertical}
-
-.form-hint{
-    font-size:9px;
-    color:var(--muted);
-    line-height:2;
-    margin-top:12px;
-}
-
-.contact-form button{width:100%;margin-top:8px}
-
-/* فوتر */
-footer{
-    background:#111214;
-    color:#fff;
-    padding:55px 0 22px;
-}
-
-footer .brand-name{color:#fff}
-
-.footer-text{
-    color:#999;
-    font-size:11px;
-    line-height:2.3;
-    max-width:330px;
-    margin-top:18px;
-}
-
-.footer-title{
-    font-size:12px;
-    font-weight:900;
-    margin-bottom:17px;
-    color:#f2f2f2;
-}
-
-.footer-links{
-    list-style:none;
-    padding:0;
-    margin:0;
-}
-
-.footer-links li{margin:11px 0}
-
-.footer-links a,.footer-links span{
-    color:#aaa;
-    font-size:10px;
-    transition:color .2s;
-}
-
-.footer-links a:hover{color:#fff}
-
-.footer-bottom{
-    border-top:1px solid rgba(255,255,255,.1);
-    margin-top:40px;
-    padding-top:20px;
-    color:#858585;
-    font-size:9px;
-}
-
-.social-link{
-    width:35px;
-    height:35px;
-    display:inline-grid;
-    place-items:center;
-    border-radius:11px;
-    color:#ddd;
-    background:rgba(255,255,255,.08);
-    margin-left:5px;
-    transition:transform .25s,background .25s,color .25s;
-}
-
-.social-link:hover{
-    color:#111;
-    background:#e5e7eb;
-    transform:translateY(-4px);
-}
-
-/* انیمیشن نمایش */
-.reveal{
-    opacity:0;
-    transform:translateY(24px);
-    transition:opacity .7s ease,transform .7s ease;
-}
-
-.reveal.visible{
-    opacity:1;
-    transform:translateY(0);
-}
-
-/* تاخیر انیمیشن کارت‌ها */
-.row > .reveal:nth-child(2){transition-delay:.08s}
-.row > .reveal:nth-child(3){transition-delay:.16s}
-.row > .reveal:nth-child(4){transition-delay:.24s}
-.row > .reveal:nth-child(5){transition-delay:.32s}
-.row > .reveal:nth-child(6){transition-delay:.4s}
-
-/* واکنش‌گرایی */
-@media(max-width:991px){
-    .hero{padding:70px 0 65px}
-    .hero-visual{
-        max-width:560px;
-        min-height:450px;
-        margin:25px auto 0;
-    }
-    .platform-panel{padding:38px 27px}
-    .section-pad{padding:78px 0}
-}
-
-@media(max-width:575px){
-    .hero h1{letter-spacing:-1.5px}
-    .hero-visual{min-height:390px}
-    .orbit{width:310px;height:310px}
-    .dashboard{padding:12px;border-radius:21px}
-    .float-card{padding:9px 11px;font-size:9px}
-    .float-one{top:0;right:-2px}
-    .float-two{bottom:0;left:-2px}
-    .hero-sticker{
-        width:60px;
-        height:60px;
-        top:0;
-        left:0;
-        font-size:8px;
-    }
-    .platform-panel{
-        padding:30px 20px;
-        border-radius:23px;
-    }
-    .module-stack{gap:8px}
-    .module-item{padding:13px}
-    .module-item strong{font-size:10px}
-    .section-pad{padding:65px 0}
-    .stat-card{border:0}
-    .workflow-box{padding:20px}
-    .workflow-item{align-items:flex-start}
-    .cta-box{padding:35px 18px}
-    .contact-card{padding:22px}
-    .chart-card{padding:20px}
-    .donut-wrapper{gap:15px}
-    .donut-chart{width:145px;height:145px}
-    .donut-legend{gap:12px}
-}
-
-@media(max-width:380px){
-    .donut-wrapper{flex-direction:column}
-    .donut-legend{
-        width:100%;
-        display:grid;
-        grid-template-columns:repeat(2,1fr);
-    }
-}
-
-@media(prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    *,*:before,*:after{
-        transition-duration:.01ms!important;
-        animation-duration:.01ms!important;
-        animation-iteration-count:1!important;
-    }
-    .reveal{opacity:1;transform:none}
-}
-</style>
-</head>
-
-<body>
-
-<!-- لودر -->
-<div id="pageLoader">
-    <div class="loader-content">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="مدرسه‌یار؛ سامانه یکپارچه مدیریت و اتوماسیون مدارس"
+    />
+    <meta name="theme-color" content="#f5f5f5" />
+    <title>مدرسه‌یار | مدرسه، یک قدم جلوتر</title>
+
+    <link href="bootstrap/bootstrap.min.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="FontAwesome.Pro.7.3.1/Web/css/all.min.css" />
+
+    <style>
+      :root {
+        --bg: #f5f5f5;
+        --surface: #fff;
+        --surface-2: #eee;
+        --surface-3: #e5e5e5;
+        --ink: #171717;
+        --muted: #737373;
+        --line: #e2e2e2;
+        --primary: #525252;
+        --primary-hover: #262626;
+        --primary-soft: #eee;
+        --shadow: 0 25px 70px rgba(0, 0, 0, 0.07);
+        --nav-bg: rgba(245, 245, 245, 0.9);
+        --scroll-track: #ededed;
+        --scroll-thumb: #999;
+      }
+
+      html[data-theme="dark"] {
+        --bg: #090909;
+        --surface: #111214;
+        --surface-2: #1a1c1f;
+        --surface-3: #24272b;
+        --ink: #f1f2f3;
+        --muted: #a0a3a8;
+        --line: #2b2e33;
+        --primary: #e5e7eb;
+        --primary-hover: #fff;
+        --primary-soft: #26282b;
+        --shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+        --nav-bg: rgba(9, 9, 9, 0.9);
+        --scroll-track: #151515;
+        --scroll-thumb: #555;
+      }
+
+      /* تنظیمات عمومی */
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Vazirmatn", sans-serif;
+        overflow-x: hidden;
+        transition:
+          background 0.3s,
+          color 0.3s;
+      }
+
+      body::-webkit-scrollbar {
+        width: 10px;
+      }
+      body::-webkit-scrollbar-track {
+        background: var(--scroll-track);
+      }
+      body::-webkit-scrollbar-thumb {
+        background: var(--scroll-thumb);
+        border: 3px solid var(--scroll-track);
+        border-radius: 20px;
+      }
+      body::-webkit-scrollbar-thumb:hover {
+        background: var(--primary);
+      }
+
+      a {
+        text-decoration: none;
+      }
+      button,
+      input,
+      textarea {
+        font-family: inherit;
+      }
+
+      /* نشانگر مدادی */
+      * {
+        cursor:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate(45 16 16)'%3E%3Cpath d='M12 4h8v19l-4 6-4-6z' fill='%23e5e7eb' stroke='%23262626' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M12 8h8M12 21h8' stroke='%23737373' stroke-width='1.2'/%3E%3Cpath d='M12 23l4 6 4-6z' fill='%23262626'/%3E%3C/g%3E%3C/svg%3E")
+            5 27,
+          pointer;
+      }
+
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 4px;
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+      }
+
+      .section-pad {
+        padding: 100px 0;
+      }
+
+      .section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--primary);
+        background: var(--primary-soft);
+        border: 1px solid var(--line);
+        border-radius: 100px;
+        padding: 9px 16px;
+        font-size: 12px;
+        font-weight: 800;
+        margin-bottom: 20px;
+      }
+
+      .section-title {
+        font-size: clamp(28px, 4vw, 44px);
+        line-height: 1.5;
+        font-weight: 900;
+        letter-spacing: -1.4px;
+      }
+
+      .section-desc {
+        color: var(--muted);
+        line-height: 2.2;
+        max-width: 650px;
+        font-size: 13px;
+      }
+
+      .btn-main,
+      .btn-soft {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border-radius: 14px;
+        padding: 14px 22px;
+        font-weight: 800;
+        font-size: 13px;
+        transition:
+          background 0.25s,
+          color 0.25s,
+          border-color 0.25s,
+          transform 0.25s,
+          box-shadow 0.25s;
+      }
+
+      .btn-main {
+        color: #fff;
+        background: #404040;
+        border: 1px solid #404040;
+      }
+
+      .btn-main:hover {
+        color: #fff;
+        background: #262626;
+        border-color: #262626;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      }
+
+      .btn-soft {
+        color: var(--ink);
+        background: var(--surface);
+        border: 1px solid var(--line);
+      }
+
+      .btn-soft:hover {
+        color: var(--primary);
+        border-color: var(--primary);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      }
+
+      html[data-theme="dark"] .btn-main {
+        color: #111;
+        background: #e5e7eb;
+        border-color: #e5e7eb;
+      }
+
+      html[data-theme="dark"] .btn-main:hover {
+        color: #111;
+        background: #fff;
+        border-color: #fff;
+      }
+
+      /* لودر دایره‌ای */
+      #pageLoader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: grid;
+        place-items: center;
+        background: #090a0c;
+        color: #fff;
+        transition:
+          opacity 0.5s,
+          visibility 0.5s;
+      }
+
+      #pageLoader.hide {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .loader-content {
+        text-align: center;
+      }
+
+      .circle-loader {
+        width: 100px;
+        height: 100px;
+        position: relative;
+        margin: 0 auto 24px;
+        display: grid;
+        place-items: center;
+      }
+
+      .circle-loader svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+      }
+
+      .loader-track {
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.1);
+        stroke-width: 4;
+      }
+
+      .loader-progress {
+        fill: none;
+        stroke: #e5e7eb;
+        stroke-width: 4;
+        stroke-linecap: round;
+        stroke-dasharray: 264;
+        stroke-dashoffset: 80;
+        animation: loaderRotate 1.6s ease-in-out infinite;
+      }
+
+      .loader-center {
+        width: 55px;
+        height: 55px;
+        display: grid;
+        place-items: center;
+        border-radius: 18px;
+        color: #111;
+        background: #e5e7eb;
+        font-size: 24px;
+        box-shadow: 0 0 35px rgba(255, 255, 255, 0.12);
+      }
+
+      .loader-dot {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #fff;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+      }
+
+      .loader-content strong {
+        display: block;
+        font-size: 21px;
+        font-weight: 900;
+      }
+
+      .loader-content small {
+        display: block;
+        color: #858585;
+        margin-top: 7px;
+        font-size: 11px;
+      }
+
+      @keyframes loaderRotate {
+        0% {
+          stroke-dashoffset: 264;
+          transform: rotate(0deg);
+        }
+        50% {
+          stroke-dashoffset: 75;
+        }
+        100% {
+          stroke-dashoffset: 264;
+          transform: rotate(360deg);
+        }
+      }
+
+      /* منو */
+      .navbar {
+        padding: 15px 0;
+        background: var(--nav-bg);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand-mark {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        color: #101010;
+        background: #e5e7eb;
+        border-radius: 15px;
+        font-size: 21px;
+      }
+
+      .brand-name {
+        display: block;
+        color: var(--ink);
+        font-size: 19px;
+        font-weight: 900;
+      }
+
+      .brand-caption {
+        display: block;
+        color: var(--muted);
+        font-size: 9px;
+      }
+
+      .navbar .nav-link {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        margin: 0 6px;
+        transition:
+          color 0.2s,
+          transform 0.2s;
+      }
+
+      .navbar .nav-link:hover {
+        color: var(--primary);
+        transform: translateY(-2px);
+      }
+
+      .theme-toggle {
+        width: 42px;
+        height: 42px;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 13px;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        background: var(--surface);
+        font-size: 16px;
+        transition:
+          transform 0.3s,
+          background 0.3s;
+      }
+
+      .theme-toggle:hover {
+        transform: rotate(15deg) scale(1.05);
+      }
+      .navbar-toggler {
+        color: var(--ink);
+      }
+
+      /* هیرو */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 100px 0 95px;
+        background: var(--bg);
+        isolation: isolate;
+      }
+
+      .hero:before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: 650px;
+        height: 650px;
+        border-radius: 50%;
+        top: -330px;
+        left: -180px;
+        background: radial-gradient(
+          circle,
+          color-mix(in srgb, var(--primary) 15%, transparent),
+          transparent 68%
+        );
+      }
+
+      .hero:after {
+        content: "SCHOOL";
+        position: absolute;
+        z-index: -1;
+        left: -18px;
+        bottom: -74px;
+        font-size: clamp(100px, 18vw, 250px);
+        line-height: 1;
+        font-weight: 900;
+        letter-spacing: -12px;
+        color: color-mix(in srgb, var(--ink) 4%, transparent);
+        direction: ltr;
+      }
+
+      .hero-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--primary);
+        font-size: 12px;
+        font-weight: 900;
+        margin-bottom: 23px;
+      }
+
+      .hero-kicker:before {
+        content: "";
+        width: 27px;
+        height: 2px;
+        background: #999;
+      }
+
+      .hero h1 {
+        font-size: clamp(40px, 5.6vw, 68px);
+        line-height: 1.42;
+        font-weight: 900;
+        letter-spacing: -2.5px;
+        margin-bottom: 22px;
+      }
+
+      .hero h1 .highlight {
+        display: inline-block;
+        color: #101010;
+        background: #e5e7eb;
+        padding: 0 13px 5px;
+        border-radius: 10px 22px;
+        transform: rotate(-1.5deg);
+      }
+
+      .hero-text {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 2.3;
+        max-width: 540px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .hero-note {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--muted);
+        font-size: 11px;
+        margin-top: 24px;
+      }
+
+      .hero-note i {
+        color: var(--primary);
+        font-size: 16px;
+      }
+
+      .hero-visual {
+        position: relative;
+        min-height: 480px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .orbit {
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        border: 1px dashed color-mix(in srgb, var(--primary) 35%, transparent);
+        animation: orbit 38s linear infinite;
+      }
+
+      .orbit:before,
+      .orbit:after {
+        content: "";
+        position: absolute;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: #aaa;
+      }
+
+      .orbit:before {
+        top: 50px;
+        right: 42px;
+      }
+      .orbit:after {
+        bottom: 55px;
+        left: 30px;
+        background: #777;
+      }
+
+      @keyframes orbit {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .dashboard {
+        position: relative;
+        z-index: 2;
+        width: min(100%, 470px);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 27px;
+        padding: 19px;
+        box-shadow: var(--shadow);
+        transform: rotate(1.4deg);
+        transition:
+          transform 0.4s,
+          box-shadow 0.4s;
+      }
+
+      .dashboard:hover {
+        transform: rotate(0) translateY(-5px);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.13);
+      }
+
+      .dash-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 2px 3px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .dash-title {
+        font-size: 12px;
+        font-weight: 900;
+      }
+
+      .dash-avatar {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: var(--surface-2);
+        color: var(--primary);
+      }
+
+      .dash-welcome {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--surface-2);
+        border-radius: 17px;
+        padding: 15px;
+        margin: 16px 0;
+      }
+
+      .dash-welcome small {
+        color: var(--muted);
+        font-size: 9px;
+      }
+      .dash-welcome strong {
+        display: block;
+        font-size: 15px;
+        margin: 5px 0;
+      }
+
+      .welcome-icon {
+        width: 43px;
+        height: 43px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        color: #101010;
+        background: #e5e7eb;
+        font-size: 21px;
+      }
+
+      .mini-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 9px;
+      }
+
+      .mini-stat {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 10px;
+      }
+
+      .mini-stat small {
+        display: block;
+        color: var(--muted);
+        font-size: 9px;
+      }
+
+      .mini-stat strong {
+        display: block;
+        font-size: 21px;
+        margin-top: 5px;
+      }
+
+      .mini-stat i {
+        color: var(--primary);
+        margin-left: 3px;
+      }
+
+      .dash-bottom {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 10px;
+        margin-top: 11px;
+      }
+
+      .dash-box {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 13px;
+        min-height: 112px;
+      }
+
+      .dash-box-title {
+        font-size: 10px;
+        font-weight: 900;
+        margin-bottom: 12px;
+      }
+
+      .bar-row {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin: 9px 0;
+        font-size: 8px;
+        color: var(--muted);
+      }
+
+      .bar {
+        height: 6px;
+        background: var(--surface-2);
+        border-radius: 20px;
+        flex: 1;
+        overflow: hidden;
+      }
+
+      .bar span {
+        display: block;
+        height: 100%;
+        background: var(--primary);
+        border-radius: inherit;
+      }
+
+      .calendar-days {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+      }
+
+      .calendar-days span {
+        padding: 6px 0;
+        text-align: center;
+        font-size: 8px;
+        border-radius: 7px;
+        background: var(--surface-2);
+        color: var(--muted);
+      }
+
+      .calendar-days .active {
+        color: #101010;
+        background: #e5e7eb;
+        font-weight: 900;
+      }
+
+      .float-card {
+        position: absolute;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--surface);
+        padding: 12px 15px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        font-size: 11px;
+        font-weight: 800;
+        animation: floatAnimation 5s ease-in-out infinite;
+      }
+
+      .float-card i {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 11px;
+        background: var(--surface-2);
+        color: var(--primary);
+        font-size: 17px;
+      }
+
+      .float-card small {
+        display: block;
+        color: var(--muted);
+        font-size: 9px;
+        font-weight: 500;
+        margin-top: 3px;
+      }
+
+      .float-one {
+        top: 27px;
+        right: -4px;
+      }
+      .float-two {
+        bottom: 25px;
+        left: -5px;
+        animation-delay: 1.5s;
+      }
+
+      @keyframes floatAnimation {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-9px);
+        }
+      }
+
+      .hero-sticker {
+        position: absolute;
+        z-index: 4;
+        top: 45px;
+        left: 15px;
+        width: 75px;
+        height: 75px;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        border-radius: 50%;
+        background: #dedede;
+        color: #292929;
+        font-size: 10px;
+        font-weight: 900;
+        line-height: 1.5;
+        transform: rotate(12deg);
+      }
+
+      /* نوار اعتماد و آمار */
+      .trust-strip {
+        background: var(--surface);
+        border-block: 1px solid var(--line);
+        padding: 24px 0;
+      }
+
+      .trust-item {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+      }
+
+      .trust-item i {
+        color: var(--primary);
+        font-size: 17px;
+      }
+
+      .stats-section {
+        padding: 45px 0;
+      }
+
+      .stat-card {
+        text-align: center;
+        padding: 15px;
+        border-left: 1px solid var(--line);
+      }
+
+      .stat-card:last-child {
+        border-left: 0;
+      }
+
+      .stat-card strong {
+        display: block;
+        color: var(--primary);
+        font-size: 35px;
+        font-weight: 900;
+      }
+
+      .stat-card span {
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      /* نمودارها */
+      .analytics-section {
+        background: var(--bg);
+      }
+
+      .chart-card {
+        height: 100%;
+        padding: 28px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.025);
+        transition:
+          transform 0.35s,
+          border-color 0.35s,
+          box-shadow 0.35s;
+      }
+
+      .chart-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--primary);
+        box-shadow: var(--shadow);
+      }
+
+      .chart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .chart-header h3 {
+        font-size: 15px;
+        font-weight: 900;
+        margin: 0 0 7px;
+      }
+
+      .chart-header small {
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .chart-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--surface-2);
+        color: var(--primary);
+        padding: 8px 12px;
+        border-radius: 30px;
+        font-size: 10px;
+        font-weight: 900;
+      }
+
+      .chart-summary {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin: 25px 0 10px;
+      }
+
+      .chart-summary strong {
+        font-size: 32px;
+        font-weight: 900;
+        direction: ltr;
+      }
+
+      .chart-summary span {
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .line-chart {
+        width: 100%;
+        overflow: hidden;
+        margin-top: 10px;
+      }
+
+      .line-chart svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+
+      .chart-grid-line {
+        stroke: var(--line);
+        stroke-width: 1;
+        stroke-dasharray: 4 5;
+      }
+
+      .chart-line {
+        fill: none;
+        stroke: var(--primary);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 1000;
+        stroke-dashoffset: 1000;
+        animation: drawChart 2s ease forwards;
+      }
+
+      .chart-area {
+        opacity: 0;
+        animation: showChartArea 1s ease 1s forwards;
+      }
+
+      .chart-point {
+        fill: var(--surface);
+        stroke: var(--primary);
+        stroke-width: 3;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pointAppear 0.4s ease backwards;
+      }
+
+      .chart-point:nth-of-type(1) {
+        animation-delay: 0.3s;
+      }
+      .chart-point:nth-of-type(2) {
+        animation-delay: 0.5s;
+      }
+      .chart-point:nth-of-type(3) {
+        animation-delay: 0.7s;
+      }
+      .chart-point:nth-of-type(4) {
+        animation-delay: 0.9s;
+      }
+      .chart-point:nth-of-type(5) {
+        animation-delay: 1.1s;
+      }
+      .chart-point:nth-of-type(6) {
+        animation-delay: 1.3s;
+      }
+      .chart-point:nth-of-type(7) {
+        animation-delay: 1.5s;
+      }
+
+      @keyframes drawChart {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      @keyframes showChartArea {
+        to {
+          opacity: 0.12;
+        }
+      }
+      @keyframes pointAppear {
+        from {
+          opacity: 0;
+          transform: scale(0);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .chart-labels {
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 9px;
+        margin-top: 5px;
+      }
+
+      .donut-wrapper {
+        min-height: 255px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 25px;
+      }
+
+      .donut-chart {
+        width: 175px;
+        height: 175px;
+        position: relative;
+        flex-shrink: 0;
+      }
+
+      .donut-chart svg {
+        width: 100%;
+        height: 100%;
+        transform: rotate(-90deg);
+      }
+
+      .donut-track {
+        fill: none;
+        stroke: var(--surface-2);
+        stroke-width: 13;
+      }
+
+      .donut-segment {
+        fill: none;
+        stroke-width: 13;
+        stroke-linecap: round;
+        stroke-dasharray: 251;
+        stroke-dashoffset: 251;
+        animation: donutAppear 1.5s ease forwards;
+      }
+
+      .donut-segment.present {
+        stroke: #737373;
+        animation-delay: 0.2s;
+      }
+      .donut-segment.absent {
+        stroke: #b8b8b8;
+        animation-delay: 0.4s;
+      }
+      .donut-segment.late {
+        stroke: #d9d9d9;
+        animation-delay: 0.6s;
+      }
+
+      @keyframes donutAppear {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      .donut-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+
+      .donut-center strong {
+        font-size: 25px;
+        font-weight: 900;
+      }
+
+      .donut-center small {
+        color: var(--muted);
+        font-size: 9px;
+      }
+
+      .donut-legend {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+
+      .legend-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .legend-item strong {
+        color: var(--ink);
+        margin-right: auto;
+        font-size: 11px;
+      }
+
+      .chart-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        border-top: 1px solid var(--line);
+        padding-top: 17px;
+        margin-top: 15px;
+        color: var(--muted);
+        font-size: 9px;
+      }
+
+      /* امکانات */
+      .features-section,
+      .steps-section,
+      .themes-section,
+      .faq-section {
+        background: var(--surface);
+      }
+
+      .feature-card {
+        position: relative;
+        height: 100%;
+        padding: 27px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 23px;
+        transition:
+          transform 0.35s,
+          border-color 0.35s,
+          box-shadow 0.35s;
+        overflow: hidden;
+      }
+
+      .feature-card:after {
+        content: "";
+        position: absolute;
+        width: 95px;
+        height: 95px;
+        border-radius: 50%;
+        left: -45px;
+        bottom: -50px;
+        background: var(--primary-soft);
+        transition: transform 0.4s;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-7px);
+        box-shadow: var(--shadow);
+        border-color: var(--primary);
+      }
+
+      .feature-card:hover:after {
+        transform: scale(1.7);
+      }
+
+      .feature-icon {
+        width: 53px;
+        height: 53px;
+        display: grid;
+        place-items: center;
+        border-radius: 17px;
+        background: var(--surface-2);
+        color: var(--primary);
+        font-size: 22px;
+        margin-bottom: 21px;
+        transition:
+          transform 0.35s,
+          background 0.35s;
+      }
+
+      .feature-card:hover .feature-icon {
+        transform: rotate(-8deg) scale(1.08);
+        background: var(--surface-3);
+      }
+
+      .feature-card h3 {
+        font-size: 16px;
+        font-weight: 900;
+        margin-bottom: 11px;
+      }
+
+      .feature-card p {
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 2.2;
+        margin: 0;
+      }
+
+      /* بخش معرفی */
+      .manifesto {
+        padding: 78px 0;
+        background: #e5e5e5;
+        color: #171717;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .manifesto:after {
+        content: "01";
+        position: absolute;
+        left: 4%;
+        top: -70px;
+        font-size: 260px;
+        font-weight: 900;
+        opacity: 0.07;
+      }
+
+      .manifesto h2 {
+        font-size: clamp(28px, 4vw, 47px);
+        line-height: 1.5;
+        font-weight: 900;
+      }
+
+      .manifesto p {
+        max-width: 590px;
+        font-size: 13px;
+        line-height: 2.2;
+        color: #555;
+      }
+
+      .manifesto-mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        border-radius: 50px;
+        padding: 9px 15px;
+        font-size: 11px;
+        font-weight: 900;
+        margin-bottom: 20px;
+      }
+
+      /* پنل‌ها */
+      .platform-section {
+        background: var(--bg);
+      }
+
+      .platform-panel {
+        background: #17191c;
+        color: #fff;
+        border-radius: 30px;
+        padding: 55px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .platform-panel:after {
+        content: "";
+        position: absolute;
+        width: 360px;
+        height: 360px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        left: -120px;
+        bottom: -240px;
+        box-shadow: 0 0 0 35px rgba(255, 255, 255, 0.025);
+      }
+
+      .platform-panel .section-label {
+        background: rgba(255, 255, 255, 0.08);
+        color: #e5e7eb;
+        border-color: rgba(255, 255, 255, 0.15);
+      }
+
+      .platform-panel .section-desc {
+        color: #999;
+      }
+
+      .platform-list {
+        list-style: none;
+        padding: 0;
+        margin: 25px 0 0;
+      }
+
+      .platform-list li {
+        display: flex;
+        gap: 11px;
+        align-items: center;
+        color: #ddd;
+        font-size: 12px;
+        margin: 15px 0;
+      }
+
+      .platform-list i,
+      .module-item i {
+        color: #e5e7eb;
+      }
+
+      .module-stack {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .module-item {
+        padding: 19px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 17px;
+        transition:
+          background 0.3s,
+          transform 0.3s,
+          border-color 0.3s;
+      }
+
+      .module-item:hover {
+        background: rgba(255, 255, 255, 0.12);
+        transform: translateY(-5px) scale(1.02);
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+
+      .module-item i {
+        font-size: 21px;
+      }
+
+      .module-item strong {
+        display: block;
+        font-size: 12px;
+        margin-top: 12px;
+      }
+
+      .module-item small {
+        color: #999;
+        font-size: 9px;
+      }
+
+      /* امکانات تکمیلی */
+      .capabilities-section {
+        background: var(--bg);
+      }
+
+      .capability-card {
+        height: 100%;
+        padding: 25px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--surface);
+        transition:
+          transform 0.35s,
+          border-color 0.35s,
+          box-shadow 0.35s;
+      }
+
+      .capability-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--primary);
+        box-shadow: var(--shadow);
+      }
+
+      .capability-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+
+      .capability-icon {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        border-radius: 15px;
+        background: var(--surface-2);
+        color: var(--primary);
+        font-size: 20px;
+        transition: transform 0.3s;
+      }
+
+      .capability-card:hover .capability-icon {
+        transform: rotate(-8deg);
+      }
+
+      .capability-number {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .capability-card h3 {
+        font-size: 15px;
+        font-weight: 900;
+        margin-bottom: 13px;
+      }
+
+      .capability-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .capability-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 2;
+        margin: 9px 0;
+      }
+
+      .capability-list i {
+        color: var(--primary);
+        margin-top: 5px;
+        font-size: 10px;
+      }
+
+      .capability-footer {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 9px;
+      }
+
+      .workflow-box {
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        border-radius: 25px;
+        padding: 30px;
+      }
+
+      .workflow-item {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        height: 100%;
+      }
+
+      .workflow-icon {
+        width: 43px;
+        height: 43px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        background: var(--surface);
+        color: var(--primary);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        transition: transform 0.3s;
+      }
+
+      .workflow-item:hover .workflow-icon {
+        transform: scale(1.1) rotate(-7deg);
+      }
+
+      .workflow-item strong {
+        display: block;
+        font-size: 11px;
+        font-weight: 900;
+      }
+
+      .workflow-item small {
+        display: block;
+        color: var(--muted);
+        font-size: 9px;
+        margin-top: 5px;
+      }
+
+      /* مراحل و نقش‌ها */
+      .step-card {
+        padding: 25px 22px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        height: 100%;
+        background: var(--bg);
+        transition:
+          transform 0.3s,
+          border-color 0.3s,
+          box-shadow 0.3s;
+      }
+
+      .step-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary);
+        box-shadow: var(--shadow);
+      }
+
+      .step-number {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 13px;
+        background: #e5e7eb;
+        color: #111;
+        font-weight: 900;
+        margin-bottom: 20px;
+      }
+
+      .step-card h3 {
+        font-size: 15px;
+        font-weight: 900;
+      }
+
+      .step-card p {
+        font-size: 11px;
+        line-height: 2.2;
+        color: var(--muted);
+        margin: 10px 0 0;
+      }
+
+      .role-card {
+        padding: 27px;
+        border-radius: 22px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        height: 100%;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+
+      .role-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+      }
+
+      .role-icon {
+        width: 49px;
+        height: 49px;
+        display: grid;
+        place-items: center;
+        border-radius: 15px;
+        color: var(--primary);
+        background: var(--surface-2);
+        font-size: 22px;
+        transition: transform 0.3s;
+      }
+
+      .role-card:hover .role-icon {
+        transform: rotate(-8deg) scale(1.08);
+      }
+
+      .role-card h3 {
+        font-size: 16px;
+        font-weight: 900;
+        margin: 18px 0 10px;
+      }
+
+      .role-card p {
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 2.2;
+        margin: 0;
+      }
+
+      /* تم کلاس‌ها */
+      .theme-card {
+        height: 100%;
+        padding: 23px;
+        border-radius: 23px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        transition:
+          transform 0.35s,
+          border-color 0.35s,
+          box-shadow 0.35s;
+      }
+
+      .theme-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow);
+        border-color: var(--primary);
+      }
+
+      .theme-preview {
+        height: 135px;
+        border-radius: 17px;
+        padding: 15px;
+        margin-bottom: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+      }
+
+      .theme-preview-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .theme-preview-title {
+        font-size: 11px;
+        font-weight: 900;
+      }
+
+      .theme-preview-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+      }
+
+      .theme-preview-lines {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .theme-preview-lines span {
+        height: 7px;
+        border-radius: 10px;
+        display: block;
+        background: rgba(0, 0, 0, 0.12);
+      }
+
+      .theme-preview-lines span:nth-child(1) {
+        width: 65%;
+      }
+      .theme-preview-lines span:nth-child(2) {
+        width: 85%;
+      }
+      .theme-preview-lines span:nth-child(3) {
+        width: 45%;
+      }
+
+      .theme-preview-buttons {
+        display: flex;
+        gap: 7px;
+      }
+
+      .theme-preview-buttons span {
+        width: 45px;
+        height: 13px;
+        border-radius: 5px;
+      }
+
+      .theme-card h3 {
+        font-size: 14px;
+        font-weight: 900;
+        margin-bottom: 7px;
+      }
+
+      .theme-card p {
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 2;
+        margin: 0;
+      }
+
+      .theme-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 30px;
+        font-size: 9px;
+        font-weight: 800;
+        background: var(--surface-2);
+        color: var(--muted);
+        margin-top: 14px;
+      }
+
+      .theme-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 12px;
+      }
+
+      .theme-colors {
+        display: flex;
+        gap: 5px;
+      }
+
+      .theme-colors span {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 2px solid var(--surface);
+      }
+
+      /* دریافت اشتراک */
+      .pricing-section {
+        background: var(--bg);
+      }
+
+      .subscription-card {
+        height: 100%;
+        padding: 35px 30px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--surface);
+        transition:
+          transform 0.35s,
+          border-color 0.35s,
+          box-shadow 0.35s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .subscription-card:hover {
+        transform: translateY(-7px);
+        box-shadow: var(--shadow);
+        border-color: var(--primary);
+      }
+
+      .subscription-icon {
+        width: 58px;
+        height: 58px;
+        display: grid;
+        place-items: center;
+        border-radius: 18px;
+        background: var(--surface-2);
+        color: var(--primary);
+        font-size: 24px;
+        margin-bottom: 22px;
+        transition: transform 0.3s;
+      }
+
+      .subscription-card:hover .subscription-icon {
+        transform: scale(1.08) rotate(-7deg);
+      }
+
+      .subscription-card h3 {
+        font-size: 19px;
+        font-weight: 900;
+        margin-bottom: 12px;
+      }
+
+      .subscription-card p {
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 2.2;
+        margin-bottom: 25px;
+      }
+
+      .subscription-card .btn-main,
+      .subscription-card .btn-soft {
+        width: 100%;
+      }
+
+      .subscription-card.featured {
+        background: var(--surface-2);
+        border-color: var(--primary);
+      }
+
+      .subscription-card.featured .subscription-icon {
+        background: var(--surface);
+      }
+
+      /* سؤالات متداول */
+      .accordion-item {
+        border: 1px solid var(--line) !important;
+        border-radius: 14px !important;
+        overflow: hidden;
+        margin-bottom: 12px;
+        background: var(--bg);
+        transition: border-color 0.3s;
+      }
+
+      .accordion-item:hover {
+        border-color: var(--primary) !important;
+      }
+
+      .accordion-button {
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 19px;
+        background: var(--bg);
+        color: var(--ink);
+        box-shadow: none !important;
+      }
+
+      .accordion-button:not(.collapsed) {
+        color: var(--primary);
+        background: var(--surface-2);
+      }
+
+      .accordion-button:after {
+        filter: grayscale(1);
+      }
+
+      .accordion-body {
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 2.2;
+        padding: 0 19px 19px;
+        background: var(--surface-2);
+      }
+
+      /* تماس و فرم */
+      .cta-section {
+        padding: 90px 0;
+      }
+
+      .cta-box {
+        padding: 55px 35px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      .cta-box:before,
+      .cta-box:after {
+        content: "";
+        position: absolute;
+        width: 180px;
+        height: 180px;
+        border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .cta-box:before {
+        right: -90px;
+        top: -110px;
+      }
+      .cta-box:after {
+        left: -90px;
+        bottom: -110px;
+      }
+
+      .cta-heading {
+        text-align: center;
+        position: relative;
+        z-index: 1;
+        margin-bottom: 40px;
+      }
+
+      .cta-heading h2 {
+        font-size: clamp(25px, 4vw, 40px);
+        font-weight: 900;
+      }
+
+      .cta-heading p {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 2.2;
+        margin: 15px auto 0;
+        max-width: 550px;
+      }
+
+      .contact-card {
+        height: 100%;
+        position: relative;
+        z-index: 1;
+        padding: 30px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--bg);
+      }
+
+      .contact-card-icon {
+        width: 52px;
+        height: 52px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        background: var(--surface-2);
+        color: var(--primary);
+        font-size: 22px;
+        margin-bottom: 20px;
+      }
+
+      .contact-card h3 {
+        font-size: 18px;
+        font-weight: 900;
+        margin-bottom: 10px;
+      }
+
+      .contact-card p {
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 2.2;
+        margin-bottom: 22px;
+      }
+
+      .contact-phone {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        color: var(--ink);
+        font-size: 16px;
+        font-weight: 900;
+        direction: ltr;
+        justify-content: center;
+        margin-bottom: 18px;
+        transition:
+          border-color 0.3s,
+          color 0.3s;
+      }
+
+      .contact-phone:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      .contact-form .form-label {
+        font-size: 11px;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+
+      .contact-form .form-control {
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 13px 14px;
+        font-size: 12px;
+        box-shadow: none;
+        transition:
+          border-color 0.25s,
+          box-shadow 0.25s;
+      }
+
+      .contact-form .form-control::placeholder {
+        color: var(--muted);
+        opacity: 0.8;
+      }
+
+      .contact-form .form-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px
+          color-mix(in srgb, var(--primary) 12%, transparent);
+      }
+
+      .contact-form textarea {
+        min-height: 115px;
+        resize: vertical;
+      }
+
+      .form-hint {
+        font-size: 9px;
+        color: var(--muted);
+        line-height: 2;
+        margin-top: 12px;
+      }
+
+      .contact-form button {
+        width: 100%;
+        margin-top: 8px;
+      }
+
+      /* فوتر */
+      footer {
+        background: #111214;
+        color: #fff;
+        padding: 55px 0 22px;
+      }
+
+      footer .brand-name {
+        color: #fff;
+      }
+
+      .footer-text {
+        color: #999;
+        font-size: 11px;
+        line-height: 2.3;
+        max-width: 330px;
+        margin-top: 18px;
+      }
+
+      .footer-title {
+        font-size: 12px;
+        font-weight: 900;
+        margin-bottom: 17px;
+        color: #f2f2f2;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .footer-links li {
+        margin: 11px 0;
+      }
+
+      .footer-links a,
+      .footer-links span {
+        color: #aaa;
+        font-size: 10px;
+        transition: color 0.2s;
+      }
+
+      .footer-links a:hover {
+        color: #fff;
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 40px;
+        padding-top: 20px;
+        color: #858585;
+        font-size: 9px;
+      }
+
+      .social-link {
+        width: 35px;
+        height: 35px;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 11px;
+        color: #ddd;
+        background: rgba(255, 255, 255, 0.08);
+        margin-left: 5px;
+        transition:
+          transform 0.25s,
+          background 0.25s,
+          color 0.25s;
+      }
+
+      .social-link:hover {
+        color: #111;
+        background: #e5e7eb;
+        transform: translateY(-4px);
+      }
+
+      /* انیمیشن نمایش */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* تاخیر انیمیشن کارت‌ها */
+      .row > .reveal:nth-child(2) {
+        transition-delay: 0.08s;
+      }
+      .row > .reveal:nth-child(3) {
+        transition-delay: 0.16s;
+      }
+      .row > .reveal:nth-child(4) {
+        transition-delay: 0.24s;
+      }
+      .row > .reveal:nth-child(5) {
+        transition-delay: 0.32s;
+      }
+      .row > .reveal:nth-child(6) {
+        transition-delay: 0.4s;
+      }
+
+      /* واکنش‌گرایی */
+      @media (max-width: 991px) {
+        .hero {
+          padding: 70px 0 65px;
+        }
+        .hero-visual {
+          max-width: 560px;
+          min-height: 450px;
+          margin: 25px auto 0;
+        }
+        .platform-panel {
+          padding: 38px 27px;
+        }
+        .section-pad {
+          padding: 78px 0;
+        }
+      }
+
+      @media (max-width: 575px) {
+        .hero h1 {
+          letter-spacing: -1.5px;
+        }
+        .hero-visual {
+          min-height: 390px;
+        }
+        .orbit {
+          width: 310px;
+          height: 310px;
+        }
+        .dashboard {
+          padding: 12px;
+          border-radius: 21px;
+        }
+        .float-card {
+          padding: 9px 11px;
+          font-size: 9px;
+        }
+        .float-one {
+          top: 0;
+          right: -2px;
+        }
+        .float-two {
+          bottom: 0;
+          left: -2px;
+        }
+        .hero-sticker {
+          width: 60px;
+          height: 60px;
+          top: 0;
+          left: 0;
+          font-size: 8px;
+        }
+        .platform-panel {
+          padding: 30px 20px;
+          border-radius: 23px;
+        }
+        .module-stack {
+          gap: 8px;
+        }
+        .module-item {
+          padding: 13px;
+        }
+        .module-item strong {
+          font-size: 10px;
+        }
+        .section-pad {
+          padding: 65px 0;
+        }
+        .stat-card {
+          border: 0;
+        }
+        .workflow-box {
+          padding: 20px;
+        }
+        .workflow-item {
+          align-items: flex-start;
+        }
+        .cta-box {
+          padding: 35px 18px;
+        }
+        .contact-card {
+          padding: 22px;
+        }
+        .chart-card {
+          padding: 20px;
+        }
+        .donut-wrapper {
+          gap: 15px;
+        }
+        .donut-chart {
+          width: 145px;
+          height: 145px;
+        }
+        .donut-legend {
+          gap: 12px;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .donut-wrapper {
+          flex-direction: column;
+        }
+        .donut-legend {
+          width: 100%;
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *:before,
+        *:after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- لودر -->
+    <div id="pageLoader">
+      <div class="loader-content">
         <div class="circle-loader">
-            <svg viewBox="0 0 100 100">
-                <circle class="loader-track" cx="50" cy="50" r="42"/>
-                <circle class="loader-progress" cx="50" cy="50" r="42"/>
-            </svg>
-            <div class="loader-center">
-                <i class="fa-solid fa-graduation-cap"></i>
-            </div>
-            <span class="loader-dot"></span>
+          <svg viewBox="0 0 100 100">
+            <circle class="loader-track" cx="50" cy="50" r="42" />
+            <circle class="loader-progress" cx="50" cy="50" r="42" />
+          </svg>
+          <div class="loader-center">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <span class="loader-dot"></span>
         </div>
         <strong>مدرسه‌یار</strong>
         <small>در حال آماده‌سازی یک تجربه هوشمند...</small>
+      </div>
     </div>
-</div>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg sticky-top">
-    <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2 m-0" href="#home">
-            <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
-            <span>
-                <span class="brand-name">مدرسه‌یار</span>
-                <span class="brand-caption">مدرسه، یک قدم جلوتر</span>
-            </span>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container">
+        <a
+          class="navbar-brand d-flex align-items-center gap-2 m-0"
+          href="#home"
+        >
+          <span class="brand-mark"
+            ><i class="fa-solid fa-graduation-cap"></i
+          ></span>
+          <span>
+            <span class="brand-name">مدرسه‌یار</span>
+            <span class="brand-caption">مدرسه، یک قدم جلوتر</span>
+          </span>
         </a>
 
         <div class="d-flex align-items-center gap-2 order-lg-3">
-            <button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر تم">
-                <i class="fa-solid fa-moon" id="themeIcon"></i>
-            </button>
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            type="button"
+            aria-label="تغییر تم"
+          >
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+          </button>
 
-            <a class="btn-main d-none d-lg-inline-flex" href="#contact">
-                درخواست دمو <i class="fa-solid fa-arrow-left"></i>
-            </a>
+          <a class="btn-main d-none d-lg-inline-flex" href="#contact">
+            درخواست دمو <i class="fa-solid fa-arrow-left"></i>
+          </a>
 
-            <button class="navbar-toggler border-0 shadow-none p-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-                <i class="fa-solid fa-bars fs-3"></i>
-            </button>
+          <button
+            class="navbar-toggler border-0 shadow-none p-1"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+          >
+            <i class="fa-solid fa-bars fs-3"></i>
+          </button>
         </div>
 
         <div class="collapse navbar-collapse order-lg-2" id="mainNav">
-            <ul class="navbar-nav mx-auto align-items-lg-center py-3 py-lg-0">
-                <li class="nav-item"><a class="nav-link" href="#features">امکانات</a></li>
-                <li class="nav-item"><a class="nav-link" href="#capabilities">امکانات بیشتر</a></li>
-                <li class="nav-item"><a class="nav-link" href="#platform">بخش‌های سامانه</a></li>
-                <li class="nav-item"><a class="nav-link" href="#themes">تم کلاس‌ها</a></li>
-                <li class="nav-item"><a class="nav-link" href="#pricing">دریافت اشتراک</a></li>
-                <li class="nav-item"><a class="nav-link" href="#faq">سؤالات متداول</a></li>
-            </ul>
+          <ul class="navbar-nav mx-auto align-items-lg-center py-3 py-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="#features">امکانات</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#capabilities">امکانات بیشتر</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#platform">بخش‌های سامانه</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#themes">تم کلاس‌ها</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#pricing">دریافت اشتراک</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#faq">سؤالات متداول</a>
+            </li>
+          </ul>
 
-            <a class="btn-main d-lg-none mb-3" href="#contact">
-                درخواست دمو <i class="fa-solid fa-arrow-left"></i>
-            </a>
+          <a class="btn-main d-lg-none mb-3" href="#contact">
+            درخواست دمو <i class="fa-solid fa-arrow-left"></i>
+          </a>
         </div>
-    </div>
-</nav>
+      </div>
+    </nav>
 
-<main>
-
-<!-- Hero -->
-<section class="hero" id="home">
-    <div class="container">
-        <div class="row align-items-center g-4">
+    <main>
+      <!-- Hero -->
+      <section class="hero" id="home">
+        <div class="container">
+          <div class="row align-items-center g-4">
             <div class="col-lg-6 reveal">
-                <div class="hero-kicker">مدیریت هوشمند برای نسل جدید مدارس</div>
+              <div class="hero-kicker">مدیریت هوشمند برای نسل جدید مدارس</div>
 
-                <h1>مدرسه را<br>از نو <span class="highlight">مدیریت کن.</span></h1>
+              <h1>
+                مدرسه را<br />از نو <span class="highlight">مدیریت کن.</span>
+              </h1>
 
-                <p class="hero-text">
-                    از کلاس و حضور و غیاب تا ارتباط با والدین و گزارش‌های مدیریتی؛
-                    همه‌چیز در یک سامانه یکپارچه، سریع و خوش‌ساخت.
-                    کمتر درگیر کارهای تکراری شوید و بیشتر روی آموزش تمرکز کنید.
-                </p>
+              <p class="hero-text">
+                از کلاس و حضور و غیاب تا ارتباط با والدین و گزارش‌های مدیریتی؛
+                همه‌چیز در یک سامانه یکپارچه، سریع و خوش‌ساخت. کمتر درگیر کارهای
+                تکراری شوید و بیشتر روی آموزش تمرکز کنید.
+              </p>
 
-                <div class="hero-actions">
-                    <a href="#contact" class="btn-main">
-                        سامانه را بهتر بشناس <i class="fa-solid fa-arrow-left"></i>
-                    </a>
-                    <a href="#features" class="btn-soft">
-                        امکانات سامانه <i class="fa-solid fa-grid-2"></i>
-                    </a>
-                </div>
+              <div class="hero-actions">
+                <a href="#contact" class="btn-main">
+                  سامانه را بهتر بشناس <i class="fa-solid fa-arrow-left"></i>
+                </a>
+                <a href="#features" class="btn-soft">
+                  امکانات سامانه <i class="fa-solid fa-grid-2"></i>
+                </a>
+              </div>
 
-                <div class="hero-note">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    محیطی ساده برای مدیریت دقیق‌تر مدرسه
-                </div>
+              <div class="hero-note">
+                <i class="fa-solid fa-shield-halved"></i>
+                محیطی ساده برای مدیریت دقیق‌تر مدرسه
+              </div>
             </div>
 
             <div class="col-lg-6">
-                <div class="hero-visual reveal">
-                    <div class="orbit"></div>
-                    <div class="hero-sticker">SMART<br>SCHOOL<br>2026</div>
+              <div class="hero-visual reveal">
+                <div class="orbit"></div>
+                <div class="hero-sticker">SMART<br />SCHOOL<br />2026</div>
 
-                    <div class="float-card float-one">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <span>حضور و غیاب ثبت شد<small>گزارش امروز به‌روز است</small></span>
-                    </div>
-
-                    <div class="dashboard">
-                        <div class="dash-top">
-                            <div class="dash-title">نمای کلی مدرسه <span style="color:#8b8b8b">●</span></div>
-                            <div class="dash-avatar"><i class="fa-solid fa-graduation-cap"></i></div>
-                        </div>
-
-                        <div class="dash-welcome">
-                            <div>
-                                <small>شنبه، ۱۲ آبان ۱۴۰۵</small>
-                                <strong>روز خوبی داشته باشید!</strong>
-                                <small>وضعیت مدرسه در یک نگاه</small>
-                            </div>
-                            <div class="welcome-icon"><i class="fa-solid fa-sun"></i></div>
-                        </div>
-
-                        <div class="mini-stats">
-                            <div class="mini-stat">
-                                <small><i class="fa-solid fa-users"></i> دانش‌آموزان</small>
-                                <strong>۸۴۰</strong>
-                            </div>
-                            <div class="mini-stat">
-                                <small><i class="fa-solid fa-user-tie"></i> دبیران</small>
-                                <strong>۵۶</strong>
-                            </div>
-                            <div class="mini-stat">
-                                <small><i class="fa-solid fa-chalkboard"></i> کلاس‌ها</small>
-                                <strong>۳۲</strong>
-                            </div>
-                        </div>
-
-                        <div class="dash-bottom">
-                            <div class="dash-box">
-                                <div class="dash-box-title">گزارش حضور امروز</div>
-                                <div class="bar-row">حاضر<div class="bar"><span style="width:86%"></span></div>۸۶٪</div>
-                                <div class="bar-row">غایب<div class="bar"><span style="width:9%;background:#e9a17d"></span></div>۹٪</div>
-                                <div class="bar-row">تأخیر<div class="bar"><span style="width:5%;background:#a99be8"></span></div>۵٪</div>
-                            </div>
-
-                            <div class="dash-box">
-                                <div class="dash-box-title">برنامه هفتگی</div>
-                                <div class="calendar-days">
-                                    <span>ش</span><span>ی</span><span>د</span><span>س</span>
-                                    <span>چ</span><span>پ</span><span class="active">ج</span><span>✓</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="float-card float-two">
-                        <i class="fa-solid fa-comments"></i>
-                        <span>ارتباط با والدین<small>همه پیام‌ها در یک مسیر</small></span>
-                    </div>
+                <div class="float-card float-one">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <span
+                    >حضور و غیاب ثبت شد<small
+                      >گزارش امروز به‌روز است</small
+                    ></span
+                  >
                 </div>
+
+                <div class="dashboard">
+                  <div class="dash-top">
+                    <div class="dash-title">
+                      نمای کلی مدرسه <span style="color: #8b8b8b">●</span>
+                    </div>
+                    <div class="dash-avatar">
+                      <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                  </div>
+
+                  <div class="dash-welcome">
+                    <div>
+                      <small>شنبه، ۱۲ آبان ۱۴۰۵</small>
+                      <strong>روز خوبی داشته باشید!</strong>
+                      <small>وضعیت مدرسه در یک نگاه</small>
+                    </div>
+                    <div class="welcome-icon">
+                      <i class="fa-solid fa-sun"></i>
+                    </div>
+                  </div>
+
+                  <div class="mini-stats">
+                    <div class="mini-stat">
+                      <small
+                        ><i class="fa-solid fa-users"></i> دانش‌آموزان</small
+                      >
+                      <strong>۸۴۰</strong>
+                    </div>
+                    <div class="mini-stat">
+                      <small><i class="fa-solid fa-user-tie"></i> دبیران</small>
+                      <strong>۵۶</strong>
+                    </div>
+                    <div class="mini-stat">
+                      <small
+                        ><i class="fa-solid fa-chalkboard"></i> کلاس‌ها</small
+                      >
+                      <strong>۳۲</strong>
+                    </div>
+                  </div>
+
+                  <div class="dash-bottom">
+                    <div class="dash-box">
+                      <div class="dash-box-title">گزارش حضور امروز</div>
+                      <div class="bar-row">
+                        حاضر
+                        <div class="bar"><span style="width: 86%"></span></div>
+                        ۸۶٪
+                      </div>
+                      <div class="bar-row">
+                        غایب
+                        <div class="bar">
+                          <span style="width: 9%; background: #e9a17d"></span>
+                        </div>
+                        ۹٪
+                      </div>
+                      <div class="bar-row">
+                        تأخیر
+                        <div class="bar">
+                          <span style="width: 5%; background: #a99be8"></span>
+                        </div>
+                        ۵٪
+                      </div>
+                    </div>
+
+                    <div class="dash-box">
+                      <div class="dash-box-title">برنامه هفتگی</div>
+                      <div class="calendar-days">
+                        <span>ش</span><span>ی</span><span>د</span><span>س</span>
+                        <span>چ</span><span>پ</span><span class="active">ج</span
+                        ><span>✓</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="float-card float-two">
+                  <i class="fa-solid fa-comments"></i>
+                  <span
+                    >ارتباط با والدین<small>همه پیام‌ها در یک مسیر</small></span
+                  >
+                </div>
+              </div>
             </div>
+          </div>
         </div>
-    </div>
-</section>
+      </section>
 
-<!-- Trust -->
-<section class="trust-strip">
-    <div class="container">
-        <div class="row g-3">
-            <div class="col-6 col-lg-3"><div class="trust-item"><i class="fa-solid fa-bolt"></i>فرآیندهای سریع‌تر</div></div>
-            <div class="col-6 col-lg-3"><div class="trust-item"><i class="fa-solid fa-shield-halved"></i>دسترسی کنترل‌شده</div></div>
-            <div class="col-6 col-lg-3"><div class="trust-item"><i class="fa-solid fa-diagram-project"></i>بخش‌های یکپارچه</div></div>
-            <div class="col-6 col-lg-3"><div class="trust-item"><i class="fa-solid fa-mobile-screen"></i>دسترسی آسان</div></div>
+      <!-- Trust -->
+      <section class="trust-strip">
+        <div class="container">
+          <div class="row g-3">
+            <div class="col-6 col-lg-3">
+              <div class="trust-item">
+                <i class="fa-solid fa-bolt"></i>فرآیندهای سریع‌تر
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="trust-item">
+                <i class="fa-solid fa-shield-halved"></i>دسترسی کنترل‌شده
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="trust-item">
+                <i class="fa-solid fa-diagram-project"></i>بخش‌های یکپارچه
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="trust-item">
+                <i class="fa-solid fa-mobile-screen"></i>دسترسی آسان
+              </div>
+            </div>
+          </div>
         </div>
-    </div>
-</section>
+      </section>
 
-<!-- Stats -->
-<section class="stats-section">
-    <div class="container">
-        <div class="row g-2">
-            <div class="col-6 col-md-3"><div class="stat-card"><strong>۲۴/۷</strong><span>دسترسی به سامانه</span></div></div>
-            <div class="col-6 col-md-3"><div class="stat-card"><strong>+۱۵</strong><span>امکان مدیریتی</span></div></div>
-            <div class="col-6 col-md-3"><div class="stat-card"><strong>یکپارچه</strong><span>اطلاعات در یک محیط</span></div></div>
-            <div class="col-6 col-md-3"><div class="stat-card"><strong>ساده</strong><span>تجربه کاربری روان</span></div></div>
+      <!-- Stats -->
+      <section class="stats-section">
+        <div class="container">
+          <div class="row g-2">
+            <div class="col-6 col-md-3">
+              <div class="stat-card">
+                <strong>۲۴/۷</strong><span>دسترسی به سامانه</span>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="stat-card">
+                <strong>+۱۵</strong><span>امکان مدیریتی</span>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="stat-card">
+                <strong>یکپارچه</strong><span>اطلاعات در یک محیط</span>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="stat-card">
+                <strong>ساده</strong><span>تجربه کاربری روان</span>
+              </div>
+            </div>
+          </div>
         </div>
-    </div>
-</section>
+      </section>
 
-<!-- Analytics -->
-<section class="section-pad analytics-section" id="analytics">
-    <div class="container">
-        <div class="text-center mb-5 reveal">
+      <!-- Analytics -->
+      <section class="section-pad analytics-section" id="analytics">
+        <div class="container">
+          <div class="text-center mb-5 reveal">
             <span class="section-label">
-                <i class="fa-solid fa-chart-line"></i>
-                مدیریت مبتنی بر داده
+              <i class="fa-solid fa-chart-line"></i>
+              مدیریت مبتنی بر داده
             </span>
             <h2 class="section-title">تصویری دقیق از عملکرد مدرسه</h2>
             <p class="section-desc mx-auto">
-                اطلاعات مهم مدرسه را در قالب نمودارهای ساده و قابل فهم بررسی کنید.
+              اطلاعات مهم مدرسه را در قالب نمودارهای ساده و قابل فهم بررسی کنید.
             </p>
-        </div>
+          </div>
 
-        <div class="row g-4">
+          <div class="row g-4">
             <!-- نمودار خطی -->
             <div class="col-lg-7 m-auto reveal">
-                <div class="chart-card text-center">
-                    <div class="chart-header">
-                        <div>
-                            <h3>روند حضور دانش‌آموزان</h3>
-                            <small>گزارش هفتگی حضور و غیاب</small>
-                        </div>
-                        <span class="chart-badge">
-                            <i class="fa-solid fa-arrow-trend-up"></i>
-                            +۱۲٪
-                        </span>
-                    </div>
-
-                    <div class="chart-summary">
-                        <strong>۸۶.۴٪</strong>
-                        <span>میانگین حضور</span>
-                    </div>
-
-                    <div class="line-chart">
-                        <svg viewBox="0 0 600 230" role="img" aria-label="نمودار روند حضور دانش‌آموزان">
-                            <defs>
-                                <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#777" stop-opacity=".5"/>
-                                    <stop offset="100%" stop-color="#777" stop-opacity="0"/>
-                                </linearGradient>
-                            </defs>
-
-                            <line class="chart-grid-line" x1="10" y1="30" x2="590" y2="30"/>
-                            <line class="chart-grid-line" x1="10" y1="80" x2="590" y2="80"/>
-                            <line class="chart-grid-line" x1="10" y1="130" x2="590" y2="130"/>
-                            <line class="chart-grid-line" x1="10" y1="180" x2="590" y2="180"/>
-
-                            <path class="chart-area" fill="url(#chartGradient)"
-                                d="M15 145 L110 105 L205 120 L300 65 L395 90 L490 42 L585 55 L585 190 L15 190 Z"/>
-
-                            <path class="chart-line"
-                                d="M15 145 L110 105 L205 120 L300 65 L395 90 L490 42 L585 55"/>
-
-                            <circle class="chart-point" cx="15" cy="145" r="5"/>
-                            <circle class="chart-point" cx="110" cy="105" r="5"/>
-                            <circle class="chart-point" cx="205" cy="120" r="5"/>
-                            <circle class="chart-point" cx="300" cy="65" r="5"/>
-                            <circle class="chart-point" cx="395" cy="90" r="5"/>
-                            <circle class="chart-point" cx="490" cy="42" r="5"/>
-                            <circle class="chart-point" cx="585" cy="55" r="5"/>
-                        </svg>
-                    </div>
-
-                    <div class="chart-labels">
-                        <span>شنبه</span>
-                        <span>یکشنبه</span>
-                        <span>دوشنبه</span>
-                        <span>سه‌شنبه</span>
-                        <span>چهارشنبه</span>
-                        <span>پنجشنبه</span>
-                        <span>جمعه</span>
-                    </div>
-
-                    <div class="chart-footer">
-                        <span><i class="fa-solid fa-circle ms-1"></i>درصد حضور دانش‌آموزان</span>
-                        <span>گزارش نمونه</span>
-                    </div>
+              <div class="chart-card text-center">
+                <div class="chart-header">
+                  <div>
+                    <h3>روند حضور دانش‌آموزان</h3>
+                    <small>گزارش هفتگی حضور و غیاب</small>
+                  </div>
+                  <span class="chart-badge">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+                    +۱۲٪
+                  </span>
                 </div>
+
+                <div class="chart-summary">
+                  <strong>۸۶.۴٪</strong>
+                  <span>میانگین حضور</span>
+                </div>
+
+                <div class="line-chart">
+                  <svg
+                    viewBox="0 0 600 230"
+                    role="img"
+                    aria-label="نمودار روند حضور دانش‌آموزان"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="chartGradient"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0%" stop-color="#777" stop-opacity=".5" />
+                        <stop
+                          offset="100%"
+                          stop-color="#777"
+                          stop-opacity="0"
+                        />
+                      </linearGradient>
+                    </defs>
+
+                    <line
+                      class="chart-grid-line"
+                      x1="10"
+                      y1="30"
+                      x2="590"
+                      y2="30"
+                    />
+                    <line
+                      class="chart-grid-line"
+                      x1="10"
+                      y1="80"
+                      x2="590"
+                      y2="80"
+                    />
+                    <line
+                      class="chart-grid-line"
+                      x1="10"
+                      y1="130"
+                      x2="590"
+                      y2="130"
+                    />
+                    <line
+                      class="chart-grid-line"
+                      x1="10"
+                      y1="180"
+                      x2="590"
+                      y2="180"
+                    />
+
+                    <path
+                      class="chart-area"
+                      fill="url(#chartGradient)"
+                      d="M15 145 L110 105 L205 120 L300 65 L395 90 L490 42 L585 55 L585 190 L15 190 Z"
+                    />
+
+                    <path
+                      class="chart-line"
+                      d="M15 145 L110 105 L205 120 L300 65 L395 90 L490 42 L585 55"
+                    />
+
+                    <circle class="chart-point" cx="15" cy="145" r="5" />
+                    <circle class="chart-point" cx="110" cy="105" r="5" />
+                    <circle class="chart-point" cx="205" cy="120" r="5" />
+                    <circle class="chart-point" cx="300" cy="65" r="5" />
+                    <circle class="chart-point" cx="395" cy="90" r="5" />
+                    <circle class="chart-point" cx="490" cy="42" r="5" />
+                    <circle class="chart-point" cx="585" cy="55" r="5" />
+                  </svg>
+                </div>
+
+                <div class="chart-labels">
+                  <span>شنبه</span>
+                  <span>یکشنبه</span>
+                  <span>دوشنبه</span>
+                  <span>سه‌شنبه</span>
+                  <span>چهارشنبه</span>
+                  <span>پنجشنبه</span>
+                  <span>جمعه</span>
+                </div>
+
+                <div class="chart-footer">
+                  <span
+                    ><i class="fa-solid fa-circle ms-1"></i>درصد حضور
+                    دانش‌آموزان</span
+                  >
+                  <span>گزارش نمونه</span>
+                </div>
+              </div>
             </div>
-
+          </div>
         </div>
-    </div>
-</section>
+      </section>
 
-<!-- Features -->
-<section class="section-pad features-section" id="features">
-    <div class="container">
-        <div class="text-center mb-5 reveal">
-            <span class="section-label"><i class="fa-solid fa-grid-2"></i>امکانات کلیدی</span>
-            <h2 class="section-title">همه ابزارهای مدرسه،<br>در یک فضای منظم</h2>
+      <!-- Features -->
+      <section class="section-pad features-section" id="features">
+        <div class="container">
+          <div class="text-center mb-5 reveal">
+            <span class="section-label"
+              ><i class="fa-solid fa-grid-2"></i>امکانات کلیدی</span
+            >
+            <h2 class="section-title">
+              همه ابزارهای مدرسه،<br />در یک فضای منظم
+            </h2>
             <p class="section-desc mx-auto">
-                یک تصویر کامل از فعالیت‌های مدرسه داشته باشید؛ بدون پراکندگی اطلاعات و سردرگمی بین ابزارهای مختلف.
+              یک تصویر کامل از فعالیت‌های مدرسه داشته باشید؛ بدون پراکندگی
+              اطلاعات و سردرگمی بین ابزارهای مختلف.
             </p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-sm-6 col-lg-4 reveal">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fa-solid fa-user-check"></i>
+                </div>
+                <h3>حضور و غیاب هوشمند</h3>
+                <p>
+                  ثبت و بررسی وضعیت حضور دانش‌آموزان و دسترسی سریع به سوابق غیبت
+                  و تأخیر.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4 reveal">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h3>مدیریت آموزشی</h3>
+                <p>
+                  سامان‌دهی پایه‌ها، کلاس‌ها، دروس، برنامه هفتگی و اطلاعات
+                  آموزشی.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4 reveal">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fa-solid fa-clipboard-list"></i>
+                </div>
+                <h3>نمرات و کارنامه</h3>
+                <p>
+                  ثبت نمرات، مشاهده عملکرد تحصیلی و تهیه گزارش‌های آموزشی
+                  دانش‌آموزان.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4 reveal">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fa-solid fa-comments"></i>
+                </div>
+                <h3>ارتباط با والدین</h3>
+                <p>
+                  ارسال اطلاعیه‌ها، پیام‌ها و اخبار مدرسه برای ارتباط سریع‌تر با
+                  خانواده‌ها.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4 reveal">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fa-solid fa-calendar-days"></i>
+                </div>
+                <h3>برنامه‌ریزی و زمان‌بندی</h3>
+                <p>
+                  مدیریت برنامه کلاس‌ها، زمان‌بندی فعالیت‌ها و هماهنگی بهتر امور
+                  روزانه.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-4 reveal">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <h3>گزارش‌گیری دقیق</h3>
+                <p>دریافت گزارش‌های کاربردی از عملکرد آموزشی و اجرایی مدرسه.</p>
+              </div>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div class="row g-4">
-            <div class="col-sm-6 col-lg-4 reveal">
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fa-solid fa-user-check"></i></div>
-                    <h3>حضور و غیاب هوشمند</h3>
-                    <p>ثبت و بررسی وضعیت حضور دانش‌آموزان و دسترسی سریع به سوابق غیبت و تأخیر.</p>
-                </div>
-            </div>
-
-            <div class="col-sm-6 col-lg-4 reveal">
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fa-solid fa-book-open"></i></div>
-                    <h3>مدیریت آموزشی</h3>
-                    <p>سامان‌دهی پایه‌ها، کلاس‌ها، دروس، برنامه هفتگی و اطلاعات آموزشی.</p>
-                </div>
-            </div>
-
-            <div class="col-sm-6 col-lg-4 reveal">
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fa-solid fa-clipboard-list"></i></div>
-                    <h3>نمرات و کارنامه</h3>
-                    <p>ثبت نمرات، مشاهده عملکرد تحصیلی و تهیه گزارش‌های آموزشی دانش‌آموزان.</p>
-                </div>
-            </div>
-
-            <div class="col-sm-6 col-lg-4 reveal">
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fa-solid fa-comments"></i></div>
-                    <h3>ارتباط با والدین</h3>
-                    <p>ارسال اطلاعیه‌ها، پیام‌ها و اخبار مدرسه برای ارتباط سریع‌تر با خانواده‌ها.</p>
-                </div>
-            </div>
-
-            <div class="col-sm-6 col-lg-4 reveal">
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fa-solid fa-calendar-days"></i></div>
-                    <h3>برنامه‌ریزی و زمان‌بندی</h3>
-                    <p>مدیریت برنامه کلاس‌ها، زمان‌بندی فعالیت‌ها و هماهنگی بهتر امور روزانه.</p>
-                </div>
-            </div>
-
-            <div class="col-sm-6 col-lg-4 reveal">
-                <div class="feature-card">
-                    <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
-                    <h3>گزارش‌گیری دقیق</h3>
-                    <p>دریافت گزارش‌های کاربردی از عملکرد آموزشی و اجرایی مدرسه.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Capabilities -->
-<section class="section-pad capabilities-section" id="capabilities">
-    <div class="container">
-        <div class="text-center mb-5 reveal">
-            <span class="section-label"><i class="fa-solid fa-layer-group"></i>فراتر از یک اتوماسیون ساده</span>
+      <!-- Capabilities -->
+      <section class="section-pad capabilities-section" id="capabilities">
+        <div class="container">
+          <div class="text-center mb-5 reveal">
+            <span class="section-label"
+              ><i class="fa-solid fa-layer-group"></i>فراتر از یک اتوماسیون
+              ساده</span
+            >
             <h2 class="section-title">مدرسه‌یار، برای تمام جزئیات مدرسه</h2>
             <p class="section-desc mx-auto">
-                از مدیریت اطلاعات دانش‌آموزان و فرآیندهای آموزشی تا امور اجرایی و ارتباط با خانواده‌ها؛ بخش‌های مختلف مدرسه را در یک محیط منظم مدیریت کنید.
+              از مدیریت اطلاعات دانش‌آموزان و فرآیندهای آموزشی تا امور اجرایی و
+              ارتباط با خانواده‌ها؛ بخش‌های مختلف مدرسه را در یک محیط منظم
+              مدیریت کنید.
             </p>
-        </div>
+          </div>
 
-        <div class="row g-4">
+          <div class="row g-4">
             <div class="col-md-6 col-lg-4 reveal">
-                <div class="capability-card">
-                    <div class="capability-top">
-                        <div class="capability-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-                        <span class="capability-number">01 / آموزش</span>
-                    </div>
-                    <h3>مدیریت آموزش و ارزشیابی</h3>
-                    <ul class="capability-list">
-                        <li><i class="fa-solid fa-check"></i>ثبت و مدیریت نمرات دانش‌آموزان</li>
-                        <li><i class="fa-solid fa-check"></i>بررسی سوابق و عملکرد تحصیلی</li>
-                        <li><i class="fa-solid fa-check"></i>مدیریت دروس، پایه‌ها و کلاس‌ها</li>
-                        <li><i class="fa-solid fa-check"></i>مشاهده وضعیت آموزشی هر دانش‌آموز</li>
-                    </ul>
-                    <div class="capability-footer">مدیریت متمرکز اطلاعات آموزشی</div>
+              <div class="capability-card">
+                <div class="capability-top">
+                  <div class="capability-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                  </div>
+                  <span class="capability-number">01 / آموزش</span>
                 </div>
+                <h3>مدیریت آموزش و ارزشیابی</h3>
+                <ul class="capability-list">
+                  <li>
+                    <i class="fa-solid fa-check"></i>ثبت و مدیریت نمرات
+                    دانش‌آموزان
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>بررسی سوابق و عملکرد تحصیلی
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>مدیریت دروس، پایه‌ها و
+                    کلاس‌ها
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>مشاهده وضعیت آموزشی هر
+                    دانش‌آموز
+                  </li>
+                </ul>
+                <div class="capability-footer">
+                  مدیریت متمرکز اطلاعات آموزشی
+                </div>
+              </div>
             </div>
 
             <div class="col-md-6 col-lg-4 reveal">
-                <div class="capability-card">
-                    <div class="capability-top">
-                        <div class="capability-icon"><i class="fa-solid fa-file-signature"></i></div>
-                        <span class="capability-number">02 / دانش‌آموزان</span>
-                    </div>
-                    <h3>پرونده و اطلاعات دانش‌آموزان</h3>
-                    <ul class="capability-list">
-                        <li><i class="fa-solid fa-check"></i>ثبت مشخصات و اطلاعات فردی</li>
-                        <li><i class="fa-solid fa-check"></i>نگهداری سوابق آموزشی</li>
-                        <li><i class="fa-solid fa-check"></i>دسته‌بندی دانش‌آموزان بر اساس کلاس</li>
-                        <li><i class="fa-solid fa-check"></i>دسترسی سریع به اطلاعات پرونده</li>
-                    </ul>
-                    <div class="capability-footer">اطلاعات منظم و قابل پیگیری</div>
+              <div class="capability-card">
+                <div class="capability-top">
+                  <div class="capability-icon">
+                    <i class="fa-solid fa-file-signature"></i>
+                  </div>
+                  <span class="capability-number">02 / دانش‌آموزان</span>
                 </div>
+                <h3>پرونده و اطلاعات دانش‌آموزان</h3>
+                <ul class="capability-list">
+                  <li>
+                    <i class="fa-solid fa-check"></i>ثبت مشخصات و اطلاعات فردی
+                  </li>
+                  <li><i class="fa-solid fa-check"></i>نگهداری سوابق آموزشی</li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>دسته‌بندی دانش‌آموزان بر
+                    اساس کلاس
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>دسترسی سریع به اطلاعات
+                    پرونده
+                  </li>
+                </ul>
+                <div class="capability-footer">اطلاعات منظم و قابل پیگیری</div>
+              </div>
             </div>
 
             <div class="col-md-6 col-lg-4 reveal">
-                <div class="capability-card">
-                    <div class="capability-top">
-                        <div class="capability-icon"><i class="fa-solid fa-clipboard-check"></i></div>
-                        <span class="capability-number">03 / امتحانات</span>
-                    </div>
-                    <h3>مدیریت آزمون و امتحانات</h3>
-                    <ul class="capability-list">
-                        <li><i class="fa-solid fa-check"></i>برنامه‌ریزی امتحانات</li>
-                        <li><i class="fa-solid fa-check"></i>مدیریت نتایج آزمون‌ها</li>
-                        <li><i class="fa-solid fa-check"></i>ثبت و بررسی نمرات امتحانی</li>
-                        <li><i class="fa-solid fa-check"></i>پیگیری وضعیت ارزشیابی دانش‌آموزان</li>
-                    </ul>
-                    <div class="capability-footer">سامان‌دهی فرآیند ارزیابی</div>
+              <div class="capability-card">
+                <div class="capability-top">
+                  <div class="capability-icon">
+                    <i class="fa-solid fa-clipboard-check"></i>
+                  </div>
+                  <span class="capability-number">03 / امتحانات</span>
                 </div>
+                <h3>مدیریت آزمون و امتحانات</h3>
+                <ul class="capability-list">
+                  <li><i class="fa-solid fa-check"></i>برنامه‌ریزی امتحانات</li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>مدیریت نتایج آزمون‌ها
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>ثبت و بررسی نمرات امتحانی
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>پیگیری وضعیت ارزشیابی
+                    دانش‌آموزان
+                  </li>
+                </ul>
+                <div class="capability-footer">سامان‌دهی فرآیند ارزیابی</div>
+              </div>
             </div>
 
             <div class="col-md-6 col-lg-4 reveal">
-                <div class="capability-card">
-                    <div class="capability-top">
-                        <div class="capability-icon"><i class="fa-solid fa-bell"></i></div>
-                        <span class="capability-number">04 / اطلاع‌رسانی</span>
-                    </div>
-                    <h3>اطلاعیه و ارتباط با خانواده</h3>
-                    <ul class="capability-list">
-                        <li><i class="fa-solid fa-check"></i>انتشار اخبار و اطلاعیه‌های مدرسه</li>
-                        <li><i class="fa-solid fa-check"></i>ارسال پیام به کاربران</li>
-                        <li><i class="fa-solid fa-check"></i>اطلاع‌رسانی وضعیت آموزشی</li>
-                        <li><i class="fa-solid fa-check"></i>ارتباط هدفمند با والدین</li>
-                    </ul>
-                    <div class="capability-footer">ارتباط سریع‌تر مدرسه و خانواده</div>
+              <div class="capability-card">
+                <div class="capability-top">
+                  <div class="capability-icon">
+                    <i class="fa-solid fa-bell"></i>
+                  </div>
+                  <span class="capability-number">04 / اطلاع‌رسانی</span>
                 </div>
+                <h3>اطلاعیه و ارتباط با خانواده</h3>
+                <ul class="capability-list">
+                  <li>
+                    <i class="fa-solid fa-check"></i>انتشار اخبار و اطلاعیه‌های
+                    مدرسه
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>ارسال پیام به کاربران
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>اطلاع‌رسانی وضعیت آموزشی
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>ارتباط هدفمند با والدین
+                  </li>
+                </ul>
+                <div class="capability-footer">
+                  ارتباط سریع‌تر مدرسه و خانواده
+                </div>
+              </div>
             </div>
 
             <div class="col-md-6 col-lg-4 reveal">
-                <div class="capability-card">
-                    <div class="capability-top">
-                        <div class="capability-icon"><i class="fa-solid fa-chart-pie"></i></div>
-                        <span class="capability-number">05 / گزارش‌ها</span>
-                    </div>
-                    <h3>گزارش‌های مدیریتی و تحلیلی</h3>
-                    <ul class="capability-list">
-                        <li><i class="fa-solid fa-check"></i>گزارش وضعیت حضور و غیاب</li>
-                        <li><i class="fa-solid fa-check"></i>بررسی عملکرد کلاس‌ها</li>
-                        <li><i class="fa-solid fa-check"></i>گزارش وضعیت تحصیلی دانش‌آموزان</li>
-                        <li><i class="fa-solid fa-check"></i>دسترسی سریع به آمار مدرسه</li>
-                    </ul>
-                    <div class="capability-footer">تصمیم‌گیری بر اساس اطلاعات دقیق</div>
+              <div class="capability-card">
+                <div class="capability-top">
+                  <div class="capability-icon">
+                    <i class="fa-solid fa-chart-pie"></i>
+                  </div>
+                  <span class="capability-number">05 / گزارش‌ها</span>
                 </div>
+                <h3>گزارش‌های مدیریتی و تحلیلی</h3>
+                <ul class="capability-list">
+                  <li>
+                    <i class="fa-solid fa-check"></i>گزارش وضعیت حضور و غیاب
+                  </li>
+                  <li><i class="fa-solid fa-check"></i>بررسی عملکرد کلاس‌ها</li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>گزارش وضعیت تحصیلی
+                    دانش‌آموزان
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>دسترسی سریع به آمار مدرسه
+                  </li>
+                </ul>
+                <div class="capability-footer">
+                  تصمیم‌گیری بر اساس اطلاعات دقیق
+                </div>
+              </div>
             </div>
 
             <div class="col-md-6 col-lg-4 reveal">
-                <div class="capability-card">
-                    <div class="capability-top">
-                        <div class="capability-icon"><i class="fa-solid fa-calendar-check"></i></div>
-                        <span class="capability-number">06 / برنامه‌ریزی</span>
-                    </div>
-                    <h3>مدیریت برنامه‌ها و فعالیت‌ها</h3>
-                    <ul class="capability-list">
-                        <li><i class="fa-solid fa-check"></i>برنامه هفتگی کلاس‌ها</li>
-                        <li><i class="fa-solid fa-check"></i>تقویم فعالیت‌های مدرسه</li>
-                        <li><i class="fa-solid fa-check"></i>مدیریت زمان‌بندی رویدادها</li>
-                        <li><i class="fa-solid fa-check"></i>هماهنگی امور آموزشی و اجرایی</li>
-                    </ul>
-                    <div class="capability-footer">برنامه‌ریزی منظم فعالیت‌های مدرسه</div>
+              <div class="capability-card">
+                <div class="capability-top">
+                  <div class="capability-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                  </div>
+                  <span class="capability-number">06 / برنامه‌ریزی</span>
                 </div>
+                <h3>مدیریت برنامه‌ها و فعالیت‌ها</h3>
+                <ul class="capability-list">
+                  <li><i class="fa-solid fa-check"></i>برنامه هفتگی کلاس‌ها</li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>تقویم فعالیت‌های مدرسه
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>مدیریت زمان‌بندی رویدادها
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>هماهنگی امور آموزشی و
+                    اجرایی
+                  </li>
+                </ul>
+                <div class="capability-footer">
+                  برنامه‌ریزی منظم فعالیت‌های مدرسه
+                </div>
+              </div>
             </div>
 
             <div class="col-md-6 col-lg-4 reveal">
-                <div class="capability-card">
-                    <div class="capability-top">
-                        <div class="capability-icon"><i class="fa-solid fa-file-circle-check"></i></div>
-                        <span class="capability-number">07 / امور اداری</span>
-                    </div>
-                    <h3>فرم‌ها و درخواست‌های الکترونیکی</h3>
-                    <ul class="capability-list">
-                        <li><i class="fa-solid fa-check"></i>ثبت درخواست‌های کاربران</li>
-                        <li><i class="fa-solid fa-check"></i>پیگیری وضعیت درخواست‌ها</li>
-                        <li><i class="fa-solid fa-check"></i>مدیریت فرم‌ها و اطلاعات اداری</li>
-                        <li><i class="fa-solid fa-check"></i>کاهش گردش کاغذی اطلاعات</li>
-                    </ul>
-                    <div class="capability-footer">فرآیندهای اداری منظم‌تر</div>
+              <div class="capability-card">
+                <div class="capability-top">
+                  <div class="capability-icon">
+                    <i class="fa-solid fa-file-circle-check"></i>
+                  </div>
+                  <span class="capability-number">07 / امور اداری</span>
                 </div>
+                <h3>فرم‌ها و درخواست‌های الکترونیکی</h3>
+                <ul class="capability-list">
+                  <li>
+                    <i class="fa-solid fa-check"></i>ثبت درخواست‌های کاربران
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>پیگیری وضعیت درخواست‌ها
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>مدیریت فرم‌ها و اطلاعات
+                    اداری
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>کاهش گردش کاغذی اطلاعات
+                  </li>
+                </ul>
+                <div class="capability-footer">فرآیندهای اداری منظم‌تر</div>
+              </div>
             </div>
 
             <div class="col-md-6 col-lg-4 reveal">
-                <div class="capability-card">
-                    <div class="capability-top">
-                        <div class="capability-icon"><i class="fa-solid fa-user-shield"></i></div>
-                        <span class="capability-number">08 / دسترسی</span>
-                    </div>
-                    <h3>مدیریت کاربران و دسترسی‌ها</h3>
-                    <ul class="capability-list">
-                        <li><i class="fa-solid fa-check"></i>تعریف نقش‌های مختلف کاربران</li>
-                        <li><i class="fa-solid fa-check"></i>تعیین سطح دسترسی</li>
-                        <li><i class="fa-solid fa-check"></i>مدیریت حساب‌های کاربری</li>
-                        <li><i class="fa-solid fa-check"></i>تفکیک اطلاعات هر نقش</li>
-                    </ul>
-                    <div class="capability-footer">مدیریت دسترسی در یک محیط یکپارچه</div>
+              <div class="capability-card">
+                <div class="capability-top">
+                  <div class="capability-icon">
+                    <i class="fa-solid fa-user-shield"></i>
+                  </div>
+                  <span class="capability-number">08 / دسترسی</span>
                 </div>
+                <h3>مدیریت کاربران و دسترسی‌ها</h3>
+                <ul class="capability-list">
+                  <li>
+                    <i class="fa-solid fa-check"></i>تعریف نقش‌های مختلف کاربران
+                  </li>
+                  <li><i class="fa-solid fa-check"></i>تعیین سطح دسترسی</li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>مدیریت حساب‌های کاربری
+                  </li>
+                  <li><i class="fa-solid fa-check"></i>تفکیک اطلاعات هر نقش</li>
+                </ul>
+                <div class="capability-footer">
+                  مدیریت دسترسی در یک محیط یکپارچه
+                </div>
+              </div>
             </div>
 
             <div class="col-md-6 col-lg-4 reveal">
-                <div class="capability-card">
-                    <div class="capability-top">
-                        <div class="capability-icon"><i class="fa-solid fa-wallet"></i></div>
-                        <span class="capability-number">09 / مالی</span>
-                    </div>
-                    <h3>مدیریت امور مالی مدرسه</h3>
-                    <ul class="capability-list">
-                        <li><i class="fa-solid fa-check"></i>ثبت و پیگیری امور مالی</li>
-                        <li><i class="fa-solid fa-check"></i>مدیریت شهریه و پرداخت‌ها</li>
-                        <li><i class="fa-solid fa-check"></i>بررسی وضعیت بدهی‌ها</li>
-                        <li><i class="fa-solid fa-check"></i>گزارش‌گیری از تراکنش‌ها</li>
-                    </ul>
-                    <div class="capability-footer">شفافیت بیشتر در امور مالی</div>
+              <div class="capability-card">
+                <div class="capability-top">
+                  <div class="capability-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                  </div>
+                  <span class="capability-number">09 / مالی</span>
                 </div>
+                <h3>مدیریت امور مالی مدرسه</h3>
+                <ul class="capability-list">
+                  <li>
+                    <i class="fa-solid fa-check"></i>ثبت و پیگیری امور مالی
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>مدیریت شهریه و پرداخت‌ها
+                  </li>
+                  <li><i class="fa-solid fa-check"></i>بررسی وضعیت بدهی‌ها</li>
+                  <li>
+                    <i class="fa-solid fa-check"></i>گزارش‌گیری از تراکنش‌ها
+                  </li>
+                </ul>
+                <div class="capability-footer">شفافیت بیشتر در امور مالی</div>
+              </div>
             </div>
-        </div>
+          </div>
 
-        <div class="workflow-box mt-5 reveal">
+          <div class="workflow-box mt-5 reveal">
             <div class="row g-4 align-items-center">
-                <div class="col-lg-3">
-                    <span class="section-label mb-2"><i class="fa-solid fa-arrows-spin"></i>یکپارچگی اطلاعات</span>
-                    <h3 class="fw-bold fs-5 mb-0">همه‌چیز در یک مسیر</h3>
-                </div>
+              <div class="col-lg-3">
+                <span class="section-label mb-2"
+                  ><i class="fa-solid fa-arrows-spin"></i>یکپارچگی اطلاعات</span
+                >
+                <h3 class="fw-bold fs-5 mb-0">همه‌چیز در یک مسیر</h3>
+              </div>
 
-                <div class="col-6 col-lg-3">
-                    <div class="workflow-item">
-                        <div class="workflow-icon"><i class="fa-solid fa-user-plus"></i></div>
-                        <div><strong>ثبت اطلاعات</strong><small>اطلاعات کاربران و مدرسه</small></div>
-                    </div>
+              <div class="col-6 col-lg-3">
+                <div class="workflow-item">
+                  <div class="workflow-icon">
+                    <i class="fa-solid fa-user-plus"></i>
+                  </div>
+                  <div>
+                    <strong>ثبت اطلاعات</strong
+                    ><small>اطلاعات کاربران و مدرسه</small>
+                  </div>
                 </div>
+              </div>
 
-                <div class="col-6 col-lg-3">
-                    <div class="workflow-item">
-                        <div class="workflow-icon"><i class="fa-solid fa-gears"></i></div>
-                        <div><strong>مدیریت فرآیندها</strong><small>پیگیری امور آموزشی و اجرایی</small></div>
-                    </div>
+              <div class="col-6 col-lg-3">
+                <div class="workflow-item">
+                  <div class="workflow-icon">
+                    <i class="fa-solid fa-gears"></i>
+                  </div>
+                  <div>
+                    <strong>مدیریت فرآیندها</strong
+                    ><small>پیگیری امور آموزشی و اجرایی</small>
+                  </div>
                 </div>
+              </div>
 
-                <div class="col-6 col-lg-3">
-                    <div class="workflow-item">
-                        <div class="workflow-icon"><i class="fa-solid fa-chart-column"></i></div>
-                        <div><strong>گزارش و نظارت</strong><small>بررسی وضعیت مدرسه</small></div>
-                    </div>
+              <div class="col-6 col-lg-3">
+                <div class="workflow-item">
+                  <div class="workflow-icon">
+                    <i class="fa-solid fa-chart-column"></i>
+                  </div>
+                  <div>
+                    <strong>گزارش و نظارت</strong
+                    ><small>بررسی وضعیت مدرسه</small>
+                  </div>
                 </div>
+              </div>
             </div>
+          </div>
         </div>
-    </div>
-</section>
+      </section>
 
-<!-- Manifesto -->
-<section class="manifesto">
-    <div class="container">
-        <div class="row align-items-center g-4">
+      <!-- Manifesto -->
+      <section class="manifesto">
+        <div class="container">
+          <div class="row align-items-center g-4">
             <div class="col-lg-7">
-                <div class="manifesto-mark">
-                    <i class="fa-solid fa-lightbulb"></i>
-                    یک نگاه تازه به مدیریت مدرسه
-                </div>
-                <h2>تکنولوژی باید کارها را ساده‌تر کند، نه پیچیده‌تر.</h2>
+              <div class="manifesto-mark">
+                <i class="fa-solid fa-lightbulb"></i>
+                یک نگاه تازه به مدیریت مدرسه
+              </div>
+              <h2>تکنولوژی باید کارها را ساده‌تر کند، نه پیچیده‌تر.</h2>
             </div>
 
             <div class="col-lg-5">
-                <p>
-                    مدرسه‌یار با هدف کم‌کردن کارهای تکراری و ساختن یک مسیر شفاف برای ارتباط و مدیریت طراحی شده است؛ تا اطلاعات درست، در زمان درست، به دست فرد درست برسد.
-                </p>
-                <a href="#platform" class="btn-soft">
-                    بخش‌های سامانه را ببین <i class="fa-solid fa-arrow-left"></i>
-                </a>
+              <p>
+                مدرسه‌یار با هدف کم‌کردن کارهای تکراری و ساختن یک مسیر شفاف برای
+                ارتباط و مدیریت طراحی شده است؛ تا اطلاعات درست، در زمان درست، به
+                دست فرد درست برسد.
+              </p>
+              <a href="#platform" class="btn-soft">
+                بخش‌های سامانه را ببین <i class="fa-solid fa-arrow-left"></i>
+              </a>
             </div>
+          </div>
         </div>
-    </div>
-</section>
+      </section>
 
-<!-- Platform -->
-<section class="section-pad platform-section" id="platform">
-    <div class="container">
-        <div class="platform-panel reveal">
+      <!-- Platform -->
+      <section class="section-pad platform-section" id="platform">
+        <div class="container">
+          <div class="platform-panel reveal">
             <div class="row align-items-center g-5">
-                <div class="col-lg-6 position-relative" style="z-index:1">
-                    <span class="section-label"><i class="fa-solid fa-layer-group"></i>یک سامانه، چندین تجربه</span>
-                    <h2 class="section-title text-white">هر نقش، یک پنل متناسب با نیازش</h2>
-                    <p class="section-desc">
-                        هر کاربر بر اساس مسئولیت خود به امکانات موردنیاز دسترسی دارد؛ بدون شلوغی و پیچیدگی‌های غیرضروری.
-                    </p>
+              <div class="col-lg-6 position-relative" style="z-index: 1">
+                <span class="section-label"
+                  ><i class="fa-solid fa-layer-group"></i>یک سامانه، چندین
+                  تجربه</span
+                >
+                <h2 class="section-title text-white">
+                  هر نقش، یک پنل متناسب با نیازش
+                </h2>
+                <p class="section-desc">
+                  هر کاربر بر اساس مسئولیت خود به امکانات موردنیاز دسترسی دارد؛
+                  بدون شلوغی و پیچیدگی‌های غیرضروری.
+                </p>
 
-                    <ul class="platform-list">
-                        <li><i class="fa-solid fa-circle-check"></i>دسترسی تفکیک‌شده بر اساس نقش کاربران</li>
-                        <li><i class="fa-solid fa-circle-check"></i>نمایش اطلاعات مرتبط با هر کاربر</li>
-                        <li><i class="fa-solid fa-circle-check"></i>کاهش کارهای تکراری و کاغذبازی</li>
-                    </ul>
-                </div>
+                <ul class="platform-list">
+                  <li>
+                    <i class="fa-solid fa-circle-check"></i>دسترسی تفکیک‌شده بر
+                    اساس نقش کاربران
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-circle-check"></i>نمایش اطلاعات مرتبط
+                    با هر کاربر
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-circle-check"></i>کاهش کارهای تکراری و
+                    کاغذبازی
+                  </li>
+                </ul>
+              </div>
 
-                <div class="col-lg-6">
-                    <div class="module-stack">
-                        <div class="module-item"><i class="fa-solid fa-gauge-high"></i><strong>پنل مدیریت</strong><small>نظارت و کنترل امور مدرسه</small></div>
-                        <div class="module-item"><i class="fa-solid fa-chalkboard-user"></i><strong>پنل دبیران</strong><small>کلاس، نمره و حضور و غیاب</small></div>
-                        <div class="module-item"><i class="fa-solid fa-backpack"></i><strong>پنل دانش‌آموزان</strong><small>برنامه و وضعیت تحصیلی</small></div>
-                        <div class="module-item"><i class="fa-solid fa-house-user"></i><strong>پنل والدین</strong><small>پیگیری وضعیت فرزند</small></div>
-                        <div class="module-item"><i class="fa-solid fa-user-gear"></i><strong>پنل معاونان</strong><small>پیگیری امور اجرایی</small></div>
-                        <div class="module-item"><i class="fa-solid fa-headset"></i><strong>پشتیبانی</strong><small>راهنمایی و پاسخ‌گویی</small></div>
-                    </div>
+              <div class="col-lg-6">
+                <div class="module-stack">
+                  <div class="module-item">
+                    <i class="fa-solid fa-gauge-high"></i
+                    ><strong>پنل مدیریت</strong
+                    ><small>نظارت و کنترل امور مدرسه</small>
+                  </div>
+                  <div class="module-item">
+                    <i class="fa-solid fa-chalkboard-user"></i
+                    ><strong>پنل دبیران</strong
+                    ><small>کلاس، نمره و حضور و غیاب</small>
+                  </div>
+                  <div class="module-item">
+                    <i class="fa-solid fa-backpack"></i
+                    ><strong>پنل دانش‌آموزان</strong
+                    ><small>برنامه و وضعیت تحصیلی</small>
+                  </div>
+                  <div class="module-item">
+                    <i class="fa-solid fa-house-user"></i
+                    ><strong>پنل والدین</strong
+                    ><small>پیگیری وضعیت فرزند</small>
+                  </div>
+                  <div class="module-item">
+                    <i class="fa-solid fa-user-gear"></i
+                    ><strong>پنل معاونان</strong
+                    ><small>پیگیری امور اجرایی</small>
+                  </div>
+                  <div class="module-item">
+                    <i class="fa-solid fa-headset"></i><strong>پشتیبانی</strong
+                    ><small>راهنمایی و پاسخ‌گویی</small>
+                  </div>
                 </div>
+              </div>
             </div>
+          </div>
         </div>
-    </div>
-</section>
+      </section>
 
-<!-- Steps -->
-<section class="section-pad steps-section" id="how">
-    <div class="container">
-        <div class="text-center mb-5 reveal">
-            <span class="section-label"><i class="fa-solid fa-route"></i>شروعی ساده</span>
-            <h2 class="section-title">از راه‌اندازی تا مدیریت،<br>چند قدم کوتاه</h2>
+      <!-- Steps -->
+      <section class="section-pad steps-section" id="how">
+        <div class="container">
+          <div class="text-center mb-5 reveal">
+            <span class="section-label"
+              ><i class="fa-solid fa-route"></i>شروعی ساده</span
+            >
+            <h2 class="section-title">
+              از راه‌اندازی تا مدیریت،<br />چند قدم کوتاه
+            </h2>
             <p class="section-desc mx-auto">
-                فرآیند استفاده از سامانه ساده طراحی شده تا مدرسه بدون درگیری با مراحل پیچیده، کار خود را آغاز کند.
+              فرآیند استفاده از سامانه ساده طراحی شده تا مدرسه بدون درگیری با
+              مراحل پیچیده، کار خود را آغاز کند.
             </p>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-4 reveal">
+              <div class="step-card">
+                <div class="step-number">۱</div>
+                <h3>تعریف مدرسه و کاربران</h3>
+                <p>
+                  اطلاعات پایه مدرسه، کادر آموزشی، کلاس‌ها و کاربران در سامانه
+                  ثبت می‌شود.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-4 reveal">
+              <div class="step-card">
+                <div class="step-number">۲</div>
+                <h3>تنظیم ساختار آموزشی</h3>
+                <p>
+                  پایه‌ها، دروس، برنامه‌ها و دسترسی هر نقش متناسب با نیاز مدرسه
+                  تنظیم می‌شود.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-4 reveal">
+              <div class="step-card">
+                <div class="step-number">۳</div>
+                <h3>مدیریت یکپارچه امور</h3>
+                <p>
+                  فعالیت‌های روزانه از طریق پنل‌های اختصاصی پیگیری و مدیریت
+                  می‌شوند.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div class="row g-3">
-            <div class="col-md-4 reveal">
-                <div class="step-card">
-                    <div class="step-number">۱</div>
-                    <h3>تعریف مدرسه و کاربران</h3>
-                    <p>اطلاعات پایه مدرسه، کادر آموزشی، کلاس‌ها و کاربران در سامانه ثبت می‌شود.</p>
-                </div>
-            </div>
-
-            <div class="col-md-4 reveal">
-                <div class="step-card">
-                    <div class="step-number">۲</div>
-                    <h3>تنظیم ساختار آموزشی</h3>
-                    <p>پایه‌ها، دروس، برنامه‌ها و دسترسی هر نقش متناسب با نیاز مدرسه تنظیم می‌شود.</p>
-                </div>
-            </div>
-
-            <div class="col-md-4 reveal">
-                <div class="step-card">
-                    <div class="step-number">۳</div>
-                    <h3>مدیریت یکپارچه امور</h3>
-                    <p>فعالیت‌های روزانه از طریق پنل‌های اختصاصی پیگیری و مدیریت می‌شوند.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Roles -->
-<section class="section-pad">
-    <div class="container">
-        <div class="text-center mb-5 reveal">
-            <span class="section-label"><i class="fa-solid fa-users"></i>برای تمام اعضای مدرسه</span>
+      <!-- Roles -->
+      <section class="section-pad">
+        <div class="container">
+          <div class="text-center mb-5 reveal">
+            <span class="section-label"
+              ><i class="fa-solid fa-users"></i>برای تمام اعضای مدرسه</span
+            >
             <h2 class="section-title">یک تجربه بهتر برای همه</h2>
-            <p class="section-desc mx-auto">هر عضو مدرسه، ابزارهای موردنیاز خودش را در اختیار دارد.</p>
+            <p class="section-desc mx-auto">
+              هر عضو مدرسه، ابزارهای موردنیاز خودش را در اختیار دارد.
+            </p>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-4 reveal">
+              <div class="role-card">
+                <div class="role-icon">
+                  <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <h3>مدیران و کادر اجرایی</h3>
+                <p>
+                  مدیریت متمرکز، دسترسی به گزارش‌ها و نظارت بهتر بر فعالیت‌های
+                  مدرسه.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-4 reveal">
+              <div class="role-card">
+                <div class="role-icon">
+                  <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+                <h3>معلمان و دبیران</h3>
+                <p>
+                  مدیریت کلاس‌ها، ثبت نمرات و پیگیری وضعیت آموزشی دانش‌آموزان.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-4 reveal">
+              <div class="role-card">
+                <div class="role-icon">
+                  <i class="fa-solid fa-people-roof"></i>
+                </div>
+                <h3>دانش‌آموزان و والدین</h3>
+                <p>
+                  دسترسی آسان به اطلاعیه‌ها، برنامه‌ها و اطلاعات تحصیلی
+                  موردنیاز.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div class="row g-3">
-            <div class="col-md-4 reveal">
-                <div class="role-card">
-                    <div class="role-icon"><i class="fa-solid fa-user-tie"></i></div>
-                    <h3>مدیران و کادر اجرایی</h3>
-                    <p>مدیریت متمرکز، دسترسی به گزارش‌ها و نظارت بهتر بر فعالیت‌های مدرسه.</p>
-                </div>
-            </div>
-
-            <div class="col-md-4 reveal">
-                <div class="role-card">
-                    <div class="role-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
-                    <h3>معلمان و دبیران</h3>
-                    <p>مدیریت کلاس‌ها، ثبت نمرات و پیگیری وضعیت آموزشی دانش‌آموزان.</p>
-                </div>
-            </div>
-
-            <div class="col-md-4 reveal">
-                <div class="role-card">
-                    <div class="role-icon"><i class="fa-solid fa-people-roof"></i></div>
-                    <h3>دانش‌آموزان و والدین</h3>
-                    <p>دسترسی آسان به اطلاعیه‌ها، برنامه‌ها و اطلاعات تحصیلی موردنیاز.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Themes -->
-<section class="section-pad themes-section" id="themes">
-    <div class="container">
-        <div class="text-center mb-5 reveal">
-            <span class="section-label"><i class="fa-solid fa-palette"></i>شخصی‌سازی محیط کلاس</span>
+      <!-- Themes -->
+      <section class="section-pad themes-section" id="themes">
+        <div class="container">
+          <div class="text-center mb-5 reveal">
+            <span class="section-label"
+              ><i class="fa-solid fa-palette"></i>شخصی‌سازی محیط کلاس</span
+            >
             <h2 class="section-title">کلاس‌ها، به سبک خودتان</h2>
             <p class="section-desc mx-auto">
-                برای هر کلاس می‌توان یک ترکیب رنگی اختصاصی انتخاب کرد. تم‌ها به‌صورت پویا تعریف می‌شوند و قابلیت اضافه‌شدن تم‌های جدید را دارند.
+              برای هر کلاس می‌توان یک ترکیب رنگی اختصاصی انتخاب کرد. تم‌ها
+              به‌صورت پویا تعریف می‌شوند و قابلیت اضافه‌شدن تم‌های جدید را
+              دارند.
             </p>
-        </div>
+          </div>
 
-        <div class="row g-4" id="classThemes"></div>
+          <div class="row g-4" id="classThemes"></div>
 
-        <div class="text-center mt-4 reveal">
+          <div class="text-center mt-4 reveal">
             <span class="theme-tag">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                قابلیت افزودن تم‌های جدید از پنل مدیریت
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              قابلیت افزودن تم‌های جدید از پنل مدیریت
             </span>
+          </div>
         </div>
-    </div>
-</section>
+      </section>
 
-<!-- دریافت اشتراک -->
-<section class="section-pad pricing-section" id="pricing">
-    <div class="container">
-        <div class="text-center mb-5 reveal">
-            <span class="section-label"><i class="fa-solid fa-pencil"></i>دریافت اشتراک مدرسه‌یار</span>
+      <!-- دریافت اشتراک -->
+      <section class="section-pad pricing-section" id="pricing">
+        <div class="container">
+          <div class="text-center mb-5 reveal">
+            <span class="section-label"
+              ><i class="fa-solid fa-pencil"></i>دریافت اشتراک مدرسه‌یار</span
+            >
             <h2 class="section-title">برای شروع همکاری آماده‌اید؟</h2>
             <p class="section-desc mx-auto">
-                برای دریافت اشتراک و اطلاع از شرایط استفاده از سامانه، با ما تماس بگیرید یا فرم درخواست را تکمیل کنید. همکاران ما برای راهنمایی و ارائه اطلاعات با شما ارتباط می‌گیرند.
+              برای دریافت اشتراک و اطلاع از شرایط استفاده از سامانه، با ما تماس
+              بگیرید یا فرم درخواست را تکمیل کنید. همکاران ما برای راهنمایی و
+              ارائه اطلاعات با شما ارتباط می‌گیرند.
             </p>
-        </div>
+          </div>
 
-        <div class="row g-4 justify-content-center">
+          <div class="row g-4 justify-content-center">
             <div class="col-md-6 col-lg-5 reveal">
-                <div class="subscription-card">
-                    <div class="subscription-icon"><i class="fa-solid fa-phone-volume"></i></div>
-                    <h3>تماس با واحد فروش</h3>
-                    <p>
-                        اگر ترجیح می‌دهید مستقیم صحبت کنید، با ما تماس بگیرید تا درباره امکانات، شرایط دریافت اشتراک و راه‌اندازی سامانه راهنمایی‌تان کنیم.
-                    </p>
-                    <a href="tel:09123456789" class="btn-soft">
-                        تماس با ما <i class="fa-solid fa-arrow-left"></i>
-                    </a>
+              <div class="subscription-card">
+                <div class="subscription-icon">
+                  <i class="fa-solid fa-phone-volume"></i>
                 </div>
-            </div>
-
-            <div class="col-md-6 col-lg-5 reveal">
-                <div class="subscription-card featured">
-                    <div class="subscription-icon"><i class="fa-solid fa-file-signature"></i></div>
-                    <h3>ثبت درخواست دریافت اشتراک</h3>
-                    <p>
-                        اگر فرصت تماس ندارید، فرم درخواست را تکمیل کنید. اطلاعات شما برای بررسی و پیگیری درخواست دریافت اشتراک ارسال می‌شود.
-                    </p>
-                    <a href="#contact" class="btn-main">
-                        تکمیل فرم درخواست <i class="fa-solid fa-arrow-left"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- FAQ -->
-<section class="section-pad faq-section" id="faq">
-    <div class="container">
-        <div class="row g-5">
-            <div class="col-lg-4 reveal">
-                <span class="section-label"><i class="fa-solid fa-circle-question"></i>سؤالات متداول</span>
-                <h2 class="section-title">سؤالی دارید؟<br>از اینجا شروع کنید.</h2>
-                <p class="section-desc">
-                    پاسخ برخی از پرسش‌های رایج درباره امکانات و نحوه استفاده از سامانه را اینجا ببینید.
+                <h3>تماس با واحد فروش</h3>
+                <p>
+                  اگر ترجیح می‌دهید مستقیم صحبت کنید، با ما تماس بگیرید تا
+                  درباره امکانات، شرایط دریافت اشتراک و راه‌اندازی سامانه
+                  راهنمایی‌تان کنیم.
                 </p>
+                <a href="tel:09123456789" class="btn-soft">
+                  تماس با ما <i class="fa-solid fa-arrow-left"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-5 reveal">
+              <div class="subscription-card featured">
+                <div class="subscription-icon">
+                  <i class="fa-solid fa-file-signature"></i>
+                </div>
+                <h3>ثبت درخواست دریافت اشتراک</h3>
+                <p>
+                  اگر فرصت تماس ندارید، فرم درخواست را تکمیل کنید. اطلاعات شما
+                  برای بررسی و پیگیری درخواست دریافت اشتراک ارسال می‌شود.
+                </p>
+                <a href="#contact" class="btn-main">
+                  تکمیل فرم درخواست <i class="fa-solid fa-arrow-left"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section-pad faq-section" id="faq">
+        <div class="container">
+          <div class="row g-5">
+            <div class="col-lg-4 reveal">
+              <span class="section-label"
+                ><i class="fa-solid fa-circle-question"></i>سؤالات متداول</span
+              >
+              <h2 class="section-title">
+                سؤالی دارید؟<br />از اینجا شروع کنید.
+              </h2>
+              <p class="section-desc">
+                پاسخ برخی از پرسش‌های رایج درباره امکانات و نحوه استفاده از
+                سامانه را اینجا ببینید.
+              </p>
             </div>
 
             <div class="col-lg-8 reveal">
-                <div class="accordion" id="faqAccordion">
-                    <div class="accordion-item">
-                        <h3 class="accordion-header">
-                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
-                                آیا استفاده از سامانه نیاز به نصب نرم‌افزار دارد؟
-                            </button>
-                        </h3>
-                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-                            <div class="accordion-body">
-                                در صورت تحت وب بودن سامانه، کاربران می‌توانند از طریق مرورگر به آن دسترسی داشته باشند.
-                            </div>
-                        </div>
+              <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#faq1"
+                    >
+                      آیا استفاده از سامانه نیاز به نصب نرم‌افزار دارد؟
+                    </button>
+                  </h3>
+                  <div
+                    id="faq1"
+                    class="accordion-collapse collapse show"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body">
+                      در صورت تحت وب بودن سامانه، کاربران می‌توانند از طریق
+                      مرورگر به آن دسترسی داشته باشند.
                     </div>
-
-                    <div class="accordion-item">
-                        <h3 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
-                                چه کسانی می‌توانند از سامانه استفاده کنند؟
-                            </button>
-                        </h3>
-                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                            <div class="accordion-body">
-                                مدیر، معاونان، معلمان، دانش‌آموزان و والدین می‌توانند بر اساس سطح دسترسی تعریف‌شده از امکانات مرتبط استفاده کنند.
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="accordion-item">
-                        <h3 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
-                                آیا امکان شخصی‌سازی سامانه وجود دارد؟
-                            </button>
-                        </h3>
-                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                            <div class="accordion-body">
-                                امکان شخصی‌سازی محیط و رنگ‌بندی کلاس‌ها بر اساس تنظیمات سامانه در نظر گرفته شده است.
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="accordion-item">
-                        <h3 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
-                                چطور می‌توانیم درخواست معرفی یا دریافت اشتراک ثبت کنیم؟
-                            </button>
-                        </h3>
-                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                            <div class="accordion-body">
-                                می‌توانید با شماره تماس مجموعه ارتباط بگیرید یا فرم درخواست دریافت اشتراک را در انتهای همین صفحه تکمیل کنید.
-                            </div>
-                        </div>
-                    </div>
+                  </div>
                 </div>
-            </div>
-        </div>
-    </div>
-</section>
 
-<!-- Contact -->
-<section class="cta-section" id="contact">
-    <div class="container">
-        <div class="cta-box reveal">
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#faq2"
+                    >
+                      چه کسانی می‌توانند از سامانه استفاده کنند؟
+                    </button>
+                  </h3>
+                  <div
+                    id="faq2"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body">
+                      مدیر، معاونان، معلمان، دانش‌آموزان و والدین می‌توانند بر
+                      اساس سطح دسترسی تعریف‌شده از امکانات مرتبط استفاده کنند.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#faq3"
+                    >
+                      آیا امکان شخصی‌سازی سامانه وجود دارد؟
+                    </button>
+                  </h3>
+                  <div
+                    id="faq3"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body">
+                      امکان شخصی‌سازی محیط و رنگ‌بندی کلاس‌ها بر اساس تنظیمات
+                      سامانه در نظر گرفته شده است.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#faq4"
+                    >
+                      چطور می‌توانیم درخواست معرفی یا دریافت اشتراک ثبت کنیم؟
+                    </button>
+                  </h3>
+                  <div
+                    id="faq4"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body">
+                      می‌توانید با شماره تماس مجموعه ارتباط بگیرید یا فرم
+                      درخواست دریافت اشتراک را در انتهای همین صفحه تکمیل کنید.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="cta-section" id="contact">
+        <div class="container">
+          <div class="cta-box reveal">
             <div class="cta-heading">
-                <span class="section-label"><i class="fa-solid fa-rocket"></i>شروع همکاری</span>
-                <h2>مدرسه‌تان را یک قدم جلوتر ببرید.</h2>
-                <p>
-                    برای آشنایی بیشتر با امکانات مدرسه‌یار و دریافت اشتراک می‌توانید با ما تماس بگیرید یا فرم زیر را تکمیل کنید.
-                </p>
+              <span class="section-label"
+                ><i class="fa-solid fa-rocket"></i>شروع همکاری</span
+              >
+              <h2>مدرسه‌تان را یک قدم جلوتر ببرید.</h2>
+              <p>
+                برای آشنایی بیشتر با امکانات مدرسه‌یار و دریافت اشتراک می‌توانید
+                با ما تماس بگیرید یا فرم زیر را تکمیل کنید.
+              </p>
             </div>
 
             <div class="row g-4">
-                <div class="col-lg-5">
-                    <div class="contact-card">
-                        <div class="contact-card-icon"><i class="fa-solid fa-phone-volume"></i></div>
-                        <h3>ترجیح می‌دهید تماس بگیرید؟</h3>
-                        <p>
-                            برای دریافت مشاوره، آشنایی با امکانات سامانه و اطلاع از شرایط اشتراک مستقیماً با ما تماس بگیرید.
+              <div class="col-lg-5">
+                <div class="contact-card">
+                  <div class="contact-card-icon">
+                    <i class="fa-solid fa-phone-volume"></i>
+                  </div>
+                  <h3>ترجیح می‌دهید تماس بگیرید؟</h3>
+                  <p>
+                    برای دریافت مشاوره، آشنایی با امکانات سامانه و اطلاع از
+                    شرایط اشتراک مستقیماً با ما تماس بگیرید.
+                  </p>
+
+                  <a href="tel:09123456789" class="contact-phone">
+                    <i class="fa-solid fa-phone"></i>09123456789
+                  </a>
+
+                  <a href="tel:09123456789" class="btn-main w-100">
+                    تماس با ما <i class="fa-solid fa-arrow-left"></i>
+                  </a>
+
+                  <p class="form-hint mb-0 mt-3">
+                    برای تماس، روی دکمه بالا بزنید.
+                  </p>
+                </div>
+              </div>
+
+              <div class="col-lg-7">
+                <div class="contact-card">
+                  <div class="contact-card-icon">
+                    <i class="fa-solid fa-file-signature"></i>
+                  </div>
+                  <h3>فرم درخواست دریافت اشتراک</h3>
+                  <p>
+                    اطلاعات زیر را وارد کنید تا درخواست شما از طریق ایمیل ارسال
+                    شود.
+                  </p>
+
+                  <form
+                    class="contact-form"
+                    action="mailto:info@example.com"
+                    method="post"
+                    enctype="text/plain"
+                  >
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label for="contactName" class="form-label">
+                          نام و نام خانوادگی <span class="text-danger">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="contactName"
+                          name="نام و نام خانوادگی"
+                          placeholder="مثلاً آرش احمدی"
+                          autocomplete="name"
+                          required
+                        />
+                      </div>
+
+                      <div class="col-md-6">
+                        <label for="contactPhone" class="form-label">
+                          شماره موبایل <span class="text-danger">*</span>
+                        </label>
+                        <input
+                          type="tel"
+                          class="form-control"
+                          id="contactPhone"
+                          name="شماره موبایل"
+                          placeholder="09123456789"
+                          inputmode="numeric"
+                          pattern="09[0-9]{9}"
+                          maxlength="11"
+                          autocomplete="tel"
+                          required
+                        />
+                      </div>
+
+                      <div class="col-12">
+                        <label for="contactMessage" class="form-label">
+                          نام مدرسه یا توضیحات
+                          <span class="text-muted">(اختیاری)</span>
+                        </label>
+                        <textarea
+                          class="form-control"
+                          id="contactMessage"
+                          name="توضیحات"
+                          placeholder="نام مدرسه و درخواست خود را اینجا بنویسید..."
+                        ></textarea>
+                      </div>
+
+                      <div class="col-12">
+                        <button type="submit" class="btn-main">
+                          ارسال درخواست <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                        <p class="form-hint">
+                          با ارسال فرم، برنامه ایمیل دستگاه شما باز می‌شود و
+                          اطلاعات واردشده در قالب یک پیام آماده خواهد شد.
                         </p>
-
-                        <a href="tel:09123456789" class="contact-phone">
-                            <i class="fa-solid fa-phone"></i>09123456789
-                        </a>
-
-                        <a href="tel:09123456789" class="btn-main w-100">
-                            تماس با ما <i class="fa-solid fa-arrow-left"></i>
-                        </a>
-
-                        <p class="form-hint mb-0 mt-3">برای تماس، روی دکمه بالا بزنید.</p>
+                      </div>
                     </div>
+                  </form>
                 </div>
-
-                <div class="col-lg-7">
-                    <div class="contact-card">
-                        <div class="contact-card-icon"><i class="fa-solid fa-file-signature"></i></div>
-                        <h3>فرم درخواست دریافت اشتراک</h3>
-                        <p>اطلاعات زیر را وارد کنید تا درخواست شما از طریق ایمیل ارسال شود.</p>
-
-                        <form class="contact-form" action="mailto:info@example.com" method="post" enctype="text/plain">
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <label for="contactName" class="form-label">
-                                        نام و نام خانوادگی <span class="text-danger">*</span>
-                                    </label>
-                                    <input
-                                        type="text"
-                                        class="form-control"
-                                        id="contactName"
-                                        name="نام و نام خانوادگی"
-                                        placeholder="مثلاً آرش احمدی"
-                                        autocomplete="name"
-                                        required
-                                    >
-                                </div>
-
-                                <div class="col-md-6">
-                                    <label for="contactPhone" class="form-label">
-                                        شماره موبایل <span class="text-danger">*</span>
-                                    </label>
-                                    <input
-                                        type="tel"
-                                        class="form-control"
-                                        id="contactPhone"
-                                        name="شماره موبایل"
-                                        placeholder="09123456789"
-                                        inputmode="numeric"
-                                        pattern="09[0-9]{9}"
-                                        maxlength="11"
-                                        autocomplete="tel"
-                                        required
-                                    >
-                                </div>
-
-                                <div class="col-12">
-                                    <label for="contactMessage" class="form-label">
-                                        نام مدرسه یا توضیحات <span class="text-muted">(اختیاری)</span>
-                                    </label>
-                                    <textarea
-                                        class="form-control"
-                                        id="contactMessage"
-                                        name="توضیحات"
-                                        placeholder="نام مدرسه و درخواست خود را اینجا بنویسید..."
-                                    ></textarea>
-                                </div>
-
-                                <div class="col-12">
-                                    <button type="submit" class="btn-main">
-                                        ارسال درخواست <i class="fa-solid fa-paper-plane"></i>
-                                    </button>
-                                    <p class="form-hint">
-                                        با ارسال فرم، برنامه ایمیل دستگاه شما باز می‌شود و اطلاعات واردشده در قالب یک پیام آماده خواهد شد.
-                                    </p>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
+              </div>
             </div>
+          </div>
         </div>
-    </div>
-</section>
+      </section>
+    </main>
 
-</main>
-
-<!-- Footer -->
-<footer>
-    <div class="container">
+    <!-- Footer -->
+    <footer>
+      <div class="container">
         <div class="row g-4">
-            <div class="col-lg-5">
-                <a class="d-inline-flex align-items-center gap-2" href="#home">
-                    <span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>
-                    <span>
-                        <span class="brand-name">مدرسه‌یار</span>
-                        <span class="brand-caption">مدرسه، یک قدم جلوتر</span>
-                    </span>
-                </a>
+          <div class="col-lg-5">
+            <a class="d-inline-flex align-items-center gap-2" href="#home">
+              <span class="brand-mark"
+                ><i class="fa-solid fa-graduation-cap"></i
+              ></span>
+              <span>
+                <span class="brand-name">مدرسه‌یار</span>
+                <span class="brand-caption">مدرسه، یک قدم جلوتر</span>
+              </span>
+            </a>
 
-                <p class="footer-text">
-                    مدرسه‌یار، سامانه یکپارچه مدیریت و اتوماسیون مدارس؛ راهکاری برای ساده‌تر شدن فرآیندهای آموزشی و اجرایی.
-                </p>
+            <p class="footer-text">
+              مدرسه‌یار، سامانه یکپارچه مدیریت و اتوماسیون مدارس؛ راهکاری برای
+              ساده‌تر شدن فرآیندهای آموزشی و اجرایی.
+            </p>
 
-                <div class="mt-3">
-                    <a href="#" class="social-link" aria-label="اینستاگرام"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#" class="social-link" aria-label="تلگرام"><i class="fa-brands fa-telegram"></i></a>
-                    <a href="#" class="social-link" aria-label="واتساپ"><i class="fa-brands fa-whatsapp"></i></a>
-                </div>
+            <div class="mt-3">
+              <a href="#" class="social-link" aria-label="اینستاگرام"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+              <a href="#" class="social-link" aria-label="تلگرام"
+                ><i class="fa-brands fa-telegram"></i
+              ></a>
+              <a href="#" class="social-link" aria-label="واتساپ"
+                ><i class="fa-brands fa-whatsapp"></i
+              ></a>
             </div>
+          </div>
 
-            <div class="col-6 col-lg-2">
-                <h4 class="footer-title">دسترسی سریع</h4>
-                <ul class="footer-links">
-                    <li><a href="#features">امکانات</a></li>
-                    <li><a href="#capabilities">امکانات بیشتر</a></li>
-                    <li><a href="#platform">بخش‌های سامانه</a></li>
-                    <li><a href="#themes">تم کلاس‌ها</a></li>
-                    <li><a href="#pricing">دریافت اشتراک</a></li>
-                </ul>
-            </div>
+          <div class="col-6 col-lg-2">
+            <h4 class="footer-title">دسترسی سریع</h4>
+            <ul class="footer-links">
+              <li><a href="#features">امکانات</a></li>
+              <li><a href="#capabilities">امکانات بیشتر</a></li>
+              <li><a href="#platform">بخش‌های سامانه</a></li>
+              <li><a href="#themes">تم کلاس‌ها</a></li>
+              <li><a href="#pricing">دریافت اشتراک</a></li>
+            </ul>
+          </div>
 
-            <div class="col-6 col-lg-2">
-                <h4 class="footer-title">راهنما</h4>
-                <ul class="footer-links">
-                    <li><a href="#how">نحوه شروع</a></li>
-                    <li><a href="#faq">سؤالات متداول</a></li>
-                    <li><a href="#contact">ثبت درخواست</a></li>
-                </ul>
-            </div>
+          <div class="col-6 col-lg-2">
+            <h4 class="footer-title">راهنما</h4>
+            <ul class="footer-links">
+              <li><a href="#how">نحوه شروع</a></li>
+              <li><a href="#faq">سؤالات متداول</a></li>
+              <li><a href="#contact">ثبت درخواست</a></li>
+            </ul>
+          </div>
 
-            <div class="col-lg-3">
-                <h4 class="footer-title">ارتباط با ما</h4>
-                <ul class="footer-links">
-                    <li><a href="tel:09123456789"><i class="fa-solid fa-phone ms-2"></i>۰۹۱۲۳۴۵۶۷۸۹</a></li>
-                    <li><a href="mailto:info@example.com"><i class="fa-solid fa-envelope ms-2"></i>info@example.com</a></li>
-                    <li><span><i class="fa-solid fa-location-dot ms-2"></i>ایران</span></li>
-                </ul>
-            </div>
+          <div class="col-lg-3">
+            <h4 class="footer-title">ارتباط با ما</h4>
+            <ul class="footer-links">
+              <li>
+                <a href="tel:09123456789"
+                  ><i class="fa-solid fa-phone ms-2"></i>۰۹۱۲۳۴۵۶۷۸۹</a
+                >
+              </li>
+              <li>
+                <a href="mailto:info@example.com"
+                  ><i class="fa-solid fa-envelope ms-2"></i>info@example.com</a
+                >
+              </li>
+              <li>
+                <span><i class="fa-solid fa-location-dot ms-2"></i>ایران</span>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
-            <span>تمام حقوق این وب‌سایت محفوظ است.</span>
-            <span>© مدرسه‌یار ۱۴۰۵</span>
+        <div
+          class="footer-bottom d-flex flex-wrap justify-content-between gap-2"
+        >
+          <span>تمام حقوق این وب‌سایت محفوظ است.</span>
+          <span>© مدرسه‌یار ۱۴۰۵</span>
         </div>
-    </div>
-</footer>
+      </div>
+    </footer>
 
-<script src="bootstrap/bootstrap.min.js"></script>
+    <script src="bootstrap/bootstrap.min.js"></script>
 
-<script>
-/* اطلاعات تم کلاس‌ها */
-const classThemes = [
-    {
-        name:"اقیانوس",
-        description:"ترکیبی آرام و حرفه‌ای برای محیطی متمرکز.",
-        primary:"#6d9ec5",
-        soft:"#e4f0f8",
-        accent:"#315d7c"
-    },
-    {
-        name:"اسطوخودوس",
-        description:"فضایی لطیف با رنگ‌های ملایم و متعادل.",
-        primary:"#a99be8",
-        soft:"#efebff",
-        accent:"#6656a8"
-    },
-    {
-        name:"غروب",
-        description:"ترکیبی گرم و پرانرژی برای کلاس‌های پویا.",
-        primary:"#e9a17d",
-        soft:"#fff0e8",
-        accent:"#a85d3c"
-    },
-    {
-        name:"جنگل",
-        description:"الهام‌گرفته از طبیعت با حس آرامش.",
-        primary:"#8cae9a",
-        soft:"#e8f1eb",
-        accent:"#496b55"
-    },
-    {
-        name:"رز",
-        description:"رنگ‌بندی ظریف و روشن برای محیط کلاس.",
-        primary:"#d69aaa",
-        soft:"#f9eaf0",
-        accent:"#98566a"
-    },
-    {
-        name:"خاکستری",
-        description:"ظاهر مینیمال و مدرن با کنتراست مناسب.",
-        primary:"#9299a3",
-        soft:"#eceef1",
-        accent:"#4c535d"
-    }
-];
+    <script>
+      /* اطلاعات تم کلاس‌ها */
+      const classThemes = [
+        {
+          name: "اقیانوس",
+          description: "ترکیبی آرام و حرفه‌ای برای محیطی متمرکز.",
+          primary: "#6d9ec5",
+          soft: "#e4f0f8",
+          accent: "#315d7c",
+        },
+        {
+          name: "اسطوخودوس",
+          description: "فضایی لطیف با رنگ‌های ملایم و متعادل.",
+          primary: "#a99be8",
+          soft: "#efebff",
+          accent: "#6656a8",
+        },
+        {
+          name: "غروب",
+          description: "ترکیبی گرم و پرانرژی برای کلاس‌های پویا.",
+          primary: "#e9a17d",
+          soft: "#fff0e8",
+          accent: "#a85d3c",
+        },
+        {
+          name: "جنگل",
+          description: "الهام‌گرفته از طبیعت با حس آرامش.",
+          primary: "#8cae9a",
+          soft: "#e8f1eb",
+          accent: "#496b55",
+        },
+        {
+          name: "رز",
+          description: "رنگ‌بندی ظریف و روشن برای محیط کلاس.",
+          primary: "#d69aaa",
+          soft: "#f9eaf0",
+          accent: "#98566a",
+        },
+        {
+          name: "خاکستری",
+          description: "ظاهر مینیمال و مدرن با کنتراست مناسب.",
+          primary: "#9299a3",
+          soft: "#eceef1",
+          accent: "#4c535d",
+        },
+      ];
 
-/* ساخت تم کلاس‌ها */
-const themesContainer = document.getElementById("classThemes");
+      /* ساخت تم کلاس‌ها */
+      const themesContainer = document.getElementById("classThemes");
 
-themesContainer.innerHTML = classThemes.map(theme => `
+      themesContainer.innerHTML = classThemes
+        .map(
+          (theme) => `
     <div class="col-sm-6 col-lg-4 reveal">
         <div class="theme-card">
             <div class="theme-preview" style="background:${theme.soft}">
@@ -2888,95 +3681,106 @@ themesContainer.innerHTML = classThemes.map(theme => `
             </div>
         </div>
     </div>
-`).join("");
+`,
+        )
+        .join("");
 
-/* تغییر تم */
-const root = document.documentElement;
-const themeToggle = document.getElementById("themeToggle");
-const themeIcon = document.getElementById("themeIcon");
+      /* تغییر تم */
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
 
-function setTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    localStorage.setItem("school-theme", theme);
+      function setTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        localStorage.setItem("school-theme", theme);
 
-    themeIcon.className = theme === "dark"
-        ? "fa-solid fa-sun"
-        : "fa-solid fa-moon";
+        themeIcon.className =
+          theme === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
 
-    document.querySelector('meta[name="theme-color"]')
-        .setAttribute("content", theme === "dark" ? "#090909" : "#f5f5f5");
-}
+        document
+          .querySelector('meta[name="theme-color"]')
+          .setAttribute("content", theme === "dark" ? "#090909" : "#f5f5f5");
+      }
 
-const savedTheme = localStorage.getItem("school-theme");
+      const savedTheme = localStorage.getItem("school-theme");
 
-setTheme(
-    savedTheme ||
-    (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-);
+      setTheme(
+        savedTheme ||
+          (window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light"),
+      );
 
-themeToggle.addEventListener("click", () => {
-    setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
-});
+      themeToggle.addEventListener("click", () => {
+        setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
 
-/* حذف لودر */
-const loader = document.getElementById("pageLoader");
+      /* حذف لودر */
+      const loader = document.getElementById("pageLoader");
 
-function hideLoader() {
-    loader.classList.add("hide");
-}
+      function hideLoader() {
+        loader.classList.add("hide");
+      }
 
-window.addEventListener("load", hideLoader);
-setTimeout(hideLoader, 2500);
+      window.addEventListener("load", hideLoader);
+      setTimeout(hideLoader, 2500);
 
-/* نمایش تدریجی بخش‌ها هنگام اسکرول */
-if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
+      /* نمایش تدریجی بخش‌ها هنگام اسکرول */
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
                 entry.target.classList.add("visible");
                 observer.unobserve(entry.target);
-            }
+              }
+            });
+          },
+          {
+            threshold: 0.08,
+          },
+        );
+
+        document.querySelectorAll(".reveal").forEach((element) => {
+          observer.observe(element);
         });
-    }, {
-        threshold: .08
-    });
+      } else {
+        document.querySelectorAll(".reveal").forEach((element) => {
+          element.classList.add("visible");
+        });
+      }
 
-    document.querySelectorAll(".reveal").forEach(element => {
-        observer.observe(element);
-    });
-} else {
-    document.querySelectorAll(".reveal").forEach(element => {
-        element.classList.add("visible");
-    });
-}
+      /* اجرای انیمیشن نمودارها هنگام ورود به صفحه */
+      const chartObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("chart-visible");
+              chartObserver.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.25,
+        },
+      );
 
-/* اجرای انیمیشن نمودارها هنگام ورود به صفحه */
-const chartObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("chart-visible");
-            chartObserver.unobserve(entry.target);
-        }
-    });
-}, {
-    threshold: .25
-});
+      document.querySelectorAll(".chart-card").forEach((chart) => {
+        chartObserver.observe(chart);
+      });
 
-document.querySelectorAll(".chart-card").forEach(chart => {
-    chartObserver.observe(chart);
-});
+      /* بستن منوی موبایل بعد از انتخاب لینک */
+      document
+        .querySelectorAll("#mainNav .nav-link, #mainNav .btn-main")
+        .forEach((link) => {
+          link.addEventListener("click", () => {
+            const nav = document.getElementById("mainNav");
 
-/* بستن منوی موبایل بعد از انتخاب لینک */
-document.querySelectorAll("#mainNav .nav-link, #mainNav .btn-main").forEach(link => {
-    link.addEventListener("click", () => {
-        const nav = document.getElementById("mainNav");
-
-        if (nav.classList.contains("show")) {
-            bootstrap.Collapse.getOrCreateInstance(nav).hide();
-        }
-    });
-});
-</script>
-
-</body>
+            if (nav.classList.contains("show")) {
+              bootstrap.Collapse.getOrCreateInstance(nav).hide();
+            }
+          });
+        });
+    </script>
+  </body>
 </html>

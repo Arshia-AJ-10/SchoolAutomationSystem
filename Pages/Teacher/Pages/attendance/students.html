@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="../../css/layout.css" />
     <link rel="stylesheet" href="../../css/attendance/students.css" />
   </head>
+
   <body data-page="حضور و غیاب">
     <div class="teacher-app">
       <header class="app-header">
@@ -65,7 +66,6 @@
           </span>
         </section>
 
-        <!-- Attendance Summary -->
         <section class="attendance-summary">
           <div class="attendance-stat">
             <strong id="presentCount">۰</strong>
@@ -78,25 +78,26 @@
           </div>
 
           <div class="attendance-stat">
-            <strong id="lateCount">۰</strong>
-            <span>تأخیر</span>
+            <strong id="excusedCount">۰</strong>
+            <span>موجه</span>
           </div>
 
           <div class="attendance-stat">
-            <strong id="unmarkedCount">۰</strong>
-            <span>ثبت‌نشده</span>
+            <strong id="lateCount">۰</strong>
+            <span>تأخیر</span>
           </div>
         </section>
 
-        <!-- Search -->
         <section class="student-tools">
           <div class="search-box">
             <i class="fa-regular fa-magnifying-glass"></i>
+
             <input
               type="text"
               id="studentSearch"
               placeholder="جست‌وجوی نام دانش‌آموز..."
             />
+
             <button
               type="button"
               id="clearSearch"
@@ -112,25 +113,11 @@
             <button class="filter-button active" data-filter="all">همه</button>
             <button class="filter-button" data-filter="present">حاضر</button>
             <button class="filter-button" data-filter="absent">غایب</button>
+            <button class="filter-button" data-filter="excused">موجه</button>
             <button class="filter-button" data-filter="late">تأخیر</button>
-            <button class="filter-button" data-filter="unset">ثبت‌نشده</button>
           </div>
         </section>
 
-        <!-- Bulk Action -->
-        <section class="bulk-action">
-          <div>
-            <strong>ثبت سریع حضور</strong>
-            <span>تمام دانش‌آموزان را حاضر در نظر بگیر</span>
-          </div>
-
-          <button type="button" id="markAllPresent">
-            <i class="fa-solid fa-check"></i>
-            همه حاضر
-          </button>
-        </section>
-
-        <!-- Student List -->
         <section class="students-section">
           <div class="students-section-heading">
             <h2>فهرست دانش‌آموزان</h2>
@@ -146,11 +133,12 @@
           </div>
         </section>
 
-        <!-- Save -->
         <section class="save-section">
           <div class="save-info">
             <i class="fa-regular fa-circle-info"></i>
-            <span id="saveDescription">وضعیت دانش‌آموزان را مشخص کنید.</span>
+            <span id="saveDescription"
+              >وضعیت حضور و غیاب را بررسی و ثبت کنید.</span
+            >
           </div>
 
           <button type="button" class="save-button" id="saveAttendance">
@@ -159,6 +147,49 @@
           </button>
         </section>
       </main>
+
+      <!-- Status Description Modal -->
+      <div class="status-modal" id="statusModal" hidden>
+        <div class="status-modal-backdrop" data-close-modal></div>
+
+        <div class="status-modal-box">
+          <div class="modal-heading">
+            <div>
+              <span class="modal-label" id="modalLabel">ثبت توضیحات</span>
+              <h3 id="modalTitle">غیبت موجه</h3>
+            </div>
+
+            <button type="button" class="modal-close" id="closeModal">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <div class="modal-student">
+            <i class="fa-regular fa-user"></i>
+            <span id="modalStudentName">نام دانش‌آموز</span>
+          </div>
+
+          <label for="statusNote" class="note-label">
+            توضیحات <span>*</span>
+          </label>
+
+          <textarea
+            id="statusNote"
+            rows="4"
+            placeholder="توضیحات مربوط به وضعیت دانش‌آموز را بنویسید..."
+          ></textarea>
+
+          <div class="modal-actions">
+            <button type="button" class="modal-cancel" id="cancelModal">
+              انصراف
+            </button>
+
+            <button type="button" class="modal-confirm" id="confirmStatus">
+              تأیید و ثبت
+            </button>
+          </div>
+        </div>
+      </div>
 
       <nav class="bottom-nav">
         <a href="#" class="nav-item" data-page="خانه">
@@ -173,9 +204,9 @@
           <span class="nav-label">کلاس‌ها</span>
         </a>
 
-        <a href="#" class="nav-item" data-page="حضور و غیاب">
+        <a href="#" class="nav-item" data-page="حضور/غیاب">
           <span class="nav-icon"><i class="fa-regular fa-user-check"></i></span>
-          <span class="nav-label">حضور و غیاب</span>
+          <span class="nav-label">حضور/غیاب</span>
         </a>
 
         <a href="#" class="nav-item" data-page="پیام‌ها">
@@ -190,9 +221,10 @@
       </nav>
 
       <div class="toast-message" id="toastMessage">
-        <span class="toast-icon"
-          ><i class="fa-regular fa-circle-info"></i
-        ></span>
+        <span class="toast-icon">
+          <i class="fa-regular fa-circle-info"></i>
+        </span>
+
         <span class="toast-text"></span>
       </div>
     </div>
