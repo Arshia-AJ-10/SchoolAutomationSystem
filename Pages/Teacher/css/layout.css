@@ -526,9 +526,10 @@ a {
 }
 
 .toast-message.show {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(50%, 0) scale(1);
+  opacity: 1 !important;
+  z-index: 1000 !important;
+  visibility: visible !important;
+  transform: translate(50%, 0) scale(1) !important;
 }
 
 .toast-icon {
