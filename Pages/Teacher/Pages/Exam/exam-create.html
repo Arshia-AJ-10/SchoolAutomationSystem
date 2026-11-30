@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f5" />
+    <title>پنل معلم | مدرسه‌یار</title>
+    <link
+      rel="stylesheet"
+      href="../../../../FontAwesome.Pro.7.3.1/Web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../css/layout.css" />
+    <link rel="stylesheet" href="../../css/Exam/exams.css" />
+  </head>
+
+  <body data-page="آزمون ها">
+    <div class="teacher-app">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-main">
+          <div class="user-avatar">
+            <span>م‌ا</span>
+            <span class="avatar-status"></span>
+          </div>
+          <div class="header-user-info">
+            <span class="header-title">پنل آموزشی</span>
+            <span class="header-subtitle">معلم عزیز، خوش آمدید</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-button" id="themeToggle" aria-label="تغییر تم">
+            <i class="fa-regular fa-moon"></i>
+          </button>
+          <button
+            class="icon-button notification-button"
+            id="notificationButton"
+            aria-label="اعلان‌ها"
+          >
+            <i class="fa-regular fa-bell"></i>
+            <span class="notification-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <a href="exams.html" class="back-link">
+          <i class="fa-regular fa-arrow-right"></i>
+          بازگشت به کلاس‌ها
+        </a>
+
+        <section class="selected-class-card" id="selectedClassCard">
+          <div class="selected-class-icon">
+            <i class="fa-regular fa-chalkboard-user"></i>
+          </div>
+          <div class="selected-class-info">
+            <span>آزمون برای کلاس</span>
+            <strong id="selectedClassName">—</strong>
+            <small id="selectedClassDetails">—</small>
+          </div>
+          <span class="selected-check"
+            ><i class="fa-regular fa-circle-check"></i
+          ></span>
+        </section>
+
+        <form id="examForm" class="exam-form" novalidate>
+          <div class="form-section-title">
+            <span class="form-section-number">۱</span>
+            <div>
+              <strong>مشخصات آزمون</strong
+              ><small>اطلاعات اصلی آزمون را وارد کنید.</small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="examTitle">عنوان آزمون <b>*</b></label>
+            <input
+              class="form-control"
+              id="examTitle"
+              name="title"
+              type="text"
+              placeholder="مثلاً آزمون فصل اول"
+              maxlength="80"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="examDate">تاریخ آزمون <b>*</b></label>
+            <input
+              class="form-control"
+              id="examDate"
+              name="date"
+              type="date"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="examType">نوع آزمون <b>*</b></label>
+            <select class="form-control" id="examType" name="type" required>
+              <option value="">انتخاب نوع آزمون</option>
+              <option value="کتبی">کتبی</option>
+              <option value="شفاهی">شفاهی</option>
+              <option value="عملی">عملی</option>
+              <option value="آنلاین">آنلاین</option>
+            </select>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="form-section-title">
+            <span class="form-section-number">۲</span>
+            <div>
+              <strong>جزئیات آزمون</strong
+              ><small>محدوده و نمره آزمون را مشخص کنید.</small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="examScope">محدوده آزمون</label>
+            <input
+              class="form-control"
+              id="examScope"
+              name="scope"
+              type="text"
+              placeholder="مثلاً فصل‌های ۱ و ۲"
+              maxlength="120"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="examDescription"
+              >توضیحات <span class="optional-label">اختیاری</span></label
+            >
+            <textarea
+              class="form-control"
+              id="examDescription"
+              name="description"
+              rows="3"
+              maxlength="500"
+              placeholder="توضیحات تکمیلی درباره آزمون..."
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <a href="exams.html" class="btn-secondary cancel-button">انصراف</a>
+            <button type="submit" class="btn-primary submit-button">
+              <i class="fa-regular fa-floppy-disk"></i>
+              ثبت آزمون
+            </button>
+          </div>
+        </form>
+      </main>
+
+      <!-- Modern Bottom Navigation -->
+      <nav class="bottom-nav">
+        <a href="#" class="nav-item" data-page="خانه">
+          <span class="nav-icon"><i class="fa-regular fa-house"></i></span>
+          <span class="nav-label">خانه</span>
+        </a>
+        <a href="#" class="nav-item" data-page="کلاس‌ها">
+          <span class="nav-icon"
+            ><i class="fa-regular fa-chalkboard-user"></i
+          ></span>
+          <span class="nav-label">کلاس‌ها</span>
+        </a>
+        <a href="#" class="nav-item" data-page="حضور/غیاب">
+          <span class="nav-icon"><i class="fa-regular fa-user-check"></i></span>
+          <span class="nav-label">حضور/غیاب</span>
+        </a>
+        <a href="exams.html" class="nav-item" data-page="آزمون ها">
+          <span class="nav-icon"
+            ><i class="fa-regular fa-clipboard-list"></i
+          ></span>
+          <span class="nav-label">آزمون ها</span>
+        </a>
+        <a href="#" class="nav-item" data-page="پروفایل">
+          <span class="nav-icon"><i class="fa-regular fa-user"></i></span>
+          <span class="nav-label">پروفایل</span>
+        </a>
+      </nav>
+
+      <!-- Toast -->
+      <div class="toast-message" id="toastMessage">
+        <span class="toast-icon"
+          ><i class="fa-regular fa-circle-info"></i
+        ></span>
+        <span class="toast-text"></span>
+      </div>
+    </div>
+    <script src="../js/layout.js"></script>
+    <script src="../../js/Exam/exams.js"></script>
+  </body>
+</html>
