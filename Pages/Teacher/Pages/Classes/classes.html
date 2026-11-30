@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f5" />
+    <title>کلاس‌های من | مدرسه‌یار</title>
+
+    <link rel="stylesheet" href="../../../../FontAwesome.Pro.7.3.1/Web/css/all.min.css" />
+    <link rel="stylesheet" href="../../css/layout.css" />
+    <link rel="stylesheet" href="../../css/classes/classes.css" />
+</head>
+
+<body data-page="کلاس‌ها">
+
+<div class="teacher-app">
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-main">
+            <div class="user-avatar">
+                <span>م‌ا</span>
+                <span class="avatar-status"></span>
+            </div>
+
+            <div class="header-user-info">
+                <span class="header-title">پنل آموزشی</span>
+                <span class="header-subtitle">کلاس‌های اختصاص‌یافته به شما</span>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <button class="icon-button" id="themeToggle" aria-label="تغییر تم">
+                <i class="fa-regular fa-moon"></i>
+            </button>
+
+            <button class="icon-button notification-button" id="notificationButton" aria-label="اعلان‌ها">
+                <i class="fa-regular fa-bell"></i>
+                <span class="notification-dot"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="app-content classes-page">
+
+
+        <!-- Classes -->
+        <section class="classes-section">
+
+            <div class="classes-section-header">
+                <h2>فهرست کلاس‌ها</h2>
+                <span id="classesCountLabel">۰ کلاس</span>
+            </div>
+
+            <div class="classes-list" id="classesList"></div>
+
+            <div class="classes-empty" id="emptyState" hidden>
+                <i class="fa-regular fa-folder-open"></i>
+                <strong>کلاسی وجود ندارد</strong>
+                <span>هنوز کلاسی به شما اختصاص داده نشده است.</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+
+        <a href="../index.html" class="nav-item" data-page="خانه">
+            <span class="nav-icon">
+                <i class="fa-regular fa-house"></i>
+            </span>
+            <span class="nav-label">خانه</span>
+        </a>
+
+        <a href="classes.html" class="nav-item" data-page="کلاس‌ها">
+            <span class="nav-icon">
+                <i class="fa-regular fa-chalkboard-user"></i>
+            </span>
+            <span class="nav-label">کلاس‌ها</span>
+        </a>
+
+        <a href="../attendance/classes.html" class="nav-item" data-page="حضور/غیاب">
+            <span class="nav-icon">
+                <i class="fa-regular fa-user-check"></i>
+            </span>
+            <span class="nav-label">حضور/غیاب</span>
+        </a>
+
+        <a href="../Exam/exams.html" class="nav-item" data-page="آزمون ها">
+            <span class="nav-icon">
+                <i class="fa-regular fa-clipboard-list"></i>
+            </span>
+            <span class="nav-label">آزمون ها</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="پروفایل">
+            <span class="nav-icon">
+                <i class="fa-regular fa-user"></i>
+            </span>
+            <span class="nav-label">پروفایل</span>
+        </a>
+
+    </nav>
+
+    <!-- Toast -->
+    <div class="toast-message" id="toastMessage">
+        <span class="toast-icon">
+            <i class="fa-regular fa-circle-info"></i>
+        </span>
+        <span class="toast-text"></span>
+    </div>
+
+</div>
+
+<script src="../../js/layout.js"></script>
+<script src="../../js/classes/classes.js"></script>
+
+</body>
+</html>

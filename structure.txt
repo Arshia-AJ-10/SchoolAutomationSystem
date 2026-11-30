@@ -1,0 +1,58 @@
+.
+├── bootstrap
+│   ├── bootstrap.min.css
+│   └── bootstrap.min.js
+├── .gitignore
+├── Pages
+│   ├── Auth
+│   │   ├── login.html
+│   │   └── verify.html
+│   ├── index.html
+│   ├── School
+│   │   ├── css
+│   │   │   ├── announcements.css
+│   │   │   ├── attendance.css
+│   │   │   ├── dashboard.css
+│   │   │   ├── datepiker.css
+│   │   │   └── layout.css
+│   │   ├── js
+│   │   │   ├── announcements.js
+│   │   │   ├── attendance.js
+│   │   │   ├── datepiker.js
+│   │   │   └── layout.js
+│   │   ├── layout.html
+│   │   └── Pages
+│   │       ├── announcements.html
+│   │       ├── attendance.html
+│   │       └── dashboard.html
+│   └── Teacher
+│       ├── css
+│       │   ├── attendance
+│       │   │   ├── classes.css
+│       │   │   └── students.css
+│       │   ├── Exam
+│       │   │   └── exams.css
+│       │   ├── index.css
+│       │   └── layout.css
+│       ├── js
+│       │   ├── attendance
+│       │   │   ├── classes.js
+│       │   │   └── students.js
+│       │   ├── Exam
+│       │   │   └── exams.js
+│       │   ├── index.js
+│       │   └── layout.js
+│       └── Pages
+│           ├── attendance
+│           │   ├── classes.html
+│           │   └── students.html
+│           ├── Exam
+│           │   ├── exam-create.html
+│           │   └── exams.html
+│           ├── index.html
+│           └── layout.html
+├── Prompts
+│   └── Theme.txt
+└── structure.txt
+
+19 directories, 37 files
