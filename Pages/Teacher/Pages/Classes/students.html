@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f5" />
+
+    <title>اطلاعات کلاس | مدرسه‌یار</title>
+
+    <link
+      rel="stylesheet"
+      href="../../../../FontAwesome.Pro.7.3.1/Web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../css/layout.css" />
+    <link rel="stylesheet" href="../../css/classes/students.css" />
+  </head>
+
+  <body data-page="کلاس‌ها">
+    <div class="teacher-app">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-main">
+          <div class="user-avatar">
+            <span>م‌ا</span>
+            <span class="avatar-status"></span>
+          </div>
+
+          <div class="header-user-info">
+            <span class="header-title">پنل آموزشی</span>
+            <span class="header-subtitle">اطلاعات کلاس</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-button" id="themeToggle" aria-label="تغییر تم">
+            <i class="fa-regular fa-moon"></i>
+          </button>
+
+          <button
+            class="icon-button notification-button"
+            id="notificationButton"
+            aria-label="اعلان‌ها"
+          >
+            <i class="fa-regular fa-bell"></i>
+            <span class="notification-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="app-content class-details-page">
+        <a href="classes.html" class="back-link">
+          <i class="fa-regular fa-arrow-right"></i>
+          <span>بازگشت به کلاس‌ها</span>
+        </a>
+
+        <!-- Class Overview -->
+        <section class="class-overview card">
+          <div class="class-overview-top">
+            <div class="class-main-info">
+              <div class="class-profile-icon">
+                <i class="fa-regular fa-chalkboard-user"></i>
+              </div>
+
+              <div>
+                <h1 id="className">دهم تجربی</h1>
+                <p id="classSubtitle">ریاضی · کلاس ۱۰۱</p>
+              </div>
+            </div>
+
+            <div class="class-code">
+              <span>کد کلاس</span>
+              <strong id="classCode">CL-1001</strong>
+            </div>
+          </div>
+
+          <div class="class-overview-divider"></div>
+
+          <div class="class-meta-grid">
+            <div class="class-meta-item">
+              <i class="fa-regular fa-graduation-cap"></i>
+              <div>
+                <span>پایه تحصیلی</span>
+                <strong id="classGrade">دهم</strong>
+              </div>
+            </div>
+
+            <div class="class-meta-item">
+              <i class="fa-regular fa-book-open"></i>
+              <div>
+                <span>درس</span>
+                <strong id="classSubject">ریاضی</strong>
+              </div>
+            </div>
+
+            <div class="class-meta-item">
+              <i class="fa-regular fa-location-dot"></i>
+              <div>
+                <span>محل برگزاری</span>
+                <strong id="classRoom">کلاس ۱۰۱</strong>
+              </div>
+            </div>
+
+            <div class="class-meta-item">
+              <i class="fa-regular fa-calendar"></i>
+              <div>
+                <span>سال تحصیلی</span>
+                <strong id="academicYear">۱۴۰۵ - ۱۴۰۶</strong>
+              </div>
+            </div>
+
+            <div class="class-meta-item">
+              <i class="fa-regular fa-clock"></i>
+              <div>
+                <span>روزهای برگزاری</span>
+                <strong id="classSchedule">شنبه و دوشنبه</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="class-statistics">
+          <div class="compact-stat-card">
+            <div class="compact-stat-icon">
+              <i class="fa-regular fa-users"></i>
+            </div>
+            <div>
+              <span>دانش‌آموزان</span>
+              <strong id="totalStudents">۲۸</strong>
+            </div>
+          </div>
+
+          <div class="compact-stat-card">
+            <div class="compact-stat-icon">
+              <i class="fa-regular fa-calendar-check"></i>
+            </div>
+            <div>
+              <span>جلسات برگزارشده</span>
+              <strong id="totalSessions">۱۲</strong>
+            </div>
+          </div>
+
+          <div class="compact-stat-card">
+            <div class="compact-stat-icon">
+              <i class="fa-regular fa-chart-line"></i>
+            </div>
+            <div>
+              <span>میانگین آخرین آزمون</span>
+              <strong id="latestExamAverage">۱۶.۸</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Latest Exam -->
+        <section class="section latest-exam-section">
+          <div class="section-header">
+            <h2 class="section-title">آخرین آزمون</h2>
+            <span class="section-caption" id="latestExamDate">۱۴۰۵/۰۸/۲۰</span>
+          </div>
+
+          <a href="#" class="latest-exam-card" id="latestExamLink">
+            <div class="latest-exam-icon">
+              <i class="fa-regular fa-file-lines"></i>
+            </div>
+
+            <div class="latest-exam-info">
+              <strong id="latestExamTitle">آزمون فصل اول ریاضی</strong>
+              <span id="latestExamDescription">۲۸ دانش‌آموز · نمره از ۲۰</span>
+            </div>
+
+            <div class="latest-exam-score">
+              <strong id="latestExamScore">۱۶.۸</strong>
+              <span>از ۲۰</span>
+            </div>
+
+            <i class="fa-regular fa-chevron-left exam-arrow"></i>
+          </a>
+        </section>
+
+        <!-- Sessions Calendar -->
+        <section class="section sessions-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">تقویم جلسات</h2>
+              <p class="section-description">
+                برای مشاهده گزارش هر جلسه، روی روز موردنظر بزنید.
+              </p>
+            </div>
+
+            <span class="session-count" id="calendarSessionCount">۱۲ جلسه</span>
+          </div>
+
+          <div class="calendar-card">
+            <div class="calendar-header">
+              <button
+                type="button"
+                class="calendar-nav"
+                id="calendarPrev"
+                aria-label="ماه قبل"
+              >
+                <i class="fa-regular fa-chevron-right"></i>
+              </button>
+
+              <strong id="calendarMonth">آبان ۱۴۰۵</strong>
+
+              <button
+                type="button"
+                class="calendar-nav"
+                id="calendarNext"
+                aria-label="ماه بعد"
+              >
+                <i class="fa-regular fa-chevron-left"></i>
+              </button>
+            </div>
+
+            <div class="calendar-weekdays">
+              <span>ش</span>
+              <span>ی</span>
+              <span>د</span>
+              <span>س</span>
+              <span>چ</span>
+              <span>پ</span>
+              <span>ج</span>
+            </div>
+
+            <div class="calendar-days" id="calendarDays"></div>
+
+            <div class="calendar-legend">
+              <span>
+                <i class="legend-dot session-dot"></i>
+                جلسه برگزارشده
+              </span>
+
+              <span>
+                <i class="legend-dot today-dot"></i>
+                امروز
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Students -->
+        <section class="section students-section">
+          <div class="section-header students-section-header">
+            <div>
+              <h2 class="section-title">دانش‌آموزان کلاس</h2>
+              <p class="section-description" id="studentsCount">
+                ۶ مورد از ۲۸ دانش‌آموز
+              </p>
+            </div>
+          </div>
+
+          <div class="student-search">
+            <i class="fa-regular fa-magnifying-glass"></i>
+
+            <input
+              type="text"
+              id="studentSearch"
+              placeholder="جستجوی نام یا کد دانش‌آموز..."
+              autocomplete="off"
+            />
+
+            <button
+              type="button"
+              id="clearSearch"
+              class="clear-search"
+              aria-label="پاک کردن جستجو"
+            >
+              <i class="fa-regular fa-xmark"></i>
+            </button>
+          </div>
+
+          <div class="students-list" id="studentsList"></div>
+
+          <div class="students-empty" id="studentsEmpty" hidden>
+            <i class="fa-regular fa-user-slash"></i>
+            <span>دانش‌آموزی پیدا نشد.</span>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <a href="../index.html" class="nav-item" data-page="خانه">
+          <span class="nav-icon">
+            <i class="fa-regular fa-house"></i>
+          </span>
+          <span class="nav-label">خانه</span>
+        </a>
+
+        <a href="classes.html" class="nav-item" data-page="کلاس‌ها">
+          <span class="nav-icon">
+            <i class="fa-regular fa-chalkboard-user"></i>
+          </span>
+          <span class="nav-label">کلاس‌ها</span>
+        </a>
+
+        <a
+          href="../attendance/classes.html"
+          class="nav-item"
+          data-page="حضور/غیاب"
+        >
+          <span class="nav-icon">
+            <i class="fa-regular fa-user-check"></i>
+          </span>
+          <span class="nav-label">حضور/غیاب</span>
+        </a>
+
+        <a href="../Exam/exams.html" class="nav-item" data-page="آزمون ها">
+          <span class="nav-icon">
+            <i class="fa-regular fa-clipboard-list"></i>
+          </span>
+          <span class="nav-label">آزمون ها</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="پروفایل">
+          <span class="nav-icon">
+            <i class="fa-regular fa-user"></i>
+          </span>
+          <span class="nav-label">پروفایل</span>
+        </a>
+      </nav>
+
+      <!-- Toast -->
+      <div class="toast-message" id="toastMessage">
+        <span class="toast-icon">
+          <i class="fa-regular fa-circle-info"></i>
+        </span>
+        <span class="toast-text"></span>
+      </div>
+    </div>
+
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/classes/students.js"></script>
+  </body>
+</html>
