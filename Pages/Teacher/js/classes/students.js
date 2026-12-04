@@ -501,7 +501,7 @@ const studentsEmpty = $("#studentsEmpty");
 
 function getStudentDetailsUrl(student) {
     const studentUrl = new URL(
-        "../Students/student-details.html",
+        "../Reports/student-details.html",
         window.location.href
     );
 

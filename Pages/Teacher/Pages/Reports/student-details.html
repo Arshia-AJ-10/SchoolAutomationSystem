@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f5" />
+    <title>جزئیات دانش‌آموز | مدرسه‌یار</title>
+
+    <link
+      rel="stylesheet"
+      href="../../../../FontAwesome.Pro.7.3.1/Web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../css/layout.css" />
+    <link rel="stylesheet" href="../../css/Reports/student-details.css" />
+  </head>
+
+  <body>
+    <div class="teacher-app">
+      <header class="app-header">
+        <div class="header-main">
+          <div class="user-avatar">
+            <span>م‌ا</span>
+            <span class="avatar-status"></span>
+          </div>
+          <div class="header-user-info">
+            <span class="header-title">پنل آموزشی</span>
+            <span class="header-subtitle">جزئیات دانش‌آموز</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            class="icon-button"
+            id="themeToggle"
+            type="button"
+            aria-label="تغییر تم"
+          >
+            <i class="fa-regular fa-moon"></i>
+          </button>
+          <button
+            class="icon-button notification-button"
+            id="notificationButton"
+            type="button"
+            aria-label="اعلان‌ها"
+          >
+            <i class="fa-regular fa-bell"></i>
+            <span class="notification-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-content student-details-page">
+        <div class="page-breadcrumb">
+          <a href="../index.html"><i class="fa-regular fa-house"></i> خانه</a>
+          <i class="fa-solid fa-chevron-left"></i>
+          <a href="../Classes/students.html" id="studentsBackLink"
+            >لیست دانش‌آموزان</a
+          >
+          <i class="fa-solid fa-chevron-left"></i>
+          <span>جزئیات دانش‌آموز</span>
+        </div>
+
+        <!-- Student Profile -->
+        <section class="student-profile-card">
+          <div class="student-profile-main">
+            <div class="student-avatar" id="studentAvatar">
+              <span>م‌ا</span>
+              <span class="student-status-dot"></span>
+            </div>
+
+            <div class="student-profile-info">
+              <div class="student-name-row">
+                <h1 id="studentName">محمد امیری</h1>
+                <span class="student-status-badge" id="studentStatus"
+                  >فعال</span
+                >
+              </div>
+              <p id="studentSubtitle">هفتم | هفتم الف</p>
+
+              <div class="student-quick-info">
+                <span
+                  ><i class="fa-regular fa-id-card"></i> کد دانش‌آموزی:
+                  <b id="studentCode">۱۴۰۵۰۰۱</b></span
+                >
+                <span
+                  ><i class="fa-regular fa-calendar"></i> سال تحصیلی:
+                  <b id="academicYear">۱۴۰۵-۱۴۰۶</b></span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="student-profile-actions">
+            <button class="btn-outline" id="printStudent" type="button">
+              <i class="fa-regular fa-print"></i>
+              چاپ اطلاعات
+            </button>
+          </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="student-stats-grid">
+          <div class="student-stat-card">
+            <i class="fa-regular fa-graduation-cap"></i>
+            <div>
+              <span>معدل کل</span><strong id="totalAverage">۱۸.۷۵</strong>
+            </div>
+          </div>
+          <div class="student-stat-card">
+            <i class="fa-regular fa-calendar-check"></i>
+            <div>
+              <span>درصد حضور</span><strong id="attendancePercent">۹۴٪</strong>
+            </div>
+          </div>
+          <div class="student-stat-card">
+            <i class="fa-regular fa-clock"></i>
+            <div><span>تعداد تأخیر</span><strong id="lateCount">۳</strong></div>
+          </div>
+          <div class="student-stat-card">
+            <i class="fa-regular fa-calendar-xmark"></i>
+            <div>
+              <span>تعداد غیبت</span><strong id="absenceCount">۲</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Personal Information -->
+        <section class="details-section">
+          <div class="section-heading">
+            <div>
+              <span class="section-icon"
+                ><i class="fa-regular fa-user"></i
+              ></span>
+              <div>
+                <h2>اطلاعات هویتی</h2>
+                <p>مشخصات فردی دانش‌آموز</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="details-grid">
+            <div class="detail-item">
+              <span>نام و نام خانوادگی</span
+              ><strong id="fullName">محمد امیری</strong>
+            </div>
+            <div class="detail-item">
+              <span>کد ملی</span><strong id="nationalCode">۴۴۲۰۱۲۳۴۵۶</strong>
+            </div>
+            <div class="detail-item">
+              <span>تاریخ تولد</span><strong id="birthDate">۱۳۹۲/۰۵/۱۸</strong>
+            </div>
+            <div class="detail-item">
+              <span>سن</span><strong id="age">۱۳ سال</strong>
+            </div>
+            <div class="detail-item">
+              <span>جنسیت</span><strong id="gender">پسر</strong>
+            </div>
+            <div class="detail-item">
+              <span>وضعیت تحصیلی</span
+              ><strong id="educationStatus">مشغول به تحصیل</strong>
+            </div>
+            <div class="detail-item">
+              <span>پایه تحصیلی</span><strong id="grade">هفتم</strong>
+            </div>
+            <div class="detail-item">
+              <span>کلاس</span><strong id="className">هفتم الف</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Family Information -->
+        <section class="details-section">
+          <div class="section-heading">
+            <div>
+              <span class="section-icon"
+                ><i class="fa-regular fa-people-roof"></i
+              ></span>
+              <div>
+                <h2>اطلاعات خانواده و تماس</h2>
+                <p>اطلاعات والدین و راه‌های ارتباطی</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="family-grid">
+            <div class="family-card">
+              <div class="family-card-icon">
+                <i class="fa-regular fa-user-tie"></i>
+              </div>
+              <div class="family-card-content">
+                <h3>پدر</h3>
+                <strong id="fatherName">علی امیری</strong>
+                <a id="fatherPhone" href="tel:09121234567"
+                  ><i class="fa-regular fa-phone"></i
+                  ><span>۰۹۱۲۱۲۳۴۵۶۷</span></a
+                >
+                <span class="family-job" id="fatherJob">کارمند</span>
+              </div>
+            </div>
+
+            <div class="family-card">
+              <div class="family-card-icon">
+                <i class="fa-regular fa-user"></i>
+              </div>
+              <div class="family-card-content">
+                <h3>مادر</h3>
+                <strong id="motherName">مریم احمدی</strong>
+                <a id="motherPhone" href="tel:09129876543"
+                  ><i class="fa-regular fa-phone"></i
+                  ><span>۰۹۱۲۹۸۷۶۵۴۳</span></a
+                >
+                <span class="family-job" id="motherJob">خانه‌دار</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="details-grid family-extra">
+            <div class="detail-item">
+              <span>نام سرپرست</span
+              ><strong id="guardianName">علی امیری</strong>
+            </div>
+            <div class="detail-item">
+              <span>شماره تماس اضطراری</span
+              ><strong id="emergencyPhone">۰۹۱۲۱۲۳۴۵۶۷</strong>
+            </div>
+            <div class="detail-item full-width">
+              <span>آدرس محل سکونت</span
+              ><strong id="address">یزد، بلوار دانشگاه، خیابان نمونه</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Academic Performance -->
+        <section class="details-section">
+          <div class="section-heading">
+            <div>
+              <span class="section-icon"
+                ><i class="fa-regular fa-chart-line"></i
+              ></span>
+              <div>
+                <h2>وضعیت تحصیلی</h2>
+                <p>عملکرد آموزشی و نمرات دانش‌آموز</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="academic-summary">
+            <div class="academic-average">
+              <span>معدل نیم‌سال جاری</span>
+              <strong id="semesterAverage">۱۸.۷۵</strong>
+              <small id="academicStatus">وضعیت تحصیلی مطلوب</small>
+            </div>
+
+            <div class="academic-rank">
+              <div>
+                <span>رتبه در کلاس</span><strong id="classRank">۴ از ۲۸</strong>
+              </div>
+              <div>
+                <span>رتبه در پایه</span
+                ><strong id="gradeRank">۱۲ از ۹۰</strong>
+              </div>
+              <div>
+                <span>تعداد آزمون‌ها</span><strong id="examCount">۸</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="subsection-heading">
+            <h3>نمرات دروس</h3>
+            <span>عملکرد دانش‌آموز در هر درس</span>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="details-table">
+              <thead>
+                <tr>
+                  <th>نام درس</th>
+                  <th>میانگین نمره</th>
+                  <th>آخرین نمره</th>
+                  <th>وضعیت</th>
+                </tr>
+              </thead>
+              <tbody id="subjectGrades">
+                <tr>
+                  <td>ریاضی</td>
+                  <td>۱۸.۵</td>
+                  <td>۱۹</td>
+                  <td><span class="table-status">خوب</span></td>
+                </tr>
+                <tr>
+                  <td>علوم</td>
+                  <td>۱۹.۲</td>
+                  <td>۲۰</td>
+                  <td><span class="table-status">عالی</span></td>
+                </tr>
+                <tr>
+                  <td>فارسی</td>
+                  <td>۱۷.۸</td>
+                  <td>۱۸</td>
+                  <td><span class="table-status">خوب</span></td>
+                </tr>
+                <tr>
+                  <td>زبان انگلیسی</td>
+                  <td>۱۶.۵</td>
+                  <td>۱۷</td>
+                  <td><span class="table-status">قابل قبول</span></td>
+                </tr>
+                <tr>
+                  <td>مطالعات اجتماعی</td>
+                  <td>۱۸</td>
+                  <td>۱۸.۵</td>
+                  <td><span class="table-status">خوب</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Attendance -->
+        <section class="details-section">
+          <div class="section-heading">
+            <div>
+              <span class="section-icon"
+                ><i class="fa-regular fa-calendar-check"></i
+              ></span>
+              <div>
+                <h2>سوابق حضور و غیاب</h2>
+                <p>وضعیت حضور دانش‌آموز در جلسات</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="attendance-summary">
+            <div class="attendance-box">
+              <span>حضور</span><strong id="presentCount">۴۲</strong>
+            </div>
+            <div class="attendance-box">
+              <span>غیبت</span><strong id="absentCount">۲</strong>
+            </div>
+            <div class="attendance-box">
+              <span>غیبت موجه</span><strong id="justifiedCount">۱</strong>
+            </div>
+            <div class="attendance-box">
+              <span>تأخیر</span><strong id="attendanceLateCount">۳</strong>
+            </div>
+          </div>
+
+          <div class="subsection-heading"><h3>آخرین سوابق حضور و غیاب</h3></div>
+
+          <div class="table-wrapper">
+            <table class="details-table">
+              <thead>
+                <tr>
+                  <th>تاریخ</th>
+                  <th>درس</th>
+                  <th>وضعیت</th>
+                  <th>توضیحات</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceHistory">
+                <tr>
+                  <td>۱۴۰۵/۰۹/۱۲</td>
+                  <td>ریاضی</td>
+                  <td><span class="table-status">حاضر</span></td>
+                  <td>-</td>
+                </tr>
+                <tr>
+                  <td>۱۴۰۵/۰۹/۱۱</td>
+                  <td>علوم</td>
+                  <td><span class="table-status">تأخیر</span></td>
+                  <td>۱۰ دقیقه تأخیر</td>
+                </tr>
+                <tr>
+                  <td>۱۴۰۵/۰۹/۱۰</td>
+                  <td>فارسی</td>
+                  <td><span class="table-status">غایب</span></td>
+                  <td>بدون اطلاع قبلی</td>
+                </tr>
+                <tr>
+                  <td>۱۴۰۵/۰۹/۰۸</td>
+                  <td>ریاضی</td>
+                  <td><span class="table-status">غیبت موجه</span></td>
+                  <td>ارائه گواهی پزشکی</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Discipline -->
+        <section class="details-section">
+          <div class="section-heading section-heading-action">
+            <div>
+              <span class="section-icon"
+                ><i class="fa-regular fa-shield-exclamation"></i
+              ></span>
+              <div>
+                <h2>سوابق انضباطی</h2>
+                <p>موارد انضباطی و اقدامات انجام‌شده</p>
+              </div>
+            </div>
+            <button
+              class="btn-primary btn-small"
+              id="openDisciplineModal"
+              type="button"
+            >
+              <i class="fa-regular fa-plus"></i> ثبت مورد
+            </button>
+          </div>
+
+          <div class="discipline-summary" id="disciplineSummary">
+            ۱ مورد ثبت‌شده؛ ۱ تذکر، ۰ مورد جدی و ۰ تشویق.
+          </div>
+          <div class="discipline-list" id="disciplineList">
+            <article class="discipline-item" data-initial-discipline>
+              <div class="discipline-item-top">
+                <div>
+                  <h3>بی‌نظمی در کلاس</h3>
+                  <div class="discipline-meta">
+                    <span class="table-status">تذکر</span>
+                    <span
+                      ><i class="fa-regular fa-calendar"></i> ۱۴۰۵/۰۸/۲۰</span
+                    >
+                  </div>
+                </div>
+                <button
+                  class="item-delete"
+                  type="button"
+                  data-delete-discipline="1"
+                  aria-label="حذف مورد"
+                >
+                  <i class="fa-regular fa-trash"></i>
+                </button>
+              </div>
+              <p class="discipline-description">
+                در زمان تدریس با دوستان خود صحبت می‌کرد.
+              </p>
+              <div class="discipline-action">
+                <strong>اقدام انجام‌شده:</strong> تذکر شفاهی
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Teacher Notes -->
+        <section class="details-section">
+          <div class="section-heading section-heading-action">
+            <div>
+              <span class="section-icon"
+                ><i class="fa-regular fa-note-sticky"></i
+              ></span>
+              <div>
+                <h2>یادداشت‌های آموزشی</h2>
+                <p>نکات و مشاهدات ثبت‌شده توسط معلمان</p>
+              </div>
+            </div>
+            <button
+              class="btn-primary btn-small"
+              id="openNoteModal"
+              type="button"
+            >
+              <i class="fa-regular fa-plus"></i> ثبت یادداشت
+            </button>
+          </div>
+
+          <div class="teacher-notes" id="teacherNotes">
+            <article class="teacher-note-item" data-initial-note>
+              <div class="teacher-note-top">
+                <div>
+                  <h3>پیشرفت در درس ریاضی</h3>
+                  <div class="teacher-note-meta">
+                    <span
+                      ><i class="fa-regular fa-calendar"></i> ۱۴۰۵/۰۸/۲۵</span
+                    >
+                    <span><i class="fa-regular fa-book"></i> ریاضی</span>
+                  </div>
+                </div>
+                <button
+                  class="item-delete"
+                  type="button"
+                  data-delete-note="1"
+                  aria-label="حذف یادداشت"
+                >
+                  <i class="fa-regular fa-trash"></i>
+                </button>
+              </div>
+              <p class="teacher-note-description">
+                عملکرد دانش‌آموز در حل تمرین‌ها بهتر شده است. پیشنهاد می‌شود این
+                روند ادامه پیدا کند.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <div class="page-footer">
+          <a
+            class="btn-outline"
+            href="../Classes/students.html"
+            id="backToStudents"
+          >
+            <i class="fa-regular fa-arrow-right"></i> بازگشت به لیست دانش‌آموزان
+          </a>
+        </div>
+      </main>
+
+      <!-- Discipline Modal -->
+      <div class="modal-overlay" id="disciplineModal" aria-hidden="true">
+        <div
+          class="custom-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="disciplineModalTitle"
+        >
+          <div class="modal-header">
+            <div>
+              <h3 id="disciplineModalTitle">ثبت مورد انضباطی</h3>
+              <p>اطلاعات مورد انضباطی دانش‌آموز را وارد کنید.</p>
+            </div>
+            <button
+              class="modal-close"
+              type="button"
+              data-close-modal="disciplineModal"
+              aria-label="بستن"
+            >
+              <i class="fa-regular fa-xmark"></i>
+            </button>
+          </div>
+
+          <form id="disciplineForm">
+            <div class="form-group">
+              <label for="disciplineTitle">عنوان مورد</label>
+              <input
+                class="form-control"
+                id="disciplineTitle"
+                name="title"
+                type="text"
+                placeholder="مثلاً بی‌نظمی در کلاس"
+                required
+                maxlength="100"
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="disciplineType">نوع مورد</label>
+                <select
+                  class="form-control"
+                  id="disciplineType"
+                  name="type"
+                  required
+                >
+                  <option value="warning">تذکر</option>
+                  <option value="positive">تشویق</option>
+                  <option value="serious">مورد جدی</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="disciplineDate">تاریخ</label>
+                <input
+                  class="form-control"
+                  id="disciplineDate"
+                  name="date"
+                  type="date"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="disciplineAction">اقدام انجام‌شده</label>
+              <input
+                class="form-control"
+                id="disciplineAction"
+                name="action"
+                type="text"
+                placeholder="مثلاً تذکر شفاهی"
+                maxlength="150"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="disciplineDescription">توضیحات</label>
+              <textarea
+                class="form-control"
+                id="disciplineDescription"
+                name="description"
+                rows="3"
+                placeholder="توضیحات تکمیلی..."
+                maxlength="500"
+              ></textarea>
+            </div>
+
+            <div class="modal-actions">
+              <button
+                class="btn-secondary"
+                type="button"
+                data-close-modal="disciplineModal"
+              >
+                انصراف
+              </button>
+              <button class="btn-primary" type="submit">
+                <i class="fa-regular fa-check"></i> ثبت مورد
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Note Modal -->
+      <div class="modal-overlay" id="noteModal" aria-hidden="true">
+        <div
+          class="custom-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="noteModalTitle"
+        >
+          <div class="modal-header">
+            <div>
+              <h3 id="noteModalTitle">ثبت یادداشت آموزشی</h3>
+              <p>یادداشت جدیدی برای این دانش‌آموز ثبت کنید.</p>
+            </div>
+            <button
+              class="modal-close"
+              type="button"
+              data-close-modal="noteModal"
+              aria-label="بستن"
+            >
+              <i class="fa-regular fa-xmark"></i>
+            </button>
+          </div>
+
+          <form id="noteForm">
+            <div class="form-group">
+              <label for="noteTitle">عنوان یادداشت</label>
+              <input
+                class="form-control"
+                id="noteTitle"
+                name="title"
+                type="text"
+                placeholder="مثلاً پیشرفت در درس ریاضی"
+                required
+                maxlength="100"
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="noteSubject">درس مرتبط</label>
+                <input
+                  class="form-control"
+                  id="noteSubject"
+                  name="subject"
+                  type="text"
+                  placeholder="مثلاً ریاضی"
+                  maxlength="60"
+                />
+              </div>
+              <div class="form-group">
+                <label for="noteDate">تاریخ</label>
+                <input
+                  class="form-control"
+                  id="noteDate"
+                  name="date"
+                  type="date"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="noteDescription">متن یادداشت</label>
+              <textarea
+                class="form-control"
+                id="noteDescription"
+                name="description"
+                rows="4"
+                placeholder="متن یادداشت آموزشی..."
+                required
+                maxlength="1000"
+              ></textarea>
+            </div>
+
+            <div class="modal-actions">
+              <button
+                class="btn-secondary"
+                type="button"
+                data-close-modal="noteModal"
+              >
+                انصراف
+              </button>
+              <button class="btn-primary" type="submit">
+                <i class="fa-regular fa-check"></i> ثبت یادداشت
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <nav class="bottom-nav">
+        <a href="../index.html" class="nav-item" data-page="خانه">
+          <span class="nav-icon"><i class="fa-regular fa-house"></i></span>
+          <span class="nav-label">خانه</span>
+        </a>
+        <a
+          href="../Classes/classes.html"
+          class="nav-item active"
+          data-page="کلاس‌ها"
+        >
+          <span class="nav-icon"><i class="fa-regular fa-chalkboard"></i></span>
+          <span class="nav-label">کلاس‌ها</span>
+        </a>
+        <a
+          href="../attendance/classes.html"
+          class="nav-item"
+          data-page="حضور و غیاب"
+        >
+          <span class="nav-icon"
+            ><i class="fa-regular fa-calendar-check"></i
+          ></span>
+          <span class="nav-label">حضور و غیاب</span>
+        </a>
+        <a href="../Exam/exams.html" class="nav-item" data-page="آزمون ها">
+          <span class="nav-icon"><i class="fa-regular fa-file-lines"></i></span>
+          <span class="nav-label">آزمون‌ها</span>
+        </a>
+        <a href="../profile.html" class="nav-item" data-page="پروفایل">
+          <span class="nav-icon"><i class="fa-regular fa-user"></i></span>
+          <span class="nav-label">پروفایل</span>
+        </a>
+      </nav>
+
+      <div class="toast-message" id="toastMessage">
+        <span class="toast-icon"
+          ><i class="fa-regular fa-circle-info"></i
+        ></span>
+        <span class="toast-text"></span>
+      </div>
+    </div>
+
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/Reports/student-details.js"></script>
+  </body>
+</html>
