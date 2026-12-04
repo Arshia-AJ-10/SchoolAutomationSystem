@@ -30,29 +30,44 @@
 │       │   ├── attendance
 │       │   │   ├── classes.css
 │       │   │   └── students.css
+│       │   ├── classes
+│       │   │   ├── classes.css
+│       │   │   └── students.css
 │       │   ├── Exam
 │       │   │   └── exams.css
 │       │   ├── index.css
-│       │   └── layout.css
+│       │   ├── layout.css
+│       │   └── Reports
+│       │       └── daily-report.css
 │       ├── js
 │       │   ├── attendance
+│       │   │   ├── classes.js
+│       │   │   └── students.js
+│       │   ├── classes
 │       │   │   ├── classes.js
 │       │   │   └── students.js
 │       │   ├── Exam
 │       │   │   └── exams.js
 │       │   ├── index.js
-│       │   └── layout.js
+│       │   ├── layout.js
+│       │   └── Reports
+│       │       └── daily-report.js
 │       └── Pages
 │           ├── attendance
+│           │   ├── classes.html
+│           │   └── students.html
+│           ├── Classes
 │           │   ├── classes.html
 │           │   └── students.html
 │           ├── Exam
 │           │   ├── exam-create.html
 │           │   └── exams.html
 │           ├── index.html
-│           └── layout.html
+│           ├── layout.html
+│           └── Reports
+│               └── daily-report.html
 ├── Prompts
 │   └── Theme.txt
 └── structure.txt
 
-19 directories, 37 files
+25 directories, 46 files

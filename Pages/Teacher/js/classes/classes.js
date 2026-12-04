@@ -100,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     <div class="class-actions">
 
                         <a
-                            href="../attendance/classes.html?class=${id}"
+                            href="../attendance/students.html?class=${id}"
                             class="class-action"
                         >
                             <i class="fa-regular fa-user-check"></i>

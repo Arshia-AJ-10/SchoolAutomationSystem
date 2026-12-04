@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f5" />
+
+    <title>گزارش جلسه | پنل معلم</title>
+
+    <link
+      rel="stylesheet"
+      href="../../../../FontAwesome.Pro.7.3.1/Web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../css/layout.css" />
+    <link rel="stylesheet" href="../../css/Reports/daily-report.css" />
+  </head>
+
+  <body data-page="کلاس‌ها">
+    <div class="teacher-app">
+      <!-- Header: مطابق layout اصلی -->
+      <header class="app-header">
+        <div class="header-main">
+          <div class="user-avatar">
+            <span>م‌ا</span>
+            <span class="avatar-status"></span>
+          </div>
+
+          <div class="header-user-info">
+            <span class="header-title">گزارش جلسه</span>
+            <span class="header-subtitle"
+              >جزئیات عملکرد و حضور دانش‌آموزان</span
+            >
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-button" id="themeToggle" aria-label="تغییر تم">
+            <i class="fa-regular fa-moon"></i>
+          </button>
+
+          <button
+            class="icon-button notification-button"
+            id="notificationButton"
+            aria-label="اعلان‌ها"
+          >
+            <i class="fa-regular fa-bell"></i>
+            <span class="notification-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="app-content daily-report-page">
+        <a href="#" class="report-back-link" id="backToClass">
+          <i class="fa-solid fa-arrow-right"></i>
+          بازگشت به اطلاعات کلاس
+        </a>
+
+        <!-- Report overview -->
+        <section class="report-overview">
+          <div class="report-overview-top">
+            <div>
+              <span class="report-eyebrow">گزارش جلسه</span>
+              <h1 id="reportClassName">پنجم الف</h1>
+              <p id="reportClassSubtitle">ریاضی · پایه پنجم</p>
+            </div>
+
+            <span class="report-status">
+              <i class="fa-solid fa-circle-check"></i>
+              برگزار شده
+            </span>
+          </div>
+
+          <div class="report-date">
+            <div class="report-date-icon">
+              <i class="fa-regular fa-calendar-days"></i>
+            </div>
+            <div>
+              <span>تاریخ برگزاری جلسه</span>
+              <strong id="reportDate">۱۴۰۵/۰۸/۲۰</strong>
+            </div>
+          </div>
+
+          <div class="report-meta-grid">
+            <div class="report-meta-item">
+              <i class="fa-regular fa-clock"></i>
+              <div>
+                <span>ساعت برگزاری</span>
+                <strong id="reportTime">۱۰:۰۰ تا ۱۱:۳۰</strong>
+              </div>
+            </div>
+
+            <div class="report-meta-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <span>محل برگزاری</span>
+                <strong id="reportRoom">کلاس ۱۰۱</strong>
+              </div>
+            </div>
+
+            <div class="report-meta-item">
+              <i class="fa-solid fa-hashtag"></i>
+              <div>
+                <span>کد کلاس</span>
+                <strong id="reportClassCode">MATH-501</strong>
+              </div>
+            </div>
+
+            <div class="report-meta-item">
+              <i class="fa-regular fa-calendar"></i>
+              <div>
+                <span>سال تحصیلی</span>
+                <strong id="reportAcademicYear">۱۴۰۵ - ۱۴۰۶</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Attendance -->
+        <section class="report-section">
+          <div class="section-heading">
+            <div>
+              <h2>خلاصه حضور و غیاب</h2>
+              <p>وضعیت حضور دانش‌آموزان در این جلسه</p>
+            </div>
+            <span class="heading-icon"
+              ><i class="fa-regular fa-users"></i
+            ></span>
+          </div>
+
+          <div class="attendance-overview">
+            <div class="attendance-total">
+              <span class="attendance-total-icon"
+                ><i class="fa-solid fa-users"></i
+              ></span>
+              <strong id="totalStudents">۲۸</strong>
+              <span>کل دانش‌آموزان</span>
+            </div>
+
+            <div class="attendance-progress">
+              <div class="progress-heading">
+                <span>درصد حضور</span>
+                <strong id="attendancePercentage">۸۲٪</strong>
+              </div>
+
+              <div class="progress-track">
+                <div class="progress-value" id="attendanceProgress"></div>
+              </div>
+
+              <p id="attendanceDescription">
+                ۲۳ نفر از ۲۸ دانش‌آموز در کلاس حضور داشتند.
+              </p>
+            </div>
+          </div>
+
+          <div class="attendance-stats">
+            <div class="attendance-stat">
+              <span class="stat-icon"><i class="fa-solid fa-check"></i></span>
+              <strong id="presentCount">۲۳</strong>
+              <span>حاضر</span>
+            </div>
+
+            <div class="attendance-stat">
+              <span class="stat-icon"><i class="fa-solid fa-xmark"></i></span>
+              <strong id="absentCount">۲</strong>
+              <span>غایب</span>
+            </div>
+
+            <div class="attendance-stat">
+              <span class="stat-icon"><i class="fa-regular fa-clock"></i></span>
+              <strong id="lateCount">۲</strong>
+              <span>با تأخیر</span>
+            </div>
+
+            <div class="attendance-stat">
+              <span class="stat-icon"
+                ><i class="fa-solid fa-file-circle-check"></i
+              ></span>
+              <strong id="excusedCount">۱</strong>
+              <span>غیبت موجه</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Lesson details -->
+        <section class="report-section">
+          <div class="section-heading">
+            <div>
+              <h2>جزئیات آموزشی جلسه</h2>
+              <p>موضوعات و فعالیت‌های انجام‌شده</p>
+            </div>
+            <span class="heading-icon"
+              ><i class="fa-regular fa-book-open"></i
+            ></span>
+          </div>
+
+          <div class="content-card">
+            <span class="field-label">موضوع تدریس‌شده</span>
+            <h3 id="lessonTitle">کسرها و مقایسه آن‌ها</h3>
+            <p class="lesson-description" id="lessonDescription"></p>
+
+            <div class="lesson-meta">
+              <div>
+                <span>صفحات کتاب</span>
+                <strong id="lessonPages">۴۲ تا ۴۶</strong>
+              </div>
+              <div>
+                <span>مدت تدریس</span>
+                <strong id="lessonDuration">۶۰ دقیقه</strong>
+              </div>
+              <div>
+                <span>نوع فعالیت</span>
+                <strong id="lessonActivity">تدریس و حل تمرین</strong>
+              </div>
+            </div>
+
+            <div class="lesson-tags" id="lessonTags"></div>
+          </div>
+        </section>
+
+        <!-- Homework -->
+        <section class="report-section">
+          <div class="section-heading">
+            <div>
+              <h2>تکالیف جلسه</h2>
+              <p>تمرین‌های تعیین‌شده برای دانش‌آموزان</p>
+            </div>
+            <span class="heading-icon"
+              ><i class="fa-regular fa-clipboard-list"></i
+            ></span>
+          </div>
+
+          <div class="content-card">
+            <div class="homework-top">
+              <span class="homework-icon"
+                ><i class="fa-solid fa-book"></i
+              ></span>
+              <span class="homework-deadline" id="homeworkDeadline"
+                >تا جلسه بعد</span
+              >
+            </div>
+
+            <h3 id="homeworkTitle">حل تمرین‌های صفحه ۴۷</h3>
+            <p class="homework-description" id="homeworkDescription"></p>
+
+            <div class="homework-footer">
+              <span>تکلیف برای همه دانش‌آموزان</span>
+              <strong id="homeworkAssignedCount">۲۸ نفر</strong>
+            </div>
+          </div>
+
+          <div class="homework-stats">
+            <div>
+              <span class="homework-dot completed"></span>
+              <span>انجام‌شده</span>
+              <strong id="homeworkCompleted">۱۸</strong>
+            </div>
+            <div>
+              <span class="homework-dot incomplete"></span>
+              <span>انجام‌نشده</span>
+              <strong id="homeworkIncomplete">۶</strong>
+            </div>
+            <div>
+              <span class="homework-dot unchecked"></span>
+              <span>بررسی‌نشده</span>
+              <strong id="homeworkUnchecked">۴</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Students -->
+        <section class="report-section">
+          <div class="section-heading">
+            <div>
+              <h2>وضعیت دانش‌آموزان</h2>
+              <p id="studentsReportSubtitle">گزارش کامل وضعیت هر دانش‌آموز</p>
+            </div>
+            <span class="student-count-badge" id="studentsListCount"
+              >۲۸ نفر</span
+            >
+          </div>
+
+          <div class="student-tools">
+            <div class="student-search">
+              <i class="fa-regular fa-magnifying-glass"></i>
+              <input
+                type="text"
+                id="studentSearch"
+                placeholder="جستجوی نام یا شماره دانش‌آموز"
+              />
+              <button
+                type="button"
+                id="clearSearch"
+                aria-label="پاک کردن جستجو"
+              >
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <div class="student-filters" id="studentFilters">
+              <button type="button" class="filter-btn active" data-filter="all">
+                همه <span id="filterAllCount">۲۸</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="present">
+                حاضر <span id="filterPresentCount">۲۳</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="absent">
+                غایب <span id="filterAbsentCount">۲</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="late">
+                تأخیر <span id="filterLateCount">۲</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="excused">
+                موجه <span id="filterExcusedCount">۱</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="students-table-wrapper">
+            <table class="students-table">
+              <thead>
+                <tr>
+                  <th>دانش‌آموز</th>
+                  <th>حضور و غیاب</th>
+                  <th>تکلیف</th>
+                  <th>ارزیابی</th>
+                  <th>توضیحات</th>
+                </tr>
+              </thead>
+              <tbody id="studentsReportList"></tbody>
+            </table>
+          </div>
+
+          <div class="students-mobile-list" id="studentsMobileList"></div>
+
+          <div class="students-empty" id="studentsEmpty" hidden>
+            <i class="fa-regular fa-folder-open"></i>
+            <strong>دانش‌آموزی پیدا نشد</strong>
+            <span>عبارت جستجو یا فیلتر را تغییر بده.</span>
+          </div>
+        </section>
+
+        <!-- Notes -->
+        <section class="report-section">
+          <div class="section-heading">
+            <div>
+              <h2>یادداشت‌های جلسه</h2>
+              <p>توضیحات تکمیلی ثبت‌شده توسط معلم</p>
+            </div>
+            <span class="heading-icon"
+              ><i class="fa-regular fa-note-sticky"></i
+            ></span>
+          </div>
+
+          <div class="content-card notes-card">
+            <div class="note-item">
+              <span class="note-dot"></span>
+              <div>
+                <strong>وضعیت کلی کلاس</strong>
+                <p id="classGeneralNote"></p>
+              </div>
+            </div>
+
+            <div class="note-item">
+              <span class="note-dot"></span>
+              <div>
+                <strong>موارد قابل پیگیری</strong>
+                <p id="followUpNote"></p>
+              </div>
+            </div>
+
+            <div class="note-item">
+              <span class="note-dot"></span>
+              <div>
+                <strong>توضیحات تکمیلی</strong>
+                <p id="additionalNote"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <div class="report-footer">
+          <div>
+            <span>گزارش ثبت‌شده توسط</span>
+            <strong id="reportTeacherName">معلم کلاس</strong>
+          </div>
+
+          <button type="button" id="printReport" class="print-report-btn">
+            <i class="fa-solid fa-print"></i>
+            چاپ گزارش
+          </button>
+        </div>
+      </main>
+
+      <!-- Bottom Navigation: مطابق layout اصلی -->
+      <nav class="bottom-nav">
+        <a href="../index.html" class="nav-item" data-page="خانه">
+          <span class="nav-icon"><i class="fa-regular fa-house"></i></span>
+          <span class="nav-label">خانه</span>
+        </a>
+
+        <a href="../Classes/classes.html" class="nav-item" data-page="کلاس‌ها">
+          <span class="nav-icon"
+            ><i class="fa-regular fa-chalkboard-user"></i
+          ></span>
+          <span class="nav-label">کلاس‌ها</span>
+        </a>
+
+        <a
+          href="../attendance/classes.html"
+          class="nav-item"
+          data-page="حضور/غیاب"
+        >
+          <span class="nav-icon"><i class="fa-regular fa-user-check"></i></span>
+          <span class="nav-label">حضور/غیاب</span>
+        </a>
+
+        <a href="../Exam/exams.html" class="nav-item" data-page="آزمون ها">
+          <span class="nav-icon"
+            ><i class="fa-regular fa-clipboard-list"></i
+          ></span>
+          <span class="nav-label">آزمون ها</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="پروفایل">
+          <span class="nav-icon"><i class="fa-regular fa-user"></i></span>
+          <span class="nav-label">پروفایل</span>
+        </a>
+      </nav>
+
+      <!-- Toast: مطابق layout اصلی -->
+      <div class="toast-message" id="toastMessage">
+        <span class="toast-icon">
+          <i class="fa-regular fa-circle-info"></i>
+        </span>
+        <span class="toast-text"></span>
+      </div>
+    </div>
+
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/Reports/daily-report.js"></script>
+  </body>
+</html>

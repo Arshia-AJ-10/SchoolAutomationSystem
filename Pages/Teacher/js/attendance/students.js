@@ -109,11 +109,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const classId = params.get("class");
     const selectedClass = classes[classId];
 
-    if (!selectedClass) {
-        window.location.href = "classes.html";
-        return;
-    }
-
     // Date Key
 
     const today = new Date();
