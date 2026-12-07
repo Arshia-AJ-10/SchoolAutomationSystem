@@ -34,11 +34,14 @@
 │       │   │   ├── classes.css
 │       │   │   └── students.css
 │       │   ├── Exam
+│       │   │   ├── exam-detail.css
+│       │   │   ├── exam-grades.css
 │       │   │   └── exams.css
 │       │   ├── index.css
 │       │   ├── layout.css
 │       │   └── Reports
-│       │       └── daily-report.css
+│       │       ├── daily-report.css
+│       │       └── student-details.css
 │       ├── js
 │       │   ├── attendance
 │       │   │   ├── classes.js
@@ -47,11 +50,15 @@
 │       │   │   ├── classes.js
 │       │   │   └── students.js
 │       │   ├── Exam
+│       │   │   ├── exam-detail.js
+│       │   │   ├── exam-grades.js
+│       │   │   ├── exam-list.js
 │       │   │   └── exams.js
 │       │   ├── index.js
 │       │   ├── layout.js
 │       │   └── Reports
-│       │       └── daily-report.js
+│       │       ├── daily-report.js
+│       │       └── student-details.js
 │       └── Pages
 │           ├── attendance
 │           │   ├── classes.html
@@ -61,13 +68,18 @@
 │           │   └── students.html
 │           ├── Exam
 │           │   ├── exam-create.html
+│           │   ├── exam-detail.html
+│           │   ├── exam-grades.html
+│           │   ├── exam-list.html
 │           │   └── exams.html
 │           ├── index.html
 │           ├── layout.html
 │           └── Reports
-│               └── daily-report.html
+│               ├── daily-report.html
+│               └── student-details.html
 ├── Prompts
+│   ├── commands.txt
 │   └── Theme.txt
 └── structure.txt
 
-25 directories, 46 files
+25 directories, 58 files

@@ -353,10 +353,6 @@
 }
 
 /* فضای خالی برای جلوگیری از قرار گرفتن محتوا زیر دکمه */
-.students-content {
-  padding-bottom: 175px;
-}
-
 .save-info i {
   flex-shrink: 0;
 }

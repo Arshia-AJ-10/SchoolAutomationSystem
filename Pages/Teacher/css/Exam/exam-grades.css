@@ -1,0 +1,77 @@
+/* صفحه ورود نمرات - طراحی رابط کاربری */
+.grades-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0 17px}
+.grades-heading h1{margin:5px 0;font-size:19px;font-weight:900;color:var(--ink)}
+.grades-heading p{margin:0;color:var(--muted);font-size:11px}
+.grades-total{min-width:94px;padding:10px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface);display:flex;flex-direction:column;align-items:center;gap:5px}
+.grades-total>span{font-size:9px;color:var(--muted)}
+.grades-total strong{display:flex;align-items:baseline;gap:3px;color:var(--ink);font-size:19px}
+.grades-total strong b{font-weight:900}
+.grades-total strong small{font-size:9px;font-weight:500;color:var(--muted)}
+.grades-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:22px}
+.grades-summary-item{min-width:0;display:flex;align-items:center;gap:9px;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--surface)}
+.summary-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:10px;background:var(--surface-2);color:var(--ink);font-size:14px}
+.grades-summary-item>div{min-width:0;display:flex;flex-direction:column;gap:3px}
+.grades-summary-item strong{font-size:15px;line-height:1.2;color:var(--ink)}
+.grades-summary-item small{font-size:9px;color:var(--muted);white-space:nowrap}
+.grades-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}
+.grades-section-heading h2{margin:0 0 5px;font-size:13px;font-weight:900;color:var(--ink)}
+.grades-section-heading p{margin:0;font-size:10px;color:var(--muted);line-height:1.8}
+.students-count{flex-shrink:0;padding:5px 9px;border-radius:8px;background:var(--surface-2);color:var(--muted);font-size:10px}
+.grades-list{display:flex;flex-direction:column;gap:8px}
+.grade-input-row{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:border-color .15s ease}
+.grade-input-row.is-absent{border-color:rgba(190,75,75,.35)}
+.grade-student-info{min-width:0;flex:1;display:flex;align-items:center;gap:10px}
+.grade-student-avatar{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border-radius:10px;background:var(--primary-soft);color:var(--ink);font-size:12px;font-weight:900}
+.grade-student-info>div{min-width:0;display:flex;flex-direction:column;gap:4px}
+.grade-student-info strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:var(--ink)}
+.grade-student-info small{font-size:9px;color:var(--muted)}
+.grade-student-status{display:inline-flex;align-items:center;gap:4px;margin-top:1px;font-size:9px;color:#16845b}
+.grade-student-status.absent{color:#c05252}
+.grade-row-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.grade-input-wrapper{position:relative;width:86px}
+.grade-input{width:100%;height:39px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);color:var(--ink);font-family:inherit;font-size:12px;font-weight:800;text-align:center;direction:ltr;outline:none;transition:border-color .15s ease,background .15s ease}
+.grade-input::placeholder{color:var(--muted);font-size:10px;font-weight:500}
+.grade-input:focus{border-color:var(--primary);background:var(--surface)}
+.grade-input:disabled{opacity:.45;cursor:not-allowed}
+.absent-button{height:37px;min-width:68px;padding:0 9px;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);color:var(--muted);font-family:inherit;font-size:10px;font-weight:700;white-space:nowrap;cursor:pointer;transition:.15s ease}
+.absent-button:hover{border-color:rgba(190,75,75,.45);color:#c05252}
+.grade-input-row.is-absent .absent-button{border-color:rgba(190,75,75,.25);background:rgba(190,75,75,.08);color:#c05252}
+.grade-absent-label{display:none;min-width:86px;height:39px;align-items:center;justify-content:center;gap:5px;border-radius:9px;background:rgba(190,75,75,.08);color:#c05252;font-size:10px;font-weight:800}
+.grade-input-row.is-absent .grade-absent-label{display:flex}
+.grade-input-row.is-absent .grade-input{display:none}
+.grades-footer {
+    position: fixed;
+    bottom: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 90;
+    width: min(460px, calc(100% - 24px));
+    margin: 0;
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    box-shadow: var(--nav-shadow);
+}
+
+.grades-submit-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 43px;
+    color: var(--surface);
+    background: var(--ink);
+    border: 0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.grades-submit-button:active {
+    transform: scale(0.98);
+}

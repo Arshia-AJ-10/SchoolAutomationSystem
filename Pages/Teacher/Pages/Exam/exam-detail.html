@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f5" />
+
+    <title>جزئیات آزمون | پنل معلم</title>
+
+    <link
+      rel="stylesheet"
+      href="../../../../FontAwesome.Pro.7.3.1/Web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../css/layout.css" />
+    <link rel="stylesheet" href="../../css/Exam/exams.css" />
+    <link rel="stylesheet" href="../../css/Exam/exam-detail.css" />
+  </head>
+
+  <body data-page="آزمون ها">
+    <div class="teacher-app">
+      <header class="app-header">
+        <div class="header-main">
+          <div class="user-avatar">
+            <span>م‌ا</span>
+            <span class="avatar-status"></span>
+          </div>
+
+          <div class="header-user-info">
+            <span class="header-title">پنل آموزشی</span>
+            <span class="header-subtitle">معلم عزیز، خوش آمدید</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-button" id="themeToggle" aria-label="تغییر تم">
+            <i class="fa-regular fa-moon"></i>
+          </button>
+
+          <button
+            class="icon-button notification-button"
+            id="notificationButton"
+            aria-label="اعلان‌ها"
+          >
+            <i class="fa-regular fa-bell"></i>
+            <span class="notification-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="app-content exam-detail-page">
+        <a href="exams.html" class="back-link">
+          <i class="fa-regular fa-arrow-right"></i>
+          بازگشت به آزمون‌ها
+        </a>
+
+        <!-- Exam information -->
+        <section class="exam-overview">
+          <div class="exam-overview-header">
+            <div class="exam-title-group">
+              <span class="detail-eyebrow">جزئیات آزمون</span>
+              <h1 id="examTitle">آزمون فصل دوم ریاضی</h1>
+
+              <div class="exam-meta">
+                <span id="examClass">دهم تجربی</span>
+                <span class="meta-divider"></span>
+                <span id="examSubject">ریاضی</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="exam-basic-info">
+            <div class="basic-info-item">
+              <span><i class="fa-regular fa-calendar"></i> تاریخ برگزاری</span>
+              <strong id="examDate">۱۴۰۵/۰۹/۱۵</strong>
+            </div>
+
+            <div class="basic-info-item">
+              <span><i class="fa-regular fa-clock"></i> ساعت آزمون</span>
+              <strong id="examTime">۱۰:۰۰</strong>
+            </div>
+
+            <div class="basic-info-item">
+              <span
+                ><i class="fa-regular fa-hourglass-half"></i> مدت آزمون</span
+              >
+              <strong id="examDuration">۹۰ دقیقه</strong>
+            </div>
+
+            <div class="basic-info-item">
+              <span><i class="fa-regular fa-star"></i> نمره کل</span>
+              <strong id="totalScore">۲۰</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="statistics-section">
+          <div class="section-title">
+            <div>
+              <h2>خلاصه عملکرد</h2>
+              <p>آمار کلی نتایج این آزمون</p>
+            </div>
+          </div>
+
+          <div class="statistics-grid">
+            <div class="stat-item">
+              <span class="stat-icon">
+                <i class="fa-regular fa-users"></i>
+              </span>
+              <div>
+                <strong id="studentCount">۲۸</strong>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <span class="stat-icon">
+                <i class="fa-regular fa-chart-simple"></i>
+              </span>
+              <div>
+                <strong id="classAverage">۱۶.۵</strong>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <span class="stat-icon">
+                <i class="fa-regular fa-arrow-trend-up"></i>
+              </span>
+              <div>
+                <strong id="highestGrade">۱۹.۵</strong>
+              </div>
+            </div>
+
+            <div class="stat-item">
+              <span class="stat-icon">
+                <i class="fa-regular fa-arrow-trend-down"></i>
+              </span>
+              <div>
+                <strong id="lowestGrade">۱۳</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="attendance-summary">
+            <div class="attendance-info">
+              <span>وضعیت حضور دانش‌آموزان</span>
+              <strong id="attendanceText">۷ حاضر از ۸ نفر</strong>
+            </div>
+
+            <div class="attendance-progress">
+              <div
+                class="attendance-progress-fill"
+                id="attendanceProgress"
+              ></div>
+            </div>
+
+            <div class="attendance-legend">
+              <span>
+                <i class="fa-solid fa-circle"></i>
+                حاضر: <b id="presentCount">۷</b>
+              </span>
+
+              <span>
+                <i class="fa-solid fa-circle"></i>
+                غایب: <b id="absentCount">۱</b>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Students -->
+        <section class="students-section">
+          <div class="students-heading">
+            <div>
+              <h2>نتایج دانش‌آموزان</h2>
+              <p>نمره و وضعیت هر دانش‌آموز در این آزمون</p>
+            </div>
+
+            <span class="students-count" id="studentsTotal">۸ نفر</span>
+          </div>
+
+          <div class="students-toolbar">
+            <div class="students-search">
+              <i class="fa-regular fa-magnifying-glass"></i>
+
+              <input
+                type="text"
+                id="studentSearch"
+                placeholder="جستجوی نام دانش‌آموز..."
+              />
+            </div>
+
+            <select id="statusFilter" class="students-filter">
+              <option value="all">همه دانش‌آموزان</option>
+              <option value="present">حاضر</option>
+              <option value="absent">غایب</option>
+            </select>
+          </div>
+
+          <div class="students-list" id="studentResults"></div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <i class="fa-regular fa-folder-open"></i>
+            <span>دانش‌آموزی پیدا نشد.</span>
+          </div>
+
+          <div class="students-footer">
+            <span id="filteredCount">نمایش ۸ دانش‌آموز</span>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav">
+        <a href="#" class="nav-item" data-page="خانه">
+          <span class="nav-icon"><i class="fa-regular fa-house"></i></span>
+          <span class="nav-label">خانه</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="کلاس‌ها">
+          <span class="nav-icon"
+            ><i class="fa-regular fa-chalkboard-user"></i
+          ></span>
+          <span class="nav-label">کلاس‌ها</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="حضور/غیاب">
+          <span class="nav-icon"><i class="fa-regular fa-user-check"></i></span>
+          <span class="nav-label">حضور/غیاب</span>
+        </a>
+
+        <a href="exams.html" class="nav-item" data-page="آزمون ها">
+          <span class="nav-icon"
+            ><i class="fa-regular fa-clipboard-list"></i
+          ></span>
+          <span class="nav-label">آزمون‌ها</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="پروفایل">
+          <span class="nav-icon"><i class="fa-regular fa-user"></i></span>
+          <span class="nav-label">پروفایل</span>
+        </a>
+      </nav>
+    </div>
+
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/Exam/exam-detail.js"></script>
+  </body>
+</html>

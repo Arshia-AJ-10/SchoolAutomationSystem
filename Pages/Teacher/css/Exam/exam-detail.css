@@ -1,0 +1,539 @@
+/* =========================
+   Exam Detail
+========================= */
+
+.exam-detail-page {
+  padding-bottom: 30px;
+}
+
+/* Overview */
+
+.exam-overview {
+  padding: 18px;
+  margin-top: 15px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+
+.exam-overview-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.detail-eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.exam-overview h1 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.exam-meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.meta-divider {
+  width: 4px;
+  height: 4px;
+  background: var(--muted);
+  border-radius: 50%;
+}
+
+.exam-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  background: var(--surface-2);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.exam-overview-divider {
+  height: 1px;
+  margin: 17px 0;
+  background: var(--line);
+}
+
+.exam-basic-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.basic-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.basic-info-item span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.basic-info-item strong {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Statistics */
+
+.statistics-section {
+  margin-top: 25px;
+}
+
+.section-title,
+.students-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.section-title h2,
+.students-heading h2 {
+  margin: 0 0 5px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.section-title p,
+.students-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+
+.stat-icon {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stat-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.stat-item strong {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.stat-item > div span {
+  color: var(--muted);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+/* Attendance */
+
+.attendance-summary {
+  margin-top: 9px;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+
+.attendance-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.attendance-info span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.attendance-info strong {
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.attendance-progress {
+  height: 6px;
+  margin: 12px 0;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-radius: 10px;
+}
+
+.attendance-progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--primary);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+
+.attendance-legend {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.attendance-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.attendance-legend i {
+  color: var(--primary);
+  font-size: 7px;
+}
+
+.attendance-legend b {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+/* Students */
+
+.students-section {
+  margin-top: 28px;
+}
+
+.students-count {
+  padding: 6px 10px;
+  background: var(--surface-2);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* Search and filter */
+
+.students-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.students-search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.students-search i {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.students-search input,
+.students-filter {
+  height: 40px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 10px;
+  outline: none;
+}
+
+.students-search input {
+  width: 100%;
+  padding: 0 35px 0 12px;
+}
+
+.students-search input::placeholder {
+  color: var(--muted);
+}
+
+.students-search input:focus,
+.students-filter:focus {
+  border-color: var(--primary);
+}
+
+.students-filter {
+  min-width: 135px;
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+/* Student list */
+
+.students-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.student-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  transition: background 0.15s ease;
+}
+
+.student-row:hover {
+  background: var(--surface-2);
+}
+
+.student-information {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.student-avatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.student-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.student-details strong {
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.student-details span {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.student-result {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+.student-grade {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--ink);
+}
+
+.student-grade strong {
+  font-size: 17px;
+  font-weight: 900;
+  direction: ltr;
+}
+
+.student-grade small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.student-absent {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.student-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 55px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.student-status i {
+  font-size: 8px;
+}
+
+/* Empty state */
+
+.empty-state {
+  min-height: 120px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.empty-state:not([hidden]) {
+  display: flex;
+}
+
+.empty-state i {
+  font-size: 23px;
+}
+
+.students-footer {
+  padding: 11px 3px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .statistics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .exam-basic-info {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .exam-overview {
+    padding: 14px;
+  }
+
+  .exam-overview h1 {
+    font-size: 16px;
+  }
+
+  .exam-overview-header {
+    gap: 8px;
+  }
+
+  .exam-status {
+    padding: 6px 8px;
+    font-size: 9px;
+  }
+
+  .statistics-grid {
+    gap: 7px;
+  }
+
+  .stat-item {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .stat-icon {
+    width: 31px;
+    height: 31px;
+    font-size: 12px;
+  }
+
+  .stat-item strong {
+    font-size: 14px;
+  }
+
+  .stat-item > div span {
+    font-size: 8px;
+  }
+
+  .students-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .students-search {
+    flex-basis: 100%;
+  }
+
+  .students-filter {
+    width: 100%;
+  }
+
+  .student-row {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .student-information {
+    gap: 8px;
+  }
+
+  .student-avatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  .student-result {
+    gap: 11px;
+  }
+
+  .student-grade strong {
+    font-size: 15px;
+  }
+
+  .student-status {
+    min-width: 45px;
+    font-size: 8px;
+  }
+}
