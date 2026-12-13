@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f5" />
+    <title>خانه | پنل دانش‌آموز</title>
+
+    <link
+      rel="stylesheet"
+      href="../../../FontAwesome.Pro.7.3.1/Web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/index.css" />
+  </head>
+
+  <body data-page="خانه">
+    <div class="student-app">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-main">
+          <div class="user-avatar">
+            <span>ا‌م</span>
+            <span class="avatar-status"></span>
+          </div>
+
+          <div class="header-user-info">
+            <span class="header-title">پنل دانش‌آموزی</span>
+            <span class="header-subtitle">دانش‌آموز عزیز، خوش آمدید</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            class="icon-button"
+            id="themeToggle"
+            aria-label="تغییر تم"
+            type="button"
+          >
+            <i class="fa-regular fa-moon"></i>
+          </button>
+
+          <button
+            class="icon-button notification-button"
+            id="notificationButton"
+            aria-label="اعلان‌ها"
+            type="button"
+          >
+            <i class="fa-regular fa-bell"></i>
+            <span class="notification-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="app-content">
+        <!-- Welcome -->
+        <section class="page-heading home-heading">
+          <div>
+            <span class="home-date" id="currentDate">شنبه ۱۵ آذر ۱۴۰۵</span>
+            <h1>سلام، امیرمحمد 👋</h1>
+            <p>اینجا می‌تونی وضعیت تحصیلی و برنامه‌های خودت رو دنبال کنی.</p>
+          </div>
+        </section>
+
+        <!-- Academic Overview -->
+        <section class="section overview-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">خلاصه وضعیت تحصیلی</h2>
+              <p class="section-description">نگاهی کلی به عملکردت در این ترم</p>
+            </div>
+            <span class="term-label">نیم‌سال اول</span>
+          </div>
+
+          <div class="overview-grid">
+            <div class="overview-card">
+              <div class="overview-card-top">
+                <span class="overview-icon">
+                  <i class="fa-regular fa-chart-line"></i>
+                </span>
+                <span class="overview-caption">میانگین نمرات</span>
+              </div>
+              <div class="overview-value">
+                <strong>۱۸٫۲۵</strong>
+                <span>از ۲۰</span>
+              </div>
+              <div class="overview-footer">
+                <span>عملکرد تحصیلی</span>
+                <span class="overview-trend">
+                  <i class="fa-regular fa-arrow-up"></i>
+                  خوب
+                </span>
+              </div>
+            </div>
+
+            <div class="overview-card">
+              <div class="overview-card-top">
+                <span class="overview-icon">
+                  <i class="fa-regular fa-calendar-check"></i>
+                </span>
+                <span class="overview-caption">حضور در کلاس</span>
+              </div>
+              <div class="overview-value">
+                <strong>۹۴٪</strong>
+                <span>حضور</span>
+              </div>
+              <div class="overview-footer">
+                <span>از ابتدای ترم</span>
+                <span>۴ غیبت</span>
+              </div>
+            </div>
+
+            <div class="overview-card">
+              <div class="overview-card-top">
+                <span class="overview-icon">
+                  <i class="fa-regular fa-book-open"></i>
+                </span>
+                <span class="overview-caption">تکالیف باقی‌مانده</span>
+              </div>
+              <div class="overview-value">
+                <strong>۳</strong>
+                <span>مورد</span>
+              </div>
+              <div class="overview-footer">
+                <span>نیازمند انجام</span>
+                <span>۲ نزدیک به موعد</span>
+              </div>
+            </div>
+
+            <div class="overview-card">
+              <div class="overview-card-top">
+                <span class="overview-icon">
+                  <i class="fa-regular fa-clipboard"></i>
+                </span>
+                <span class="overview-caption">موارد انضباطی</span>
+              </div>
+              <div class="overview-value">
+                <strong>۲</strong>
+                <span>مورد</span>
+              </div>
+              <div class="overview-footer">
+                <span>ثبت‌شده در ترم</span>
+                <span>۱ تذکر، ۱ تأخیر</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Upcoming Exam -->
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">آزمون پیش‌رو</h2>
+              <p class="section-description">
+                نزدیک‌ترین آزمون برنامه‌ریزی‌شده
+              </p>
+            </div>
+            <a
+              href="#"
+              class="section-more"
+              data-message="صفحه آزمون‌ها هنوز آماده نشده است."
+            >
+              همه آزمون‌ها
+              <i class="fa-regular fa-angle-left"></i>
+            </a>
+          </div>
+
+          <article class="upcoming-exam">
+            <div class="exam-card-header">
+              <div class="exam-subject-icon">
+                <i class="fa-regular fa-square-root-variable"></i>
+              </div>
+
+              <div class="exam-title">
+                <span>آزمون کتبی</span>
+                <h3>ریاضی - فصل سوم</h3>
+                <p>دهم تجربی · آقای محمدی</p>
+              </div>
+
+              <span class="exam-type">پیش‌رو</span>
+            </div>
+
+            <div class="exam-details">
+              <div class="exam-detail-item">
+                <i class="fa-regular fa-calendar"></i>
+                <div>
+                  <span>تاریخ</span>
+                  <strong>۱۸ آذر ۱۴۰۵</strong>
+                </div>
+              </div>
+
+              <div class="exam-detail-item">
+                <i class="fa-regular fa-clock"></i>
+                <div>
+                  <span>ساعت</span>
+                  <strong>۱۰:۰۰</strong>
+                </div>
+              </div>
+
+              <div class="exam-detail-item">
+                <i class="fa-regular fa-hourglass-half"></i>
+                <div>
+                  <span>مدت</span>
+                  <strong>۹۰ دقیقه</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="exam-card-footer">
+              <div class="exam-scope">
+                <span>محدوده آزمون:</span>
+                <strong>فصل سوم، صفحات ۴۵ تا ۷۲</strong>
+              </div>
+
+              <a
+                href="#"
+                class="exam-link"
+                data-message="جزئیات آزمون هنوز آماده نشده است."
+              >
+                جزئیات
+                <i class="fa-regular fa-arrow-left"></i>
+              </a>
+            </div>
+          </article>
+        </section>
+
+        <!-- Quick Access -->
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">دسترسی سریع</h2>
+              <p class="section-description">بخش‌های پرکاربرد پنل</p>
+            </div>
+          </div>
+
+          <div class="quick-access-grid">
+            <a
+              href="#"
+              class="quick-access-item"
+              data-message="صفحه برنامه هفتگی هنوز آماده نشده است."
+            >
+              <span class="quick-access-icon">
+                <i class="fa-regular fa-calendar-days"></i>
+              </span>
+              <span class="quick-access-title">برنامه هفتگی</span>
+              <span class="quick-access-description">برنامه کلاس‌ها</span>
+            </a>
+
+            <a
+              href="#"
+              class="quick-access-item"
+              data-message="صفحه تکالیف هنوز آماده نشده است."
+            >
+              <span class="quick-access-icon">
+                <i class="fa-regular fa-book-open"></i>
+              </span>
+              <span class="quick-access-title">تکالیف</span>
+              <span class="quick-access-description">۳ تکلیف باقی‌مانده</span>
+            </a>
+
+            <a
+              href="#"
+              class="quick-access-item"
+              data-message="صفحه آزمون‌ها هنوز آماده نشده است."
+            >
+              <span class="quick-access-icon">
+                <i class="fa-regular fa-clipboard-list"></i>
+              </span>
+              <span class="quick-access-title">آزمون‌ها</span>
+              <span class="quick-access-description">مشاهده آزمون‌ها</span>
+            </a>
+
+            <a
+              href="#"
+              class="quick-access-item"
+              data-message="صفحه نمرات هنوز آماده نشده است."
+            >
+              <span class="quick-access-icon">
+                <i class="fa-regular fa-chart-column"></i>
+              </span>
+              <span class="quick-access-title">نمرات</span>
+              <span class="quick-access-description">کارنامه و نتایج</span>
+            </a>
+
+            <a
+              href="#"
+              class="quick-access-item"
+              data-message="صفحه حضور و غیاب هنوز آماده نشده است."
+            >
+              <span class="quick-access-icon">
+                <i class="fa-regular fa-user-check"></i>
+              </span>
+              <span class="quick-access-title">حضور و غیاب</span>
+              <span class="quick-access-description">گزارش تردد</span>
+            </a>
+
+            <a
+              href="#"
+              class="quick-access-item"
+              data-message="صفحه انضباطی هنوز آماده نشده است."
+            >
+              <span class="quick-access-icon">
+                <i class="fa-regular fa-clipboard"></i>
+              </span>
+              <span class="quick-access-title">موارد انضباطی</span>
+              <span class="quick-access-description">سوابق ثبت‌شده</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Today's Schedule -->
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">برنامه امروز</h2>
+              <p class="section-description">کلاس‌های برنامه‌ریزی‌شده امروز</p>
+            </div>
+            <a
+              href="#"
+              class="section-more"
+              data-message="برنامه هفتگی هنوز آماده نشده است."
+            >
+              برنامه کامل
+              <i class="fa-regular fa-angle-left"></i>
+            </a>
+          </div>
+
+          <div class="schedule-list">
+            <div class="schedule-item">
+              <div class="schedule-time">
+                <strong>۰۸:۰۰</strong>
+                <span>۰۹:۳۰</span>
+              </div>
+              <div class="schedule-line">
+                <span></span>
+              </div>
+              <div class="schedule-content">
+                <div>
+                  <strong>ریاضی</strong>
+                  <span>آقای محمدی</span>
+                </div>
+                <small>کلاس ۱۰۱</small>
+              </div>
+            </div>
+
+            <div class="schedule-item">
+              <div class="schedule-time">
+                <strong>۰۹:۴۵</strong>
+                <span>۱۱:۱۵</span>
+              </div>
+              <div class="schedule-line">
+                <span></span>
+              </div>
+              <div class="schedule-content">
+                <div>
+                  <strong>فیزیک</strong>
+                  <span>خانم احمدی</span>
+                </div>
+                <small>کلاس ۱۰۱</small>
+              </div>
+            </div>
+
+            <div class="schedule-item">
+              <div class="schedule-time">
+                <strong>۱۱:۳۰</strong>
+                <span>۱۳:۰۰</span>
+              </div>
+              <div class="schedule-line">
+                <span></span>
+              </div>
+              <div class="schedule-content">
+                <div>
+                  <strong>ادبیات فارسی</strong>
+                  <span>آقای رضایی</span>
+                </div>
+                <small>کلاس ۱۰۱</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Discipline Records -->
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">آخرین موارد انضباطی</h2>
+              <p class="section-description">سوابق ثبت‌شده برای شما</p>
+            </div>
+            <a
+              href="#"
+              class="section-more"
+              data-message="سوابق انضباطی هنوز آماده نشده است."
+            >
+              مشاهده همه
+              <i class="fa-regular fa-angle-left"></i>
+            </a>
+          </div>
+
+          <div class="discipline-list">
+            <article class="discipline-item">
+              <div class="discipline-icon">
+                <i class="fa-regular fa-clock"></i>
+              </div>
+
+              <div class="discipline-content">
+                <div class="discipline-title-row">
+                  <strong>تأخیر در ورود به کلاس</strong>
+                  <span>تأخیر</span>
+                </div>
+                <p>ثبت‌شده توسط معاون آموزشی</p>
+                <small>۱۲ آذر ۱۴۰۵</small>
+              </div>
+            </article>
+
+            <article class="discipline-item">
+              <div class="discipline-icon">
+                <i class="fa-regular fa-comment-dots"></i>
+              </div>
+
+              <div class="discipline-content">
+                <div class="discipline-title-row">
+                  <strong>تذکر انضباطی</strong>
+                  <span>تذکر</span>
+                </div>
+                <p>عدم رعایت نظم در کلاس درس</p>
+                <small>۸ آذر ۱۴۰۵</small>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Recent Grades -->
+        <section class="section grades-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">آخرین نمرات</h2>
+              <p class="section-description">نتایج آزمون‌های اخیر</p>
+            </div>
+            <a
+              href="#"
+              class="section-more"
+              data-message="صفحه نمرات هنوز آماده نشده است."
+            >
+              همه نمرات
+              <i class="fa-regular fa-angle-left"></i>
+            </a>
+          </div>
+
+          <div class="grades-list">
+            <div class="grade-item">
+              <div class="grade-subject">
+                <span class="grade-subject-icon">
+                  <i class="fa-regular fa-square-root-variable"></i>
+                </span>
+                <div>
+                  <strong>ریاضی</strong>
+                  <span>آزمون فصل دوم</span>
+                </div>
+              </div>
+              <div class="grade-result">
+                <strong>۱۹٫۵</strong>
+                <span>از ۲۰</span>
+              </div>
+            </div>
+
+            <div class="grade-item">
+              <div class="grade-subject">
+                <span class="grade-subject-icon">
+                  <i class="fa-regular fa-atom"></i>
+                </span>
+                <div>
+                  <strong>فیزیک</strong>
+                  <span>آزمون فصل اول</span>
+                </div>
+              </div>
+              <div class="grade-result">
+                <strong>۱۸</strong>
+                <span>از ۲۰</span>
+              </div>
+            </div>
+
+            <div class="grade-item">
+              <div class="grade-subject">
+                <span class="grade-subject-icon">
+                  <i class="fa-regular fa-book"></i>
+                </span>
+                <div>
+                  <strong>ادبیات فارسی</strong>
+                  <span>آزمون درس سوم</span>
+                </div>
+              </div>
+              <div class="grade-result">
+                <strong>۱۷</strong>
+                <span>از ۲۰</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <a href="#" class="nav-item" data-page="خانه">
+          <span class="nav-icon">
+            <i class="fa-regular fa-house"></i>
+          </span>
+          <span class="nav-label">خانه</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="برنامه هفتگی">
+          <span class="nav-icon">
+            <i class="fa-regular fa-calendar-days"></i>
+          </span>
+          <span class="nav-label">برنامه</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="تکالیف">
+          <span class="nav-icon">
+            <i class="fa-regular fa-book-open"></i>
+          </span>
+          <span class="nav-label">تکالیف</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="آزمون‌ها">
+          <span class="nav-icon">
+            <i class="fa-regular fa-clipboard-list"></i>
+          </span>
+          <span class="nav-label">آزمون‌ها</span>
+        </a>
+
+        <a href="#" class="nav-item" data-page="پروفایل">
+          <span class="nav-icon">
+            <i class="fa-regular fa-user"></i>
+          </span>
+          <span class="nav-label">پروفایل</span>
+        </a>
+      </nav>
+
+      <!-- Toast -->
+      <div class="toast-message" id="toastMessage">
+        <span class="toast-icon">
+          <i class="fa-regular fa-circle-info"></i>
+        </span>
+        <span class="toast-text"></span>
+      </div>
+    </div>
+
+    <script src="../js/layout.js"></script>
+    <script src="../js/index.js"></script>
+  </body>
+</html>
