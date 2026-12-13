@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f5" />
+    <title>جزئیات آزمون | پنل دانش‌آموزی</title>
+
+    <link
+      rel="stylesheet"
+      href="../../../../FontAwesome.Pro.7.3.1/Web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../css/layout.css" />
+    <link rel="stylesheet" href="../../css/Exam/exam-upcoming-detail.css" />
+  </head>
+
+  <body data-page="آزمون‌ها">
+    <div class="student-app">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-main">
+          <a href="exams.html" class="back-button" aria-label="بازگشت">
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+          <div class="header-user-info">
+            <strong class="header-title">جزئیات آزمون</strong>
+            <span class="header-subtitle">اطلاعات آزمون پیش‌رو</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            class="icon-button themeToggle"
+            id="themeToggle"
+            type="button"
+            aria-label="تغییر پوسته"
+          >
+            <i class="fa-regular fa-moon"></i>
+          </button>
+
+          <button
+            class="icon-button notificationButton"
+            id="notificationButton"
+            type="button"
+            aria-label="اعلان‌ها"
+          >
+            <i class="fa-regular fa-bell"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main -->
+      <main class="app-content upcoming-detail-page">
+        <a href="exams.html" class="back-link">
+          <i class="fa-solid fa-arrow-right"></i>
+          بازگشت به فهرست آزمون‌ها
+        </a>
+
+        <!-- Exam Hero -->
+        <section class="exam-hero">
+          <div class="exam-hero-top">
+            <span class="detail-eyebrow">آزمون پیش‌رو</span>
+
+            <span class="upcoming-status">
+              <i class="fa-regular fa-calendar-check"></i>
+              در انتظار برگزاری
+            </span>
+          </div>
+
+          <div class="exam-hero-title">
+            <div class="exam-main-icon">
+              <i class="fa-regular fa-file-lines"></i>
+            </div>
+
+            <div>
+              <h1 id="examTitle">آزمون فصل سوم ریاضی</h1>
+              <p id="examSubtitle">درس ریاضی · آزمون کتبی</p>
+            </div>
+          </div>
+
+          <div class="exam-hero-info">
+            <div>
+              <span>تاریخ برگزاری</span>
+              <strong id="examDate">۱۸ آذر ۱۴۰۵</strong>
+            </div>
+
+            <div>
+              <span>ساعت شروع</span>
+              <strong id="examTime">۱۰:۰۰</strong>
+            </div>
+
+            <div>
+              <span>مدت آزمون</span>
+              <strong id="examDuration">۹۰ دقیقه</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Exam Information -->
+        <section class="detail-section">
+          <div class="detail-section-heading">
+            <div>
+              <h2>اطلاعات آزمون</h2>
+              <p>مشخصات و جزئیات برگزاری آزمون</p>
+            </div>
+
+            <i class="fa-regular fa-rectangle-list"></i>
+          </div>
+
+          <div class="detail-info-grid">
+            <div class="detail-info-item">
+              <span>نام درس</span>
+              <strong id="examSubject">ریاضی</strong>
+            </div>
+
+            <div class="detail-info-item">
+              <span>نوع آزمون</span>
+              <strong id="examType">کتبی</strong>
+            </div>
+
+            <div class="detail-info-item">
+              <span>دبیر</span>
+              <strong id="examTeacher">آقای محمدی</strong>
+            </div>
+
+            <div class="detail-info-item">
+              <span>پایه و کلاس</span>
+              <strong>دهم تجربی · کلاس ۱۰۱</strong>
+            </div>
+
+            <div class="detail-info-item">
+              <span>نمره کل</span>
+              <strong id="examTotalScore">۲۰</strong>
+            </div>
+
+            <div class="detail-info-item">
+              <span>وضعیت</span>
+              <strong>برگزار نشده</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Exam Scope -->
+        <section class="detail-section">
+          <div class="detail-section-heading">
+            <div>
+              <h2>محدوده آزمون</h2>
+              <p>مباحثی که در آزمون مورد ارزیابی قرار می‌گیرند</p>
+            </div>
+
+            <i class="fa-regular fa-book-open"></i>
+          </div>
+
+          <div class="scope-content">
+            <div class="scope-icon">
+              <i class="fa-regular fa-bookmark"></i>
+            </div>
+
+            <div>
+              <span>محدوده اعلام‌شده توسط دبیر</span>
+              <strong id="examScope">فصل سوم، صفحات ۴۵ تا ۷۲</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Teacher Description -->
+        <section class="detail-section">
+          <div class="detail-section-heading">
+            <div>
+              <h2>توضیحات دبیر</h2>
+              <p>نکات و توضیحات مربوط به آزمون</p>
+            </div>
+
+            <i class="fa-regular fa-message"></i>
+          </div>
+
+          <div class="description-content">
+            <p id="examDescription">
+              آزمون شامل مباحث تدریس‌شده فصل سوم کتاب ریاضی است. لطفاً پیش از
+              آزمون، تمرین‌ها و مثال‌های کتاب را مرور کنید.
+            </p>
+          </div>
+        </section>
+
+        <!-- Reminder -->
+        <section class="detail-section preparation-section">
+          <div class="preparation-icon">
+            <i class="fa-regular fa-lightbulb"></i>
+          </div>
+
+          <div>
+            <h3>یادآوری</h3>
+            <p>
+              پیش از شروع آزمون، از آماده بودن وسایل موردنیاز و حضور به‌موقع در
+              کلاس اطمینان حاصل کن.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <a href="../index.html" class="nav-item">
+          <i class="nav-icon fa-regular fa-house"></i>
+          <span class="nav-label">خانه</span>
+        </a>
+
+        <a
+          href="#"
+          class="nav-item"
+          data-message="صفحه برنامه هفتگی هنوز آماده نشده است."
+        >
+          <i class="nav-icon fa-regular fa-calendar-days"></i>
+          <span class="nav-label">برنامه</span>
+        </a>
+
+        <a
+          href="#"
+          class="nav-item"
+          data-message="صفحه تکالیف هنوز آماده نشده است."
+        >
+          <i class="nav-icon fa-regular fa-book-open"></i>
+          <span class="nav-label">تکالیف</span>
+        </a>
+
+        <a href="exams.html" class="nav-item active">
+          <i class="nav-icon fa-regular fa-file-lines"></i>
+          <span class="nav-label">آزمون‌ها</span>
+        </a>
+
+        <a
+          href="#"
+          class="nav-item"
+          data-message="صفحه پروفایل هنوز آماده نشده است."
+        >
+          <i class="nav-icon fa-regular fa-user"></i>
+          <span class="nav-label">پروفایل</span>
+        </a>
+      </nav>
+
+      <!-- Toast -->
+      <div class="toast-message" id="toastMessage">
+        <i class="fa-solid fa-circle-info"></i>
+        <span class="toast-text" id="toastText"></span>
+      </div>
+    </div>
+
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/Exam/exam-upcoming-detail.js"></script>
+  </body>
+</html>

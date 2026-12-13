@@ -81,7 +81,7 @@ a {
   margin: 0 auto;
   background: var(--bg);
   position: relative;
-  padding-bottom: 105px;
+  padding-bottom: 80px;
   transition: background 0.25s;
 }
 

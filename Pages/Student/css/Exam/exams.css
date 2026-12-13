@@ -1,0 +1,379 @@
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.page-eyebrow {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.page-heading h1 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.page-heading p,
+.section-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.exam-total {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.exam-total i {
+  font-size: 15px;
+}
+
+.exam-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.exam-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+}
+
+.stat-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--primary);
+  font-size: 17px;
+}
+
+.exam-stat span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 5px;
+  white-space: nowrap;
+}
+
+.exam-stat strong {
+  display: block;
+  color: var(--ink);
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.exam-list-section {
+  margin-bottom: 35px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  color: var(--ink);
+  font-size: 17px;
+  margin: 0 0 5px;
+  font-weight: 800;
+}
+
+.exam-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 5px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  margin-bottom: 16px;
+}
+
+.exam-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  flex: 1;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.exam-tab.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  font-weight: 700;
+}
+
+.exam-tab span {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  font-size: 11px;
+}
+
+.exam-tab.active span {
+  background: var(--primary-soft);
+  color: var(--ink);
+}
+
+.exam-list {
+  display: grid;
+  gap: 12px;
+}
+
+.exam-list.hidden {
+  display: none;
+}
+
+.exam-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+a.exam-card:hover {
+  border-color: var(--muted);
+  transform: translateY(-2px);
+}
+
+.exam-card-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: var(--surface-2);
+  color: var(--primary);
+  font-size: 19px;
+}
+
+.exam-card-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.exam-card-main h3 {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  margin: 0 0 7px;
+}
+
+.exam-card-main p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.exam-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  margin-top: 11px;
+}
+
+.exam-card-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.exam-card-meta i {
+  font-size: 12px;
+}
+
+.exam-card-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.exam-type {
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.exam-card-arrow {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.waiting-grade {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--muted);
+  background: var(--surface-2);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.exam-empty {
+  padding: 35px 20px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: 15px;
+}
+
+.exam-empty i {
+  color: var(--muted);
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.exam-empty h3 {
+  color: var(--ink);
+  font-size: 14px;
+  margin: 0 0 7px;
+}
+
+.exam-empty p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+@media (max-width: 650px) {
+  .page-heading {
+    align-items: flex-start;
+  }
+
+  .page-heading h1 {
+    font-size: 20px;
+  }
+
+  .exam-stats {
+    gap: 8px;
+  }
+
+  .exam-stat {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 12px;
+  }
+
+  .stat-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+    font-size: 15px;
+  }
+
+  .exam-stat span {
+    font-size: 10px;
+  }
+
+  .exam-stat strong {
+    font-size: 19px;
+  }
+
+  .exam-card {
+    gap: 11px;
+    padding: 13px;
+  }
+
+  .exam-card-icon {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+    font-size: 16px;
+  }
+
+  .exam-card-side {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 400px) {
+  .exam-total {
+    padding: 8px;
+    font-size: 10px;
+  }
+
+  .exam-card {
+    align-items: flex-start;
+  }
+
+  .exam-card-meta {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .exam-type {
+    font-size: 9px;
+  }
+
+  .waiting-grade {
+    font-size: 9px;
+    padding: 7px;
+  }
+}

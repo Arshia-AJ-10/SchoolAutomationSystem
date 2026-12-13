@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f5" />
+    <title>نتیجه آزمون | پنل دانش‌آموزی</title>
+
+    <link
+      rel="stylesheet"
+      href="../../../../FontAwesome.Pro.7.3.1/Web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../css/layout.css" />
+    <link rel="stylesheet" href="../../css/Exam/exam-result-detail.css" />
+  </head>
+
+  <body data-page="آزمون‌ها">
+    <div class="student-app">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-main">
+          <a href="exams.html" class="back-button" aria-label="بازگشت">
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+          <div class="header-user-info">
+            <strong class="header-title">نتیجه آزمون</strong>
+            <span class="header-subtitle">جزئیات نمره و عملکرد</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            class="icon-button themeToggle"
+            id="themeToggle"
+            type="button"
+            aria-label="تغییر پوسته"
+          >
+            <i class="fa-regular fa-moon"></i>
+          </button>
+
+          <button
+            class="icon-button notificationButton"
+            id="notificationButton"
+            type="button"
+            aria-label="اعلان‌ها"
+          >
+            <i class="fa-regular fa-bell"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main -->
+      <main class="app-content result-detail-page">
+        <a href="exams.html" class="back-link">
+          <i class="fa-solid fa-arrow-right"></i>
+          بازگشت به فهرست آزمون‌ها
+        </a>
+
+        <!-- Result Hero -->
+        <section class="result-hero">
+          <div class="result-hero-heading">
+            <div>
+              <span class="detail-eyebrow">کارنامه آزمون</span>
+              <h1 id="examTitle">آزمون فصل دوم شیمی</h1>
+              <p id="examSubtitle">درس شیمی · آزمون کتبی</p>
+            </div>
+
+            <div class="result-icon">
+              <i class="fa-regular fa-file-circle-check"></i>
+            </div>
+          </div>
+
+          <div class="grade-display">
+            <div class="grade-circle" id="gradeCircle">
+              <div>
+                <strong id="studentGrade">۱۸.۵</strong>
+                <span>از <b id="totalScore">۲۰</b></span>
+              </div>
+            </div>
+
+            <div class="grade-description">
+              <span>نمره نهایی شما</span>
+              <strong id="gradeStatus">عملکرد عالی</strong>
+              <p id="gradePercentage">۹۲.۵٪ از نمره کل</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Result Statistics -->
+        <section class="result-stats">
+          <article class="result-stat">
+            <div class="result-stat-icon">
+              <i class="fa-regular fa-calendar-check"></i>
+            </div>
+            <div>
+              <span>تاریخ برگزاری</span>
+              <strong id="examDate">۱۰ آذر ۱۴۰۵</strong>
+            </div>
+          </article>
+
+          <article class="result-stat">
+            <div class="result-stat-icon">
+              <i class="fa-regular fa-clock"></i>
+            </div>
+            <div>
+              <span>مدت آزمون</span>
+              <strong id="examDuration">۷۵ دقیقه</strong>
+            </div>
+          </article>
+
+          <article class="result-stat">
+            <div class="result-stat-icon">
+              <i class="fa-regular fa-user"></i>
+            </div>
+            <div>
+              <span>دبیر</span>
+              <strong id="examTeacher">آقای کریمی</strong>
+            </div>
+          </article>
+        </section>
+
+        <!-- Exam Information -->
+        <section class="detail-section">
+          <div class="detail-section-heading">
+            <div>
+              <h2>اطلاعات آزمون</h2>
+              <p>مشخصات آزمونی که در آن شرکت کرده‌ای</p>
+            </div>
+            <i class="fa-regular fa-rectangle-list"></i>
+          </div>
+
+          <div class="result-info-grid">
+            <div class="result-info-item">
+              <span>نام درس</span>
+              <strong id="examSubject">شیمی</strong>
+            </div>
+
+            <div class="result-info-item">
+              <span>نوع آزمون</span>
+              <strong id="examType">کتبی</strong>
+            </div>
+
+            <div class="result-info-item">
+              <span>پایه و کلاس</span>
+              <strong>دهم تجربی · کلاس ۱۰۱</strong>
+            </div>
+
+            <div class="result-info-item">
+              <span>محدوده آزمون</span>
+              <strong id="examScope">فصل دوم کتاب شیمی</strong>
+            </div>
+
+            <div class="result-info-item">
+              <span>تعداد سؤالات</span>
+              <strong id="questionCount">۲۰ سؤال</strong>
+            </div>
+
+            <div class="result-info-item">
+              <span>وضعیت نمره</span>
+              <strong>ثبت‌شده توسط دبیر</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Performance -->
+        <section class="detail-section">
+          <div class="detail-section-heading">
+            <div>
+              <h2>ارزیابی عملکرد</h2>
+              <p>نمای کلی از نتیجه کسب‌شده</p>
+            </div>
+            <i class="fa-regular fa-chart-bar"></i>
+          </div>
+
+          <div class="performance-content">
+            <div class="performance-top">
+              <span>درصد کسب‌شده از نمره کل</span>
+              <strong id="performancePercent">۹۲.۵٪</strong>
+            </div>
+
+            <div class="performance-track">
+              <div class="performance-fill" id="performanceFill"></div>
+            </div>
+
+            <div class="performance-footer">
+              <span>۰</span>
+              <span>نمره کامل: ۲۰</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Previous Exams Comparison -->
+        <section class="detail-section comparison-section">
+          <div class="detail-section-heading">
+            <div>
+              <h2>مقایسه با آزمون‌های قبلی</h2>
+              <p>روند تغییر نمرات شما در آزمون‌های گذشته</p>
+            </div>
+            <i class="fa-regular fa-chart-line"></i>
+          </div>
+
+          <div class="comparison-summary">
+            <div>
+              <span>آخرین نمره</span>
+              <strong id="previousLatestGrade">۱۸.۵</strong>
+            </div>
+
+            <div>
+              <span>تغییر نسبت به آزمون قبل</span>
+              <strong id="previousGradeChange">+۱ نمره</strong>
+            </div>
+          </div>
+
+          <div class="previous-chart" id="previousExamsChart">
+            <!-- نمودار آزمون‌های قبلی توسط JavaScript ساخته می‌شود -->
+          </div>
+
+          <div class="comparison-legend">
+            <span>
+              <i></i>
+              نمره کسب‌شده
+            </span>
+            <span class="legend-muted">حداکثر نمره: ۲۰</span>
+          </div>
+        </section>
+
+        <!-- Class Comparison -->
+        <section class="detail-section comparison-section">
+          <div class="detail-section-heading">
+            <div>
+              <h2>مقایسه با بقیه کلاس</h2>
+              <p>مقایسه نمره شما با میانگین نمرات کلاس</p>
+            </div>
+            <i class="fa-regular fa-users"></i>
+          </div>
+
+          <div class="class-comparison-summary">
+            <div class="class-result-item">
+              <span>نمره شما</span>
+              <strong id="classStudentGrade">۱۸.۵</strong>
+            </div>
+
+            <div class="class-result-item">
+              <span>میانگین کلاس</span>
+              <strong id="classAverageGrade">۱۶.۲</strong>
+            </div>
+
+            <div class="class-result-item">
+              <span>اختلاف نمره</span>
+              <strong id="classGradeDifference">+۲.۳</strong>
+            </div>
+          </div>
+
+          <div class="class-chart">
+            <div class="class-chart-row">
+              <div class="class-chart-label">
+                <span>نمره شما</span>
+                <strong id="classStudentPercent">۹۲.۵٪</strong>
+              </div>
+
+              <div class="class-chart-track">
+                <div
+                  class="class-chart-fill student-fill"
+                  id="classStudentFill"
+                ></div>
+              </div>
+            </div>
+
+            <div class="class-chart-row">
+              <div class="class-chart-label">
+                <span>میانگین کلاس</span>
+                <strong id="classAveragePercent">۸۱٪</strong>
+              </div>
+
+              <div class="class-chart-track">
+                <div
+                  class="class-chart-fill average-fill"
+                  id="classAverageFill"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="class-extra-info">
+            <div>
+              <i class="fa-regular fa-users"></i>
+              <span>تعداد شرکت‌کنندگان</span>
+              <strong id="classStudentCount">۲۸ نفر</strong>
+            </div>
+
+            <div>
+              <i class="fa-regular fa-ranking-star"></i>
+              <span>جایگاه شما در کلاس</span>
+              <strong id="classStudentRank">رتبه ۵ از ۲۸</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Result Note -->
+        <section class="result-note">
+          <i class="fa-regular fa-circle-info"></i>
+          <p>
+            اطلاعات مقایسه‌ای بر اساس نمرات ثبت‌شده آزمون‌ها و نتایج کلاس نمایش
+            داده می‌شوند.
+          </p>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <a href="../index.html" class="nav-item">
+          <i class="nav-icon fa-regular fa-house"></i>
+          <span class="nav-label">خانه</span>
+        </a>
+
+        <a
+          href="#"
+          class="nav-item"
+          data-message="صفحه برنامه هفتگی هنوز آماده نشده است."
+        >
+          <i class="nav-icon fa-regular fa-calendar-days"></i>
+          <span class="nav-label">برنامه</span>
+        </a>
+
+        <a
+          href="#"
+          class="nav-item"
+          data-message="صفحه تکالیف هنوز آماده نشده است."
+        >
+          <i class="nav-icon fa-regular fa-book-open"></i>
+          <span class="nav-label">تکالیف</span>
+        </a>
+
+        <a href="exams.html" class="nav-item active">
+          <i class="nav-icon fa-regular fa-file-lines"></i>
+          <span class="nav-label">آزمون‌ها</span>
+        </a>
+
+        <a
+          href="#"
+          class="nav-item"
+          data-message="صفحه پروفایل هنوز آماده نشده است."
+        >
+          <i class="nav-icon fa-regular fa-user"></i>
+          <span class="nav-label">پروفایل</span>
+        </a>
+      </nav>
+
+      <!-- Toast -->
+      <div class="toast-message" id="toastMessage">
+        <i class="fa-solid fa-circle-info"></i>
+        <span class="toast-text" id="toastText"></span>
+      </div>
+    </div>
+
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/Exam/exam-result-detail.js"></script>
+  </body>
+</html>

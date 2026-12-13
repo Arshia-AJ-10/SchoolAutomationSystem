@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f5" />
+    <title>آزمون‌ها | پنل دانش‌آموزی</title>
+
+    <link
+      rel="stylesheet"
+      href="../../../../FontAwesome.Pro.7.3.1/Web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../css/layout.css" />
+    <link rel="stylesheet" href="../../css/Exam/exams.css" />
+  </head>
+
+  <body data-page="آزمون‌ها">
+    <div class="student-app">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-main">
+          <div class="user-avatar">ا‌م</div>
+
+          <div class="header-user-info">
+            <strong class="header-title">آزمون‌های من</strong>
+            <span class="header-subtitle">مشاهده آزمون‌ها و نتایج</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            class="icon-button themeToggle"
+            id="themeToggle"
+            type="button"
+            aria-label="تغییر پوسته"
+          >
+            <i class="fa-regular fa-moon"></i>
+          </button>
+
+          <button
+            class="icon-button notificationButton"
+            id="notificationButton"
+            type="button"
+            aria-label="اعلان‌ها"
+          >
+            <i class="fa-regular fa-bell"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main -->
+      <main class="app-content exams-page">
+        <section class="page-heading">
+          <div>
+            <span class="page-eyebrow">وضعیت تحصیلی</span>
+            <h1>آزمون‌های من</h1>
+          </div>
+
+          <div class="exam-total">
+            <i class="fa-regular fa-file-lines"></i>
+            <span id="totalExams">۰ آزمون</span>
+          </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="exam-stats">
+          <article class="exam-stat">
+            <div class="stat-icon">
+              <i class="fa-regular fa-calendar-check"></i>
+            </div>
+            <div>
+              <span>پیش‌رو</span>
+              <strong id="upcomingCount">۰</strong>
+            </div>
+          </article>
+
+          <article class="exam-stat">
+            <div class="stat-icon">
+              <i class="fa-regular fa-clock"></i>
+            </div>
+            <div>
+              <span>برگزارشده</span>
+              <strong id="pastCount">۰</strong>
+            </div>
+          </article>
+
+          <article class="exam-stat">
+            <div class="stat-icon">
+              <i class="fa-regular fa-star"></i>
+            </div>
+            <div>
+              <span>نمره ثبت‌شده</span>
+              <strong id="gradedCount">۰</strong>
+            </div>
+          </article>
+        </section>
+
+        <!-- Exam List -->
+        <section class="exam-list-section">
+          <div class="section-heading">
+            <div>
+              <h2>فهرست آزمون‌ها</h2>
+            </div>
+          </div>
+
+          <div class="exam-tabs" role="tablist">
+            <button
+              class="exam-tab active"
+              type="button"
+              data-tab="upcoming"
+              role="tab"
+              aria-selected="true"
+            >
+              پیش‌رو
+              <span id="upcomingTabCount">۰</span>
+            </button>
+
+            <button
+              class="exam-tab"
+              type="button"
+              data-tab="past"
+              role="tab"
+              aria-selected="false"
+            >
+              گذشته
+              <span id="pastTabCount">۰</span>
+            </button>
+          </div>
+
+          <div
+            class="exam-list"
+            id="upcomingExams"
+            data-list="upcoming"
+            role="tabpanel"
+          ></div>
+
+          <div
+            class="exam-list hidden"
+            id="pastExams"
+            data-list="past"
+            role="tabpanel"
+            hidden
+          ></div>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <a href="../index.html" class="nav-item">
+          <i class="nav-icon fa-regular fa-house"></i>
+          <span class="nav-label">خانه</span>
+        </a>
+
+        <a
+          href="#"
+          class="nav-item"
+          data-message="صفحه برنامه هفتگی هنوز آماده نشده است."
+        >
+          <i class="nav-icon fa-regular fa-calendar-days"></i>
+          <span class="nav-label">برنامه</span>
+        </a>
+
+        <a
+          href="#"
+          class="nav-item"
+          data-message="صفحه تکالیف هنوز آماده نشده است."
+        >
+          <i class="nav-icon fa-regular fa-book-open"></i>
+          <span class="nav-label">تکالیف</span>
+        </a>
+
+        <a href="exams.html" class="nav-item active">
+          <i class="nav-icon fa-regular fa-file-lines"></i>
+          <span class="nav-label">آزمون‌ها</span>
+        </a>
+
+        <a
+          href="#"
+          class="nav-item"
+          data-message="صفحه پروفایل هنوز آماده نشده است."
+        >
+          <i class="nav-icon fa-regular fa-user"></i>
+          <span class="nav-label">پروفایل</span>
+        </a>
+      </nav>
+
+      <!-- Toast -->
+      <div class="toast-message" id="toastMessage">
+        <i class="toast-icon fa-solid fa-circle-info"></i>
+        <span class="toast-text" id="toastText"></span>
+      </div>
+    </div>
+
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/Exam/exams.js"></script>
+  </body>
+</html>
