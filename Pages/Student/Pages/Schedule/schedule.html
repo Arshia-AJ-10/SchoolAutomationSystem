@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f5" />
+
+    <title>برنامه هفتگی | مدرسه‌یار</title>
+
+    <link
+      rel="stylesheet"
+      href="../../../../FontAwesome.Pro.7.3.1/Web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../css/layout.css" />
+    <link rel="stylesheet" href="../../css/Schedule/schedule.css" />
+  </head>
+
+  <body data-page="برنامه">
+    <div class="student-app">
+      <header class="app-header">
+        <div class="header-main">
+          <div class="header-user-info">
+            <div class="header-title">برنامه هفتگی</div>
+            <div class="header-subtitle">برنامه کلاس‌ها و فعالیت‌های درسی</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            class="icon-button"
+            type="button"
+            id="themeToggle"
+            aria-label="تغییر پوسته"
+          >
+            <i class="fa-regular fa-moon"></i>
+          </button>
+
+          <button
+            class="icon-button"
+            type="button"
+            id="notificationButton"
+            aria-label="اعلان‌ها"
+          >
+            <i class="fa-regular fa-bell"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="schedule-page">
+        <!-- Today and Tomorrow -->
+        <section class="daily-overview">
+
+          <div class="daily-cards">
+            <article class="daily-card">
+              <div class="daily-card-header">
+                <div>
+                  <span class="day-label">امروز</span>
+                  <h3 id="todayDate">--</h3>
+                </div>
+
+                <span class="day-icon">
+                  <i class="fa-regular fa-sun"></i>
+                </span>
+              </div>
+
+              <div class="daily-events" id="todayEvents"></div>
+
+              <button
+                type="button"
+                class="day-detail-button"
+                id="todayDetailButton"
+              >
+                مشاهده گزارش امروز
+                <i class="fa-regular fa-arrow-left"></i>
+              </button>
+            </article>
+
+            <article class="daily-card">
+              <div class="daily-card-header">
+                <div>
+                  <span class="day-label">فردا</span>
+                  <h3 id="tomorrowDate">--</h3>
+                </div>
+
+                <span class="day-icon">
+                  <i class="fa-regular fa-calendar-day"></i>
+                </span>
+              </div>
+
+              <div class="daily-events" id="tomorrowEvents"></div>
+
+              <button
+                type="button"
+                class="day-detail-button"
+                id="tomorrowDetailButton"
+              >
+                مشاهده برنامه فردا
+                <i class="fa-regular fa-arrow-left"></i>
+              </button>
+            </article>
+          </div>
+        </section>
+
+        <!-- Monthly Calendar -->
+        <section class="calendar-section">
+          <div class="section-heading calendar-heading">
+            <div>
+              <h2>تقویم ماهانه</h2>
+              <p>برای مشاهده جزئیات، یک روز را انتخاب کن</p>
+            </div>
+
+            <div class="calendar-navigation">
+              <button
+                type="button"
+                class="calendar-nav-button"
+                id="previousMonth"
+                aria-label="ماه قبل"
+              >
+                <i class="fa-regular fa-chevron-right"></i>
+              </button>
+
+              <span id="calendarMonth">--</span>
+
+              <button
+                type="button"
+                class="calendar-nav-button"
+                id="nextMonth"
+                aria-label="ماه بعد"
+              >
+                <i class="fa-regular fa-chevron-left"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="calendar-card">
+            <div class="calendar-weekdays">
+              <span>شنبه</span>
+              <span>یکشنبه</span>
+              <span>دوشنبه</span>
+              <span>سه‌شنبه</span>
+              <span>چهارشنبه</span>
+              <span>پنجشنبه</span>
+              <span>جمعه</span>
+            </div>
+
+            <div class="calendar-days" id="calendarDays"></div>
+
+            <div class="calendar-legend">
+              <span>
+                <i class="legend-dot today-dot"></i>
+                امروز
+              </span>
+
+              <span>
+                <i class="legend-dot event-dot"></i>
+                دارای برنامه
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Upcoming Exams -->
+        <section class="upcoming-exams-section">
+          <div class="section-heading">
+            <div>
+              <h2>نزدیک‌ترین آزمون‌ها</h2>
+              <p>آزمون‌هایی که در روزهای آینده برگزار می‌شوند</p>
+            </div>
+          </div>
+
+          <div class="upcoming-exams-list" id="upcomingExamsList"></div>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <a href="../index.html" class="nav-item">
+          <i class="fa-regular fa-house nav-icon"></i>
+          <span class="nav-label">خانه</span>
+        </a>
+
+        <a href="schedule.html" class="nav-item active" data-page="برنامه">
+          <i class="fa-regular fa-calendar-days nav-icon"></i>
+          <span class="nav-label">برنامه</span>
+        </a>
+
+        <a href="../Homework/homework.html" class="nav-item">
+          <i class="fa-regular fa-book-open nav-icon"></i>
+          <span class="nav-label">تکالیف</span>
+        </a>
+
+        <a href="../Exam/exams.html" class="nav-item">
+          <i class="fa-regular fa-file-lines nav-icon"></i>
+          <span class="nav-label">آزمون‌ها</span>
+        </a>
+
+        <a href="../Profile/profile.html" class="nav-item">
+          <i class="fa-regular fa-user nav-icon"></i>
+          <span class="nav-label">پروفایل</span>
+        </a>
+      </nav>
+    </div>
+
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/Schedule/schedule.js"></script>
+  </body>
+</html>

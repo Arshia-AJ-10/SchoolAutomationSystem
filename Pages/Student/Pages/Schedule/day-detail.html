@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f5" />
+
+    <title>گزارش روز | مدرسه‌یار</title>
+
+    <link
+      rel="stylesheet"
+      href="../../../../FontAwesome.Pro.7.3.1/Web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../css/layout.css" />
+    <link rel="stylesheet" href="../../css/Schedule/day-detail.css" />
+  </head>
+
+  <body data-page="برنامه">
+    <div class="student-app">
+      <header class="app-header">
+        <div class="header-main">
+          <div class="header-user-info">
+            <div class="header-title">گزارش روز</div>
+            <div class="header-subtitle">جزئیات کامل برنامه روزانه</div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            class="icon-button"
+            type="button"
+            id="themeToggle"
+            aria-label="تغییر پوسته"
+          >
+            <i class="fa-regular fa-moon"></i>
+          </button>
+
+          <button
+            class="icon-button"
+            type="button"
+            id="notificationButton"
+            aria-label="اعلان‌ها"
+          >
+            <i class="fa-regular fa-bell"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="day-detail-page">
+        <!-- Page Header -->
+        <section class="day-page-heading">
+          <a href="schedule.html" class="back-to-calendar">
+            <i class="fa-regular fa-arrow-right"></i>
+            بازگشت به تقویم
+          </a>
+
+          <div class="day-title-box">
+            <div>
+              <span class="day-title-label" id="dayWeekday">--</span>
+              <h1 id="dayDate">--</h1>
+              <p>گزارش کلاس‌ها و فعالیت‌های این روز</p>
+            </div>
+
+            <div class="day-title-icon">
+              <i class="fa-regular fa-calendar-check"></i>
+            </div>
+          </div>
+        </section>
+
+        <!-- Daily Summary -->
+        <section class="day-summary">
+          <div class="summary-item">
+            <span class="summary-icon">
+              <i class="fa-regular fa-book-open"></i>
+            </span>
+            <div>
+              <strong id="classCount">۰</strong>
+              <span>کلاس</span>
+            </div>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-icon">
+              <i class="fa-regular fa-file-lines"></i>
+            </span>
+            <div>
+              <strong id="examCount">۰</strong>
+              <span>آزمون</span>
+            </div>
+          </div>
+
+          <div class="summary-item">
+            <span class="summary-icon">
+              <i class="fa-regular fa-clipboard"></i>
+            </span>
+            <div>
+              <strong id="disciplineCount">۰</strong>
+              <span>موارد انضباطی</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Classes -->
+        <section class="report-section">
+          <div class="report-section-heading">
+            <div class="report-heading-icon">
+              <i class="fa-regular fa-book-open"></i>
+            </div>
+
+            <div>
+              <h2>کلاس‌های روز</h2>
+              <p>برنامه درسی و جزئیات جلسات</p>
+            </div>
+          </div>
+
+          <div class="report-list" id="classesList"></div>
+        </section>
+
+        <!-- Exams -->
+        <section class="report-section">
+          <div class="report-section-heading">
+            <div class="report-heading-icon">
+              <i class="fa-regular fa-file-lines"></i>
+            </div>
+
+            <div>
+              <h2>آزمون‌ها</h2>
+              <p>آزمون‌های برگزارشده یا برنامه‌ریزی‌شده</p>
+            </div>
+          </div>
+
+          <div class="report-list" id="examsList"></div>
+        </section>
+
+        <!-- Discipline -->
+        <section class="report-section">
+          <div class="report-section-heading">
+            <div class="report-heading-icon">
+              <i class="fa-regular fa-clipboard"></i>
+            </div>
+
+            <div>
+              <h2>موارد انضباطی</h2>
+              <p>ثبت وقایع و موارد انضباطی روز</p>
+            </div>
+          </div>
+
+          <div class="report-list" id="disciplineList"></div>
+        </section>
+
+        <!-- Daily Report -->
+        <section class="daily-report-section">
+          <div class="report-section-heading">
+            <div class="report-heading-icon">
+              <i class="fa-regular fa-file-lines"></i>
+            </div>
+
+            <div>
+              <h2>گزارش کلی روز</h2>
+              <p>جمع‌بندی فعالیت‌های ثبت‌شده</p>
+            </div>
+          </div>
+
+          <div class="daily-report-content" id="dailyReportContent"></div>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav">
+        <a href="../index.html" class="nav-item">
+          <i class="fa-regular fa-house nav-icon"></i>
+          <span class="nav-label">خانه</span>
+        </a>
+
+        <a href="schedule.html" class="nav-item active" data-page="برنامه">
+          <i class="fa-regular fa-calendar-days nav-icon"></i>
+          <span class="nav-label">برنامه</span>
+        </a>
+
+        <a href="../Homework/homework.html" class="nav-item">
+          <i class="fa-regular fa-book-open nav-icon"></i>
+          <span class="nav-label">تکالیف</span>
+        </a>
+
+        <a href="../Exam/exams.html" class="nav-item">
+          <i class="fa-regular fa-file-lines nav-icon"></i>
+          <span class="nav-label">آزمون‌ها</span>
+        </a>
+
+        <a href="../Profile/profile.html" class="nav-item">
+          <i class="fa-regular fa-user nav-icon"></i>
+          <span class="nav-label">پروفایل</span>
+        </a>
+      </nav>
+    </div>
+
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/Schedule/day-detail.js"></script>
+  </body>
+</html>
