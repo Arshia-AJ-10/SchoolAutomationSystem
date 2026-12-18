@@ -1,18 +1,18 @@
 <!doctype html>
 <html lang="fa" dir="rtl" data-theme="light">
-    <script>
-      (() => {
-        try {
-          const savedTheme = localStorage.getItem("student-theme");
-          document.documentElement.setAttribute(
-            "data-theme",
-            savedTheme === "dark" ? "dark" : "light"
-          );
-        } catch (error) {
-          document.documentElement.setAttribute("data-theme", "light");
-        }
-      })();
-    </script>
+  <script>
+    (() => {
+      try {
+        const savedTheme = localStorage.getItem("student-theme");
+        document.documentElement.setAttribute(
+          "data-theme",
+          savedTheme === "dark" ? "dark" : "light",
+        );
+      } catch (error) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -37,11 +37,7 @@
             <span class="avatar-status"></span>
           </div>
 
-<a href="exams.html" class="back-button" aria-label="بازگشت">
-            <i class="fa-solid fa-arrow-right"></i>
-          </a>
-
-                    <div class="header-user-info">
+          <div class="header-user-info">
             <strong class="header-title">جزئیات آزمون</strong>
             <span class="header-subtitle">اطلاعات آزمون پیش‌رو</span>
           </div>
@@ -224,18 +220,12 @@
           <span class="nav-label">خانه</span>
         </a>
 
-        <a
-          href="../Schedule/schedule.html"
-          class="nav-item"
-        >
+        <a href="../Schedule/schedule.html" class="nav-item">
           <i class="nav-icon fa-regular fa-calendar-days"></i>
           <span class="nav-label">برنامه</span>
         </a>
 
-        <a
-          href="../Homework/homework.html"
-          class="nav-item"
-        >
+        <a href="../Homework/homework.html" class="nav-item">
           <i class="nav-icon fa-regular fa-book-open"></i>
           <span class="nav-label">تکالیف</span>
         </a>
@@ -245,10 +235,7 @@
           <span class="nav-label">آزمون‌ها</span>
         </a>
 
-        <a
-          href="../profile.html"
-          class="nav-item"
-        >
+        <a href="../profile.html" class="nav-item">
           <i class="nav-icon fa-regular fa-user"></i>
           <span class="nav-label">پروفایل</span>
         </a>
