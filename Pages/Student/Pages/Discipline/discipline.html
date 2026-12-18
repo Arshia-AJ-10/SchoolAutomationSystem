@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f5" />
+    <title>پرونده انضباطی | مدرسه‌یار</title>
+
+    <link
+      rel="stylesheet"
+      href="../../../../FontAwesome.Pro.7.3.1/Web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../css/layout.css" />
+    <link rel="stylesheet" href="../../css/Discipline/discipline.css" />
+  </head>
+
+  <body>
+    <div class="student-app">
+      <header class="app-header">
+        <div class="header-main">
+          <div class="user-avatar">
+            <span>ا‌م</span>
+            <span class="avatar-status"></span>
+          </div>
+
+          <div class="header-user-info">
+            <span class="header-title">پنل دانش‌آموزی</span>
+            <span class="header-subtitle">دانش‌آموز عزیز، خوش آمدید</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            class="icon-button"
+            id="themeToggle"
+            aria-label="تغییر تم"
+            type="button"
+          >
+            <i class="fa-regular fa-moon"></i>
+          </button>
+
+          <button
+            class="icon-button notification-button"
+            id="notificationButton"
+            aria-label="اعلان‌ها"
+            type="button"
+          >
+            <i class="fa-regular fa-bell"></i>
+            <span class="notification-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="discipline-page">
+        <section class="discipline-overview">
+          <div class="overview-icon">
+            <i class="fa-regular fa-folder-open"></i>
+          </div>
+
+          <div class="overview-info">
+            <strong id="totalRecords">۶ مورد</strong>
+            <span>تعداد کل سوابق انضباطی</span>
+          </div>
+        </section>
+
+        <section class="discipline-section">
+          <div class="section-heading">
+            <div>
+              <h2>تمام سوابق</h2>
+              <p>جزئیات کامل موارد ثبت‌شده در پرونده</p>
+            </div>
+
+            <span class="result-count" id="resultCount">۶ مورد</span>
+          </div>
+
+          <div class="discipline-filters">
+            <div class="filter-search">
+              <i class="fa-regular fa-magnifying-glass"></i>
+              <input
+                type="search"
+                id="disciplineSearch"
+                placeholder="جست‌وجوی عنوان، دلیل یا ثبت‌کننده..."
+              />
+            </div>
+
+            <div class="filter-row">
+              <label class="filter-field">
+                <span>نوع مورد</span>
+                <select id="typeFilter">
+                  <option value="all">همه موارد</option>
+                  <option value="تذکر">تذکر</option>
+                  <option value="تشویق">تشویق</option>
+                  <option value="گزارش انضباطی">گزارش انضباطی</option>
+                  <option value="اخطار">اخطار</option>
+                </select>
+              </label>
+
+              <label class="filter-field">
+                <span>وضعیت رسیدگی</span>
+                <select id="statusFilter">
+                  <option value="all">همه وضعیت‌ها</option>
+                  <option value="رسیدگی شده">رسیدگی شده</option>
+                  <option value="در انتظار بررسی">در انتظار بررسی</option>
+                  <option value="ثبت نهایی">ثبت نهایی</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="filter-row">
+              <label class="filter-field">
+                <span>نوبت تحصیلی</span>
+                <select id="termFilter">
+                  <option value="all">کل سال</option>
+                  <option value="نوبت اول">نوبت اول</option>
+                  <option value="نوبت دوم">نوبت دوم</option>
+                </select>
+              </label>
+
+              <label class="filter-field">
+                <span>مرتب‌سازی</span>
+                <select id="sortFilter">
+                  <option value="newest">جدیدترین</option>
+                  <option value="oldest">قدیمی‌ترین</option>
+                </select>
+              </label>
+            </div>
+
+            <button class="clear-filters" id="clearFilters" type="button">
+              <i class="fa-regular fa-rotate-left"></i>
+              پاک کردن فیلترها
+            </button>
+          </div>
+
+          <div class="discipline-list" id="disciplineList">
+            <!-- سوابق انضباطی با JavaScript ساخته می‌شوند -->
+          </div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <i class="fa-regular fa-folder-open"></i>
+            <strong>موردی پیدا نشد</strong>
+            <span>با تغییر فیلترها دوباره جست‌وجو کنید.</span>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav">
+        <a href="../index.html" class="nav-item" data-page="خانه">
+          <span class="nav-icon"><i class="fa-regular fa-house"></i></span>
+          <span class="nav-label">خانه</span>
+        </a>
+
+        <a href="../Schedule/schedule.html" class="nav-item" data-page="برنامه">
+          <span class="nav-icon"
+            ><i class="fa-regular fa-calendar-days"></i
+          ></span>
+          <span class="nav-label">برنامه</span>
+        </a>
+
+        <a href="../Homework/homework.html" class="nav-item" data-page="تکالیف">
+          <span class="nav-icon"><i class="fa-regular fa-book-open"></i></span>
+          <span class="nav-label">تکالیف</span>
+        </a>
+
+        <a href="../Exam/exams.html" class="nav-item" data-page="آزمون‌ها">
+          <span class="nav-icon"><i class="fa-regular fa-file-lines"></i></span>
+          <span class="nav-label">آزمون‌ها</span>
+        </a>
+
+        <a href="../profile.html" class="nav-item" data-page="پروفایل">
+          <span class="nav-icon"><i class="fa-solid fa-user"></i></span>
+          <span class="nav-label">پروفایل</span>
+        </a>
+      </nav>
+    </div>
+
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/Discipline/discipline.js"></script>
+  </body>
+</html>
