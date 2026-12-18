@@ -1,6 +1,19 @@
 
 <!doctype html>
 <html lang="fa" dir="rtl" data-theme="light">
+    <script>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem("student-theme");
+          document.documentElement.setAttribute(
+            "data-theme",
+            savedTheme === "dark" ? "dark" : "light"
+          );
+        } catch (error) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

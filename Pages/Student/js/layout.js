@@ -18,11 +18,18 @@ document.addEventListener("DOMContentLoaded", () => {
   // Theme
   // =========================
 
-  const savedTheme = localStorage.getItem("student-theme");
-
-  if (savedTheme === "dark" || savedTheme === "light") {
-    html.setAttribute("data-theme", savedTheme);
+  function getSavedTheme() {
+    try {
+      const savedTheme = localStorage.getItem("student-theme");
+      return savedTheme === "dark" || savedTheme === "light"
+        ? savedTheme
+        : "light";
+    } catch (error) {
+      return "light";
+    }
   }
+
+  html.setAttribute("data-theme", getSavedTheme());
 
   function updateThemeIcon() {
     if (!themeToggle) return;
@@ -40,12 +47,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
   updateThemeIcon();
 
+  window.addEventListener("storage", (event) => {
+    if (event.key !== "student-theme") return;
+
+    const nextTheme = event.newValue === "dark" ? "dark" : "light";
+    html.setAttribute("data-theme", nextTheme);
+    updateThemeIcon();
+  });
+
   themeToggle?.addEventListener("click", () => {
     const currentTheme = html.getAttribute("data-theme");
     const newTheme = currentTheme === "dark" ? "light" : "dark";
 
     html.setAttribute("data-theme", newTheme);
-    localStorage.setItem("student-theme", newTheme);
+    try {
+      localStorage.setItem("student-theme", newTheme);
+    } catch (error) {
+      // Theme still changes for the current page if storage is unavailable.
+    }
 
     updateThemeIcon();
   });
