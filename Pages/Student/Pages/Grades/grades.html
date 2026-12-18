@@ -1,0 +1,262 @@
+
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f5" />
+    <title>کارنامه و نمرات | مدرسه‌یار</title>
+
+    <link
+      rel="stylesheet"
+      href="../../../../FontAwesome.Pro.7.3.1/Web/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../css/layout.css" />
+    <link rel="stylesheet" href="../../css/Grades/grades.css" />
+  </head>
+
+  <body>
+    <div class="student-app">
+      <header class="app-header">
+        <div class="header-main">
+          <div class="user-avatar">
+            <span>ا‌م</span>
+            <span class="avatar-status"></span>
+          </div>
+
+          <div class="header-user-info">
+            <span class="header-title">پنل دانش‌آموزی</span>
+            <span class="header-subtitle">دانش‌آموز عزیز، خوش آمدید</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            class="icon-button"
+            id="themeToggle"
+            aria-label="تغییر تم"
+            type="button"
+          >
+            <i class="fa-regular fa-moon"></i>
+          </button>
+
+          <button
+            class="icon-button notification-button"
+            id="notificationButton"
+            aria-label="اعلان‌ها"
+            type="button"
+          >
+            <i class="fa-regular fa-bell"></i>
+            <span class="notification-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="grades-page">
+        <section class="grade-overview">
+          <div class="overview-main">
+            <div class="overview-label">
+              <i class="fa-regular fa-chart-line"></i>
+              میانگین کل نمرات
+            </div>
+
+            <div class="average-value">
+              <strong id="overallAverage">۱۸٫۴۲</strong>
+              <span>از ۲۰</span>
+            </div>
+
+            <div class="average-caption">بر اساس نمرات ثبت‌شده</div>
+          </div>
+
+          <div class="overview-stats">
+            <div class="overview-stat">
+              <span class="stat-icon">
+                <i class="fa-regular fa-file-lines"></i>
+              </span>
+              <div>
+                <strong id="totalGrades">۲۴</strong>
+                <span>نمره ثبت‌شده</span>
+              </div>
+            </div>
+
+            <div class="overview-stat">
+              <span class="stat-icon">
+                <i class="fa-regular fa-book-open"></i>
+              </span>
+              <div>
+                <strong id="totalSubjects">۶</strong>
+                <span>درس دارای نمره</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="report-actions">
+          <button class="report-button monthly-report" type="button">
+            <span class="report-icon">
+              <i class="fa-regular fa-calendar-days"></i>
+            </span>
+            <span class="report-text">
+              <strong>کارنامه این ماه</strong>
+              <small>دریافت گزارش نمرات ماه جاری</small>
+            </span>
+            <i class="fa-regular fa-chevron-left report-arrow"></i>
+          </button>
+
+          <button class="report-button yearly-report" type="button">
+            <span class="report-icon">
+              <i class="fa-regular fa-file-pdf"></i>
+            </span>
+            <span class="report-text">
+              <strong>کارنامه کل سال</strong>
+              <small>دریافت گزارش کامل سال تحصیلی</small>
+            </span>
+            <i class="fa-regular fa-chevron-left report-arrow"></i>
+          </button>
+        </section>
+
+        <section class="grades-section">
+          <div class="section-heading">
+            <div>
+              <h2>تمام نمرات</h2>
+              <p>بررسی و فیلتر نمرات ثبت‌شده</p>
+            </div>
+
+            <span class="result-count" id="resultCount">۲۴ مورد</span>
+          </div>
+
+          <div class="grade-filters">
+            <div class="filter-search">
+              <i class="fa-regular fa-magnifying-glass"></i>
+              <input
+                type="search"
+                id="gradeSearch"
+                placeholder="جست‌وجوی درس یا عنوان آزمون..."
+              />
+            </div>
+
+            <div class="filter-row">
+              <label class="filter-field">
+                <span>درس</span>
+                <select id="subjectFilter">
+                  <option value="all">همه درس‌ها</option>
+                  <option value="ریاضی">ریاضی</option>
+                  <option value="فیزیک">فیزیک</option>
+                  <option value="شیمی">شیمی</option>
+                  <option value="زیست‌شناسی">زیست‌شناسی</option>
+                  <option value="ادبیات فارسی">ادبیات فارسی</option>
+                  <option value="عربی">عربی</option>
+                </select>
+              </label>
+
+              <label class="filter-field">
+                <span>نوع ارزیابی</span>
+                <select id="typeFilter">
+                  <option value="all">همه موارد</option>
+                  <option value="آزمون">آزمون</option>
+                  <option value="کلاسی">کلاسی</option>
+                  <option value="تکلیف">تکلیف</option>
+                  <option value="پرسش">پرسش</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="filter-row">
+              <label class="filter-field">
+                <span>نوبت تحصیلی</span>
+                <select id="termFilter">
+                  <option value="all">کل سال</option>
+                  <option value="نوبت اول">نوبت اول</option>
+                  <option value="نوبت دوم">نوبت دوم</option>
+                </select>
+              </label>
+
+              <label class="filter-field">
+                <span>مرتب‌سازی</span>
+                <select id="sortFilter">
+                  <option value="newest">جدیدترین</option>
+                  <option value="oldest">قدیمی‌ترین</option>
+                  <option value="highest">بیشترین نمره</option>
+                  <option value="lowest">کمترین نمره</option>
+                </select>
+              </label>
+            </div>
+
+            <button class="clear-filters" id="clearFilters" type="button">
+              <i class="fa-regular fa-rotate-left"></i>
+              پاک کردن فیلترها
+            </button>
+          </div>
+
+          <div class="grades-toolbar">
+            <span>نحوه نمایش</span>
+
+            <div class="view-switch">
+              <button
+                class="view-button active"
+                type="button"
+                data-view="cards"
+                aria-label="نمایش کارتی"
+                aria-pressed="true"
+              >
+                <i class="fa-regular fa-grid-2"></i>
+              </button>
+
+              <button
+                class="view-button"
+                type="button"
+                data-view="list"
+                aria-label="نمایش فهرستی"
+                aria-pressed="false"
+              >
+                <i class="fa-regular fa-list"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="grades-list cards-view" id="gradesList">
+            <!-- نمرات با JavaScript ساخته می‌شوند -->
+          </div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <i class="fa-regular fa-folder-open"></i>
+            <strong>نمره‌ای پیدا نشد</strong>
+            <span>با تغییر فیلترها دوباره جست‌وجو کنید.</span>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav">
+        <a href="index.html" class="nav-item" data-page="خانه">
+          <span class="nav-icon"><i class="fa-regular fa-house"></i></span>
+          <span class="nav-label">خانه</span>
+        </a>
+
+        <a href="Schedule/schedule.html" class="nav-item" data-page="برنامه">
+          <span class="nav-icon"
+            ><i class="fa-regular fa-calendar-days"></i
+          ></span>
+          <span class="nav-label">برنامه</span>
+        </a>
+
+        <a href="Homework/homework.html" class="nav-item" data-page="تکالیف">
+          <span class="nav-icon"><i class="fa-regular fa-book-open"></i></span>
+          <span class="nav-label">تکالیف</span>
+        </a>
+
+        <a href="Exam/exams.html" class="nav-item" data-page="آزمون‌ها">
+          <span class="nav-icon"><i class="fa-regular fa-file-lines"></i></span>
+          <span class="nav-label">آزمون‌ها</span>
+        </a>
+
+        <a href="profile.html" class="nav-item" data-page="پروفایل">
+          <span class="nav-icon"><i class="fa-solid fa-user"></i></span>
+          <span class="nav-label">پروفایل</span>
+        </a>
+      </nav>
+    </div>
+
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/Grades/grades.js"></script>
+  </body>
+</html>
