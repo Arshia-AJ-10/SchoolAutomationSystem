@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f5f5">
+<title>پروفایل من | پنل معلم</title>
+<link rel="stylesheet" href="../../../FontAwesome.Pro.7.3.1/Web/css/all.min.css">
+<link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/profile.css">
+</head>
+<body data-page="پروفایل">
+<div class="teacher-app">
+<header class="app-header"><div class="header-main"><div class="user-avatar"><span>م‌ا</span><span class="avatar-status"></span></div><div class="header-user-info"><span class="header-title">پروفایل معلم</span><span class="header-subtitle">اطلاعات حساب و مشخصات شما</span></div></div><div class="header-actions"><button class="icon-button" id="themeToggle" aria-label="تغییر تم"><i class="fa-regular fa-moon"></i></button><button class="icon-button notification-button" id="notificationButton" aria-label="اعلان‌ها"><i class="fa-regular fa-bell"></i><span class="notification-dot"></span></button></div></header>
+<main class="app-content profile-content">
+<section class="profile-hero"><div class="profile-avatar">م‌ا<span></span></div><div class="profile-identity"><small>حساب کاربری معلم</small><h1 id="displayName">محمد احمدی</h1><p id="displayJob">دبیر ریاضی · متوسطه دوم</p></div><button id="editProfile"><i class="fa-regular fa-pen-to-square"></i> ویرایش</button></section>
+<section class="profile-stats"><article><i class="fa-regular fa-chalkboard"></i><b>۶</b><small>کلاس فعال</small></article><article><i class="fa-regular fa-users"></i><b>۱۴۸</b><small>دانش‌آموز</small></article><article><i class="fa-regular fa-calendar-check"></i><b>۸</b><small>سال سابقه</small></article></section>
+<form id="profileForm">
+<section class="profile-card"><header><div><h2>اطلاعات فردی</h2><p>مشخصات هویتی و شخصی</p></div><i class="fa-regular fa-id-card"></i></header><div class="fields">
+<label>نام و نام خانوادگی<input name="name" value="محمد احمدی" disabled required></label><label>کد پرسنلی<input name="personnel" value="T-1402-018" disabled></label><label>کد ملی<input name="national" value="۰۰۱۲۳۴۵۶۷۸" disabled></label><label>تاریخ تولد<input name="birth" value="۱۳۶۸/۰۵/۱۲" disabled></label><label>جنسیت<select name="gender" disabled><option>مرد</option><option>زن</option></select></label><label>وضعیت تأهل<select name="marital" disabled><option>متأهل</option><option>مجرد</option></select></label>
+</div></section>
+<section class="profile-card"><header><div><h2>اطلاعات تماس</h2><p>راه‌های ارتباطی و نشانی</p></div><i class="fa-regular fa-address-book"></i></header><div class="fields">
+<label>شماره همراه<input name="phone" value="۰۹۱۲۱۲۳۴۵۶۷" disabled></label><label>ایمیل<input name="email" type="email" value="teacher@example.com" disabled></label><label class="wide">نشانی<textarea name="address" rows="2" disabled>یزد، بلوار دانشگاه، خیابان معلم</textarea></label>
+</div></section>
+<section class="profile-card"><header><div><h2>اطلاعات شغلی و تحصیلی</h2><p>سوابق و تخصص تدریس</p></div><i class="fa-regular fa-briefcase"></i></header><div class="fields">
+<label>عنوان شغلی<input name="job" value="دبیر رسمی" disabled></label><label>مدرک تحصیلی<input name="degree" value="کارشناسی ارشد" disabled></label><label>رشته تحصیلی<input name="major" value="آموزش ریاضی" disabled></label><label>درس تخصصی<input name="subject" value="ریاضی" disabled></label><label>شروع همکاری<input name="start" value="۱۳۹۷/۰۷/۰۱" disabled></label><label>وضعیت همکاری<input value="فعال" disabled></label>
+</div></section>
+<section class="profile-card"><header><div><h2>کلاس‌های من</h2><p>کلاس‌های اختصاص‌یافته به شما</p></div><i class="fa-regular fa-chalkboard-user"></i></header><a class="class-link" href="Classes/classes.html"><span><b>دهم تجربی</b><small>ریاضی · ۲۸ دانش‌آموز</small></span><i class="fa-solid fa-angle-left"></i></a><a class="class-link" href="Classes/classes.html"><span><b>یازدهم ریاضی</b><small>ریاضی · ۲۴ دانش‌آموز</small></span><i class="fa-solid fa-angle-left"></i></a><a class="class-link" href="Classes/classes.html"><span><b>دوازدهم تجربی</b><small>ریاضی · ۲۶ دانش‌آموز</small></span><i class="fa-solid fa-angle-left"></i></a></section>
+<div class="form-actions" id="formActions" hidden><button type="button" id="cancelEdit">انصراف</button><button type="submit"><i class="fa-regular fa-floppy-disk"></i> ذخیره تغییرات</button></div>
+</form>
+<section class="profile-card account-card"><header><div><h2>وضعیت حساب</h2><p>اطلاعات کلی حساب کاربری</p></div><i class="fa-regular fa-shield-check"></i></header><div class="account-row"><span>وضعیت</span><b>فعال</b></div><div class="account-row"><span>نقش کاربری</span><b>معلم</b></div><div class="account-row"><span>آخرین به‌روزرسانی</span><b>۱۹ آذر ۱۴۰۵</b></div></section>
+</main>
+<nav class="bottom-nav"><a href="index.html" class="nav-item" data-page="خانه"><span class="nav-icon"><i class="fa-regular fa-house"></i></span><span class="nav-label">خانه</span></a><a href="Classes/classes.html" class="nav-item" data-page="کلاس‌ها"><span class="nav-icon"><i class="fa-regular fa-chalkboard-user"></i></span><span class="nav-label">کلاس‌ها</span></a><a href="attendance/classes.html" class="nav-item" data-page="حضور/غیاب"><span class="nav-icon"><i class="fa-regular fa-user-check"></i></span><span class="nav-label">حضور/غیاب</span></a><a href="Exam/exams.html" class="nav-item" data-page="آزمون‌ها"><span class="nav-icon"><i class="fa-regular fa-clipboard-list"></i></span><span class="nav-label">آزمون‌ها</span></a><a href="profile.html" class="nav-item" data-page="پروفایل"><span class="nav-icon"><i class="fa-regular fa-user"></i></span><span class="nav-label">پروفایل</span></a></nav>
+<div class="toast-message" id="toastMessage"><span class="toast-icon"><i class="fa-regular fa-circle-info"></i></span><span class="toast-text"></span></div>
+</div>
+<script src="../js/layout.js"></script><script src="../js/profile.js"></script>
+</body></html>
