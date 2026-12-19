@@ -330,7 +330,7 @@ function renderLatestExam() {
 
     // Exam details URL
     const examUrl = new URL(
-        "../Exam/exam-details.html",
+        "../Exam/exam-detail.html",
         window.location.href
     );
 
